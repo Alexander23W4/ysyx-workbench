@@ -1,10 +1,11 @@
 // ommon anode, low lit
+// !!! VA NV
 module BCD7Seg(
     input [3:0] b,
     input en,
     output reg [6:0] h
 );
-    always @(*) begin
+    always @(b or en) begin
         if(en) begin
             case(b)
                 4'b0000: h = 7'b0000001;
@@ -12,7 +13,7 @@ module BCD7Seg(
                 4'b0010: h = 7'b0010010;
                 4'b0011: h = 7'b0000110;
                 4'b0100: h = 7'b1001100;
-                4'b0101: h = 7'b0100100;
+                4'b0101: h = 7'b0100101;
                 4'b0110: h = 7'b0100000;
                 4'b0111: h = 7'b0001111;
                 4'b1000: h = 7'b0000000;
