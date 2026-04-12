@@ -49,7 +49,6 @@ void prt_gprs(Vtop* top) {
     for (int i = 0; i < 32; i++) {
         uint32_t val = get_gpr(top, i);
         if (val != 0) {
-            // 使用 %-3s 和 %08x 保证对齐
             printf("x%-2d: 0x%08x  ", i, val);
             count++;
             if (count % 4 == 0) printf("\n                | "); 
