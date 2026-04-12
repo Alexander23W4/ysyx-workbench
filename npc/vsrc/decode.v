@@ -90,17 +90,20 @@ module decode(
                 case(funct3) 
                     3'b010: lw = 1'b1;
                     3'b100: lbu = 1'b1;
+                    default: begin end
                 endcase
             end
             7'b0100011: begin
                 case(funct3)
                     3'b010: sw = 1'b1;
                     3'b000: sb = 1'b1;
+                    default: begin end
                 endcase
             end
             7'b1110011: begin
                 ebreak = 1'b1;
             end
+            default: begin end
         endcase 
     end
 
