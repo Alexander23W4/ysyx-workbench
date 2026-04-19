@@ -1,7 +1,8 @@
 #include <verilated.h>
-#include "Vtop.h"
 #include "svdpi.h"
+#include "Vtop.h"
 #include "Vtop__Dpi.h"
+
 #include <iostream>
 #include <assert.h>
 #include <stdlib.h>
@@ -9,6 +10,7 @@
 
 using namespace std;
 
+// CONFIG
 #define RAM_SIZE 524288  
 #define MEMORY_LOAD_EFFECTIVENESS 20000
 #define MANUAL_LOAD 0
@@ -21,6 +23,9 @@ using namespace std;
 #else 
 #define RAM_BASE 0
 #endif
+
+// ENDCONFIG
+
 /*
 00000000 <_start>:
    0:	01400513          	addi	a0,zero,20
