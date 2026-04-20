@@ -10,3 +10,19 @@ PA1本身的内容有：
 我需要做到的是：
     nemu作为emulator,启动并且运行的全部细节（代码导入，运行周期，pc/ram/gpr, 状态切换，几种启动模式）
     cpu_exec 细节，几个状态怎么回事，优雅的退出
+
+
+继续巩固我    layer系统分析能力，hiereachy系统设计能力
+
+必须要增强我的debug能力，从当下开始，一切debug tech与debug opptunity都不能放过，都要记下来并且寻求更好的debug方法
+
+4.19debug的一些心得，记在这里和dbg_exp里面：
+必要时开发专门的debug程序
+debug要有耐心，FPT
+每种系统有专业的debug方法，作为相关的开发人员，必须掌握业内最先进的debug方法，并且能够开发它们
+    比如对于c语言程序来说，其本质上作为state machine,应当熟练使用gdb，监测重点state parameter, 在重要的state上设下断点就是最有效的调试方法
+
+debug必须要全面，全面的监测针对现有purpose的所有可能出现的情况
+    即为任何component准备testbench时，必须清楚他的layer position, write down他的 purpose（service to provide), undefined (do not care),
+    然后必须完整测试前者，而对于后者一律不管。
+    根据purpose的多少来选择 [Handcheck] OR [Specific Testbench Generator] 
