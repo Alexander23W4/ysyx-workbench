@@ -57,6 +57,7 @@ static void checkregs(CPU_state *ref) {
   if (!difftest_checkregs(ref)) {
     printf("Difftest Abort.\n");
     difftest_abort_print(ref);
+    assert(0);
   }
 }
 
