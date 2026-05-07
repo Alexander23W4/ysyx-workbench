@@ -85,7 +85,6 @@ After executing an instruction in NEMU, it will let REF execute the same instruc
 */
 void difftest_step() {
   CPU_state ref_r;
-  cpu_state_print();
   ref_difftest_exec(1);
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
   checkregs(&ref_r);     //
