@@ -89,6 +89,5 @@ void difftest_step() {
   ref_difftest_exec(1);
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
   difftest_abort_print(&ref_r);
-  assert(0);
   checkregs(&ref_r);     //
 }
