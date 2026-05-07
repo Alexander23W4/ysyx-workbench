@@ -69,6 +69,7 @@ int main(int argc, char** argv) {
         #if DIFF_TEST
         printf("Difftest circuiting.\n");
         cpu = {top->_pc, (uint32_t*)top->dbg_reg};
+        printf("sfdsddf\n");
         cpu_state_print();
 
         if(diff_test_flag == 0){
