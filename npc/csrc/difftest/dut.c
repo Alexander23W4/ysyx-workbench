@@ -40,8 +40,8 @@ void init_difftest(char *diff_so_file, uint32_t* ram, long img_size, int port) {
   // Copy the guest memory of the DUT into the REF.
   ref_difftest_memcpy(RESET_VECTOR, ram, img_size, DIFFTEST_TO_REF);
   // Copy the register state of the DUT into the REF.
-  cpu_state_print();
   ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
+  assert(0);
 }
 
 
@@ -86,7 +86,6 @@ After executing an instruction in NEMU, it will let REF execute the same instruc
 */
 void difftest_step() {
   CPU_state ref_r;
-  cpu_state_print();
   ref_difftest_exec(1);
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
   difftest_abort_print(&ref_r);
