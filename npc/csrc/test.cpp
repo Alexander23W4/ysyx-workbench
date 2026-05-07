@@ -11,6 +11,7 @@ uint32_t* ram = NULL;
 CPU_state cpu = {};
 size_t img_size;
 uint32_t instr;
+static int diff_flag = 0;
 
 void tick(Vtop* top) {
     top->clk = 0;
@@ -66,9 +67,14 @@ int main(int argc, char** argv) {
         for (int i = 0; i < 32; i++) {
             cpu.gpr[i] = top->dbg_reg[i];
         }
-        cpu_state_print();
-        difftest_step();
-        assert(0);
+        if(diff_flag == 0){
+            init_difftest(diff_so_file, ram, img_size, 1);
+            diff_flag = 1;
+        }
+        else{
+            cpu_state_print();
+            difftest_step();
+        }
         #endif
 
 
