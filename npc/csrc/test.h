@@ -15,6 +15,7 @@
 #define RAM_BASE 0x80000000
 extern char* diff_so_file;
 extern int endprog;
+extern const char *regs_name[];
 
 typedef struct{
     uint32_t gpr[32];
