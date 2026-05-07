@@ -67,7 +67,10 @@ int main(int argc, char** argv) {
 
         #if DIFF_TEST
         printf("Difftest circuiting.\n");
-        cpu = {top->_pc, (uint32_t*)top->dbg_reg};
+        cpu.pc = top->_pc;
+        for (int i = 0; i < 32; i++) {
+            cpu.gpr[i] = top->dbg_reg[i];
+        }
         cpu_state_print();
         difftest_step();
         assert(0);
