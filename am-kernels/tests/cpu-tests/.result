@@ -5,3 +5,4 @@
 [     leap-year] [1;31m***FAIL***[0m
 [       unalign] [1;31m***FAIL***[0m
 [      goldbach] [1;31m***FAIL***[0m
+[    matrix-mul] [1;31m***FAIL***[0m
