@@ -41,11 +41,6 @@ int main(int argc, char** argv) {
     // load code
     load_memory(argv[1], ram, &img_size);
     assert(img_size <= RAM_SIZE);
-
-    // difftest init
-#if DIFF_TEST
-    init_difftest(diff_so_file, ram, img_size, 1);
-#endif
     
 // ---------------------------------------------------------
 
