@@ -68,6 +68,7 @@ __EXPORT void difftest_exec(uint64_t n) {
     printf("[NUM %d]: %u (0x%x)\n", i, cpu.gpr[i], cpu.gpr[i]);
   }
   printf("pc: (0x%x)\n", cpu.pc);
+  assert(0);
   cpu_exec(n);
 }
 
