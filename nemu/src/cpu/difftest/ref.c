@@ -70,7 +70,6 @@ __EXPORT void difftest_exec(uint64_t n) {
   }
   printf("pc: (0x%x)\n", cpu.pc);
   cpu_exec(n);
-  assert(0);
 }
 
 __EXPORT void difftest_raise_intr(word_t NO) {
