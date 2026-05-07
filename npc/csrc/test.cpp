@@ -11,6 +11,7 @@ uint32_t* ram = NULL;
 CPU_state cpu = {};
 size_t img_size;
 uint32_t instr;
+static int diff_test_flag = 0;
 
 void tick(Vtop* top) {
     top->clk = 0;
@@ -69,8 +70,14 @@ int main(int argc, char** argv) {
         printf("Difftest circuiting.\n");
         cpu = {top->_pc, (uint32_t*)top->dbg_reg};
         cpu_state_print();
-        difftest_step();
-        assert(0);
+
+        if(diff_test_flag == 0){
+            init_difftest(diff_so_file, ram, img_size, 1);
+            diff_test_flag = 1;
+        }
+        else{
+            difftest_step();
+        }
         #endif
 
 
