@@ -37,6 +37,7 @@ image: image-dep
 
 run: insert-arg update-npc
 	@echo "================================= RUN NPC SIMULATION ====================================="
+	@echo $(IMAGE)
 	$(NPC_EXE) $(ARGS)
 
 gdb: insert-arg
