@@ -29,7 +29,7 @@ int main() {
 		check(a[i] == i);
 	}
 
-	check(i != N);//
+	check(i == N);
 
 	bubble_sort();
 
