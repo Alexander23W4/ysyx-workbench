@@ -5,7 +5,7 @@ void (*entry)() = NULL; // mp entry
 static const char *tests[256] = {
   ['h'] = "hello",
   ['H'] = "display this help message",
-  ['i'] = "interrupt/yield test",
+  ['i'] = "interrupt/yield test",    
   ['d'] = "scan devices",
   ['m'] = "multiprocessor test",
   ['t'] = "real-time clock test",
@@ -18,7 +18,7 @@ static const char *tests[256] = {
 int main(const char *args) {
   switch (args[0]) {
     CASE('h', hello);    // pass
-    CASE('i', hello_intr, IOE, CTE(simple_trap));
+    CASE('i', hello_intr, IOE, CTE(simple_trap));  // ioe_init, cte_init, run hello_intr() (ecall * 10000000)
     CASE('d', devscan, IOE);
     CASE('m', mp_print, MPE);
     CASE('t', rtc_test, IOE);
