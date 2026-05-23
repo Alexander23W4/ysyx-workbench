@@ -20,15 +20,15 @@ void print_context(struct Context *ctx) {
   printf("Address of Context struct: %p\n", (void*)ctx);
   
   for (int i = 0; i < 32; i++) {
-    printf("%3s: 0x%08lx  ", reg_names_rv32[i], (unsigned long)ctx->gpr[i]);
+    printf("%s: %d  ", reg_names_rv32[i], (unsigned long)ctx->gpr[i]);
     if ((i + 1) % 4 == 0) {
       printf("\n");
     }
   }
-  printf("mcause  : 0x%08lx  (Dec: %ld)\n", (unsigned long)ctx->mcause, (long)ctx->mcause);
-  printf("mstatus : 0x%08lx\n", (unsigned long)ctx->mstatus);
-  printf("mepc    : 0x%08lx\n", (unsigned long)ctx->mepc);
-  printf("pdir    : %p\n", ctx->pdir);
+  printf("mcause  : %d\n", ctx->mcause);
+  printf("mstatus : %d\n", ctx->mstatus);
+  printf("mepc    : %d\n", ctx->mepc);
+  printf("pdir    : %d\n", ctx->pdir);
 }
 
 // core exception handle function   (OS do some arrangement)
