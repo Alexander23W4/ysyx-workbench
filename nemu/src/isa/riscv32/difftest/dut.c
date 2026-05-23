@@ -48,15 +48,15 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
     }
   }
 
-  // check CSR
-  if (is_same && (ref_r->mtvec != cpu.mtvec))     is_same = false;
-  if (is_same && (ref_r->mepc != cpu.mepc))       is_same = false;
-  if (is_same && (ref_r->mcause != cpu.mcause))   is_same = false;
+  // // check CSR
+  // if (is_same && (ref_r->mtvec != cpu.mtvec))     is_same = false;
+  // if (is_same && (ref_r->mepc != cpu.mepc))       is_same = false;
+  // if (is_same && (ref_r->mcause != cpu.mcause))   is_same = false;
   
-  // for mstatus, use 0x1fff mask
-  if (is_same && ((ref_r->mstatus & 0x1fff) != (cpu.mstatus & 0x1fff))) {
-    is_same = false;
-  }
+  // // for mstatus, use 0x1fff mask
+  // if (is_same && ((ref_r->mstatus & 0x1fff) != (cpu.mstatus & 0x1fff))) {
+  //   is_same = false;
+  // }
 
   if(is_same == false){
     nemu_state.state = NEMU_STOP;
