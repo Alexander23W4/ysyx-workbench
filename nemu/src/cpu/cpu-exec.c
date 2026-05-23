@@ -190,6 +190,14 @@ static void exec_once(Decode *s, vaddr_t pc) {    // execute once
     mtrace_flag = 0;
   }
 #endif
+
+#if CONFIG_ETRACE
+  if(s->isa.inst == 0x80000073){
+    p += sprintf(p, "                   ");
+    p += sprintf(p, "[Exception] pc: %08x\n", s->pc);
+  }
+#endif
+
 #endif
 }
 
