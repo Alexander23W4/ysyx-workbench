@@ -195,7 +195,7 @@ imm[20|10:1|11|19:12] rd opcode J-type
   // INSTPAT("??????? ????? ????? 111 ????? 11100 11", csrrci , CSR, R(rd) = src1 * src2);
 
   // Privileged Instr
-  INSTPAT("0011000 00010 00000 000 00000 11100 11", mret   , N, s->dnpc = cpu.mepc);   // mstatus to go 
+  INSTPAT("0011000 00010 00000 000 00000 11100 11", mret   , N, s->dnpc = cpu.mepc + 4);   // mstatus to go 
 
 
   // others           // !!! actually, the mastatus should be given base on info in mstatus, right now it is simplified.
