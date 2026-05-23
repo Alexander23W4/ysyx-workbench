@@ -70231,7 +70231,8 @@
 [1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
 [1;34m[src/monitor/sdb/sdb.c:277 cmd_si] si command started.[0m
 [1;34m[src/monitor/sdb/sdb.c:285 cmd_si] Get N, N = 1[0m
-0x80001468:     00 00 00 73     ecall
+0x80001468:     00 00 00 73     ecall                   [Exception] pc: 0x80001468
+
 [1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
 [0m
 [1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[6] = "\$[a-zA-Z0-9]+" at position 0 with len 3: $pc[0m
@@ -70253,6 +70254,136 @@
 [1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
 [0m
 [1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
-[1;34m[src/cpu/cpu-exec.c:59 statistic] host time spent = 558,172 us[0m
-[1;34m[src/cpu/cpu-exec.c:60 statistic] total guest instructions = 6,661[0m
-[1;34m[src/cpu/cpu-exec.c:61 statistic] simulation frequency = 11,933 inst/s[0m
+[1;34m[src/monitor/sdb/sdb.c:277 cmd_si] si command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:285 cmd_si] Get N, N = 1[0m
+0x8000147c:     00 11 22 23     sw	ra, 4(sp)                   M_write: [ADDR]0x8009cf28, [DATA]0x80000a90 (-2147480944)
+
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[6] = "\$[a-zA-Z0-9]+" at position 0 with len 3: $pc[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[1] = "==" at position 3 with len 2: ==[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
+[1;34m[src/monitor/sdb/sdb.c:277 cmd_si] si command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:285 cmd_si] Get N, N = 1[0m
+0x80001480:     00 31 26 23     sw	gp, 0xc(sp)                   M_write: [ADDR]0x8009cf30, [DATA]0x00000000 (0)
+
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[6] = "\$[a-zA-Z0-9]+" at position 0 with len 3: $pc[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[1] = "==" at position 3 with len 2: ==[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
+[1;34m[src/monitor/sdb/sdb.c:277 cmd_si] si command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:285 cmd_si] Get N, N = 1[0m
+0x80001484:     00 41 28 23     sw	tp, 0x10(sp)                   M_write: [ADDR]0x8009cf34, [DATA]0x00000000 (0)
+
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[6] = "\$[a-zA-Z0-9]+" at position 0 with len 3: $pc[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[1] = "==" at position 3 with len 2: ==[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
+[1;34m[src/monitor/sdb/sdb.c:277 cmd_si] si command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:285 cmd_si] Get N, N = 1[0m
+0x80001488:     00 51 2a 23     sw	t0, 0x14(sp)                   M_write: [ADDR]0x8009cf38, [DATA]0x00000000 (0)
+
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[6] = "\$[a-zA-Z0-9]+" at position 0 with len 3: $pc[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[1] = "==" at position 3 with len 2: ==[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
+[1;34m[src/monitor/sdb/sdb.c:277 cmd_si] si command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:285 cmd_si] Get N, N = 1[0m
+0x8000148c:     00 61 2c 23     sw	t1, 0x18(sp)                   M_write: [ADDR]0x8009cf3c, [DATA]0x00000000 (0)
+
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[6] = "\$[a-zA-Z0-9]+" at position 0 with len 3: $pc[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[1] = "==" at position 3 with len 2: ==[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
+[1;34m[src/monitor/sdb/sdb.c:277 cmd_si] si command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:285 cmd_si] Get N, N = 1[0m
+0x80001490:     00 71 2e 23     sw	t2, 0x1c(sp)                   M_write: [ADDR]0x8009cf40, [DATA]0x00000000 (0)
+
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[6] = "\$[a-zA-Z0-9]+" at position 0 with len 3: $pc[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[1] = "==" at position 3 with len 2: ==[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
+[1;34m[src/monitor/sdb/sdb.c:277 cmd_si] si command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:285 cmd_si] Get N, N = 1[0m
+0x80001494:     02 81 20 23     sw	s0, 0x20(sp)                   M_write: [ADDR]0x8009cf44, [DATA]0x000003e7 (999)
+
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[6] = "\$[a-zA-Z0-9]+" at position 0 with len 3: $pc[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[1] = "==" at position 3 with len 2: ==[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
+[1;34m[src/monitor/sdb/sdb.c:277 cmd_si] si command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:285 cmd_si] Get N, N = 1[0m
+0x80001498:     02 91 22 23     sw	s1, 0x24(sp)                   M_write: [ADDR]0x8009cf48, [DATA]0x00000000 (0)
+
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[6] = "\$[a-zA-Z0-9]+" at position 0 with len 3: $pc[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[1] = "==" at position 3 with len 2: ==[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
+[1;34m[src/monitor/sdb/sdb.c:277 cmd_si] si command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:285 cmd_si] Get N, N = 1[0m
+0x8000149c:     02 a1 24 23     sw	a0, 0x28(sp)                   M_write: [ADDR]0x8009cf4c, [DATA]0x00000001 (1)
+
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[6] = "\$[a-zA-Z0-9]+" at position 0 with len 3: $pc[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[1] = "==" at position 3 with len 2: ==[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
+[1;34m[src/monitor/sdb/sdb.c:277 cmd_si] si command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:285 cmd_si] Get N, N = 1[0m
+0x800014a0:     02 b1 26 23     sw	a1, 0x2c(sp)                   M_write: [ADDR]0x8009cf50, [DATA]0x8009cfbc (-2146840644)
+
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[6] = "\$[a-zA-Z0-9]+" at position 0 with len 3: $pc[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[1] = "==" at position 3 with len 2: ==[0m
+[1;34m[src/monitor/sdb/expr.c:128 make_token] match successfully
+[0m
+[1;34m[src/monitor/sdb/expr.c:129 make_token] match rules[4] = "0[xX][0-9a-fA-F]+" at position 5 with len 10: 0x80001468[0m
+[1;34m[src/cpu/cpu-exec.c:59 statistic] host time spent = 516,026 us[0m
+[1;34m[src/cpu/cpu-exec.c:60 statistic] total guest instructions = 6,671[0m
+[1;34m[src/cpu/cpu-exec.c:61 statistic] simulation frequency = 12,927 inst/s[0m
