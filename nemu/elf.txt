@@ -10,7 +10,7 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x80000000
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          78316 (bytes into file)
+  Start of section headers:          78324 (bytes into file)
   Flags:                             0x0
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
@@ -23,17 +23,17 @@ Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
   [ 1] .text             PROGBITS        80000000 001000 001f10 00  AX  0   0  8
-  [ 2] .rodata           PROGBITS        80001f10 002f10 000f2f 00   A  0   0  4
-  [ 3] .data             PROGBITS        80002e40 003e40 00e0ac 00  WA  0   0  8
-  [ 4] .sdata.first_trap PROGBITS        80010eec 011eec 000004 00  WA  0   0  4
-  [ 5] .sdata.heap       PROGBITS        80010ef0 011ef0 000008 00  WA  0   0  4
-  [ 6] .sdata.next       PROGBITS        80010ef8 011ef8 000004 00  WA  0   0  4
-  [ 7] .bss              NOBITS          80010efc 011efc 084240 00  WA  0   0  4
-  [ 8] .comment          PROGBITS        00000000 011efc 00002b 01  MS  0   0  1
-  [ 9] .riscv.attributes RISCV_ATTRIBUTE 00000000 011f27 000023 00      0   0  1
-  [10] .symtab           SYMTAB          00000000 011f4c 000d30 10     11 132  4
-  [11] .strtab           STRTAB          00000000 012c7c 0004f6 00      0   0  1
-  [12] .shstrtab         STRTAB          00000000 013172 000079 00      0   0  1
+  [ 2] .rodata           PROGBITS        80001f10 002f10 000f33 00   A  0   0  4
+  [ 3] .data             PROGBITS        80002e48 003e48 00e0ac 00  WA  0   0  8
+  [ 4] .sdata.first_trap PROGBITS        80010ef4 011ef4 000004 00  WA  0   0  4
+  [ 5] .sdata.heap       PROGBITS        80010ef8 011ef8 000008 00  WA  0   0  4
+  [ 6] .sdata.next       PROGBITS        80010f00 011f00 000004 00  WA  0   0  4
+  [ 7] .bss              NOBITS          80010f04 011f04 084240 00  WA  0   0  4
+  [ 8] .comment          PROGBITS        00000000 011f04 00002b 01  MS  0   0  1
+  [ 9] .riscv.attributes RISCV_ATTRIBUTE 00000000 011f2f 000023 00      0   0  1
+  [10] .symtab           SYMTAB          00000000 011f54 000d30 10     11 132  4
+  [11] .strtab           STRTAB          00000000 012c84 0004f6 00      0   0  1
+  [12] .shstrtab         STRTAB          00000000 01317a 000079 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -44,9 +44,9 @@ There are no section groups in this file.
 
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  RISCV_ATTRIBUT 0x011f27 0x00000000 0x00000000 0x00023 0x00000 R   0x1
-  LOAD           0x001000 0x80000000 0x80000000 0x02e3f 0x02e3f R E 0x1000
-  LOAD           0x003e40 0x80002e40 0x80002e40 0x0e0bc 0x922fc RW  0x1000
+  RISCV_ATTRIBUT 0x011f2f 0x00000000 0x00000000 0x00023 0x00000 R   0x1
+  LOAD           0x001000 0x80000000 0x80000000 0x02e43 0x02e43 R E 0x1000
+  LOAD           0x003e48 0x80002e48 0x80002e48 0x0e0bc 0x922fc RW  0x1000
 
  Section to Segment mapping:
   Segment Sections...
@@ -65,11 +65,11 @@ Symbol table '.symtab' contains 211 entries:
      0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND 
      1: 80000000     0 SECTION LOCAL  DEFAULT    1 .text
      2: 80001f10     0 SECTION LOCAL  DEFAULT    2 .rodata
-     3: 80002e40     0 SECTION LOCAL  DEFAULT    3 .data
-     4: 80010eec     0 SECTION LOCAL  DEFAULT    4 .sdata.first_trap
-     5: 80010ef0     0 SECTION LOCAL  DEFAULT    5 .sdata.heap
-     6: 80010ef8     0 SECTION LOCAL  DEFAULT    6 .sdata.next
-     7: 80010efc     0 SECTION LOCAL  DEFAULT    7 .bss
+     3: 80002e48     0 SECTION LOCAL  DEFAULT    3 .data
+     4: 80010ef4     0 SECTION LOCAL  DEFAULT    4 .sdata.first_trap
+     5: 80010ef8     0 SECTION LOCAL  DEFAULT    5 .sdata.heap
+     6: 80010f00     0 SECTION LOCAL  DEFAULT    6 .sdata.next
+     7: 80010f04     0 SECTION LOCAL  DEFAULT    7 .bss
      8: 00000000     0 SECTION LOCAL  DEFAULT    8 .comment
      9: 00000000     0 SECTION LOCAL  DEFAULT    9 .riscv.attributes
     10: 00000000     0 FILE    LOCAL  DEFAULT  ABS start.o
@@ -83,23 +83,23 @@ Symbol table '.symtab' contains 211 entries:
     18: 8000025c     0 NOTYPE  LOCAL  DEFAULT    1 $x
     19: 80000260     0 NOTYPE  LOCAL  DEFAULT    1 $x
     20: 800003d8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    21: 80010f0c  4096 OBJECT  LOCAL  DEFAULT    7 stack.0
-    22: 80010efc    16 OBJECT  LOCAL  DEFAULT    7 prot
-    23: 8009511c     4 OBJECT  LOCAL  DEFAULT    7 st
-    24: 80095120     4 OBJECT  LOCAL  DEFAULT    7 uctx
-    25: 80010eec     4 OBJECT  LOCAL  DEFAULT    4 first_trap
+    21: 80010f14  4096 OBJECT  LOCAL  DEFAULT    7 stack.0
+    22: 80010f04    16 OBJECT  LOCAL  DEFAULT    7 prot
+    23: 80095124     4 OBJECT  LOCAL  DEFAULT    7 st
+    24: 80095128     4 OBJECT  LOCAL  DEFAULT    7 uctx
+    25: 80010ef4     4 OBJECT  LOCAL  DEFAULT    4 first_trap
     26: 00000000     0 FILE    LOCAL  DEFAULT  ABS hello.c
     27: 8000053c     0 NOTYPE  LOCAL  DEFAULT    1 $x
     28: 00000000     0 FILE    LOCAL  DEFAULT  ABS video.c
     29: 80000588     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    30: 80012f0c  4096 OBJECT  LOCAL  DEFAULT    7 color_buf
-    31: 80011f0c  4096 OBJECT  LOCAL  DEFAULT    7 canvas
+    30: 80012f14  4096 OBJECT  LOCAL  DEFAULT    7 color_buf
+    31: 80011f14  4096 OBJECT  LOCAL  DEFAULT    7 canvas
     32: 80000700     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    33: 80013f0c  4096 OBJECT  LOCAL  DEFAULT    7 used
+    33: 80013f14  4096 OBJECT  LOCAL  DEFAULT    7 used
     34: 800008b0     0 NOTYPE  LOCAL  DEFAULT    1 $x
     35: 80002170    16 OBJECT  LOCAL  DEFAULT    2 dx.1
     36: 80002180    16 OBJECT  LOCAL  DEFAULT    2 dy.0
-    37: 80095124     4 OBJECT  LOCAL  DEFAULT    7 tsc.2
+    37: 8009512c     4 OBJECT  LOCAL  DEFAULT    7 tsc.2
     38: 00000000     0 FILE    LOCAL  DEFAULT  ABS intr.c
     39: 80000954     0 NOTYPE  LOCAL  DEFAULT    1 $x
     40: 80000a30     0 NOTYPE  LOCAL  DEFAULT    1 $x
@@ -107,13 +107,13 @@ Symbol table '.symtab' contains 211 entries:
     42: 80000a94     0 NOTYPE  LOCAL  DEFAULT    1 $x
     43: 00000000     0 FILE    LOCAL  DEFAULT  ABS devscan.c
     44: 80000abc     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    45: 8001510c 0x80000 OBJECT  LOCAL  DEFAULT    7 vmem
-    46: 80014f0c   512 OBJECT  LOCAL  DEFAULT    7 buf.0
+    45: 80015114 0x80000 OBJECT  LOCAL  DEFAULT    7 vmem
+    46: 80014f14   512 OBJECT  LOCAL  DEFAULT    7 buf.0
     47: 00000000     0 FILE    LOCAL  DEFAULT  ABS keyboard.c
     48: 80000d40     0 NOTYPE  LOCAL  DEFAULT    1 $x
     49: 80002500   332 OBJECT  LOCAL  DEFAULT    2 names
-    50: 80095128     1 OBJECT  LOCAL  DEFAULT    7 has_kbd
-    51: 80095129     1 OBJECT  LOCAL  DEFAULT    7 has_uart
+    50: 80095130     1 OBJECT  LOCAL  DEFAULT    7 has_kbd
+    51: 80095131     1 OBJECT  LOCAL  DEFAULT    7 has_uart
     52: 00000000     0 FILE    LOCAL  DEFAULT  ABS main.c
     53: 80000e48     0 NOTYPE  LOCAL  DEFAULT    1 $x
     54: 80002788  1024 OBJECT  LOCAL  DEFAULT    2 tests
@@ -136,7 +136,7 @@ Symbol table '.symtab' contains 211 entries:
     71: 800010e4     0 NOTYPE  LOCAL  DEFAULT    1 $x
     72: 80001140     0 NOTYPE  LOCAL  DEFAULT    1 $x
     73: 8000115c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    74: 80010c5c   512 OBJECT  LOCAL  DEFAULT    3 lut
+    74: 80010c64   512 OBJECT  LOCAL  DEFAULT    3 lut
     75: 00000000     0 FILE    LOCAL  DEFAULT  ABS timer.c
     76: 80001178     0 NOTYPE  LOCAL  DEFAULT    1 $x
     77: 8000117c     0 NOTYPE  LOCAL  DEFAULT    1 $x
@@ -167,7 +167,7 @@ Symbol table '.symtab' contains 211 entries:
    102: 8000157c     0 NOTYPE  LOCAL  DEFAULT    1 $x
    103: 8000159c     0 NOTYPE  LOCAL  DEFAULT    1 $x
    104: 800015a8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   105: 80095130     4 OBJECT  LOCAL  DEFAULT    7 user_handler
+   105: 80095138     4 OBJECT  LOCAL  DEFAULT    7 user_handler
    106: 00000000     0 FILE    LOCAL  DEFAULT  ABS trap.o
    107: 800015b0     0 NOTYPE  LOCAL  DEFAULT    1 $x
    108: 00000000     0 FILE    LOCAL  DEFAULT  ABS vme.c
@@ -175,9 +175,9 @@ Symbol table '.symtab' contains 211 entries:
    110: 80001738     0 NOTYPE  LOCAL  DEFAULT    1 $x
    111: 80001790     0 NOTYPE  LOCAL  DEFAULT    1 $x
    112: 80001794     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   113: 8009510c    16 OBJECT  LOCAL  DEFAULT    7 kas
-   114: 80095134     4 OBJECT  LOCAL  DEFAULT    7 pgalloc_usr
-   115: 80095138     4 OBJECT  LOCAL  DEFAULT    7 vme_enable
+   113: 80095114    16 OBJECT  LOCAL  DEFAULT    7 kas
+   114: 8009513c     4 OBJECT  LOCAL  DEFAULT    7 pgalloc_usr
+   115: 80095140     4 OBJECT  LOCAL  DEFAULT    7 vme_enable
    116: 00000000     0 FILE    LOCAL  DEFAULT  ABS stdio.c
    117: 800017a4   116 FUNC    LOCAL  DEFAULT    1 number_to_str.part.0
    118: 800017a4     0 NOTYPE  LOCAL  DEFAULT    1 $x
@@ -193,9 +193,9 @@ Symbol table '.symtab' contains 211 entries:
    128: 80001e68     0 NOTYPE  LOCAL  DEFAULT    1 $x
    129: 00000000     0 FILE    LOCAL  DEFAULT  ABS stdlib.c
    130: 80001edc     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   131: 80010ef8     4 OBJECT  LOCAL  DEFAULT    6 next
+   131: 80010f00     4 OBJECT  LOCAL  DEFAULT    6 next
    132: 80001398   284 FUNC    GLOBAL HIDDEN     1 print_context
-   133: 8009512c     4 OBJECT  GLOBAL HIDDEN     7 entry
+   133: 80095134     4 OBJECT  GLOBAL HIDDEN     7 entry
    134: 8000159c    12 FUNC    GLOBAL HIDDEN     1 yield
    135: 80000010   220 FUNC    GLOBAL HIDDEN     1 rtc_test
    136: 80001790     4 FUNC    GLOBAL HIDDEN     1 map
@@ -203,7 +203,7 @@ Symbol table '.symtab' contains 211 entries:
    138: 80001030    32 FUNC    GLOBAL HIDDEN     1 _trm_init
    139: 80000218    68 FUNC    GLOBAL HIDDEN     1 simple_pgalloc
    140: 8009e000     0 NOTYPE  GLOBAL DEFAULT    7 _stack_pointer
-   141: 80010c4c     0 NOTYPE  GLOBAL DEFAULT    3 audio_payload_end
+   141: 80010c54     0 NOTYPE  GLOBAL DEFAULT    3 audio_payload_end
    142: 800015a8     4 FUNC    GLOBAL HIDDEN     1 iset
    143: 800008b0   164 FUNC    GLOBAL HIDDEN     1 video_test
    144: 800012ec    12 FUNC    GLOBAL HIDDEN     1 __am_gpu_status
@@ -215,12 +215,12 @@ Symbol table '.symtab' contains 211 entries:
    150: 80001308     8 FUNC    GLOBAL HIDDEN     1 __am_audio_status
    151: 800012f8     4 FUNC    GLOBAL HIDDEN     1 __am_audio_init
    152: 8000115c    28 FUNC    GLOBAL HIDDEN     1 ioe_write
-   153: 80010efc     0 NOTYPE  GLOBAL DEFAULT    7 _bss_start
-   154: 80010eec     0 NOTYPE  GLOBAL DEFAULT    3 edata
+   153: 80010f04     0 NOTYPE  GLOBAL DEFAULT    7 _bss_start
+   154: 80010ef4     0 NOTYPE  GLOBAL DEFAULT    3 edata
    155: 80001140    28 FUNC    GLOBAL HIDDEN     1 ioe_read
    156: 80001aa4   804 FUNC    GLOBAL HIDDEN     1 __udivmoddi4
    157: 800011ec    64 FUNC    GLOBAL HIDDEN     1 __am_gpu_config
-   158: 80010edc    16 OBJECT  GLOBAL HIDDEN     3 types
+   158: 80010ee4    16 OBJECT  GLOBAL HIDDEN     3 types
    159: 800011b4    52 FUNC    GLOBAL HIDDEN     1 __am_input_keybrd
    160: 80001dc8     8 FUNC    GLOBAL HIDDEN     1 __udivdi3
    161: 80001018    12 FUNC    GLOBAL HIDDEN     1 putch
@@ -243,7 +243,7 @@ Symbol table '.symtab' contains 211 entries:
    178: 80000000    16 FUNC    GLOBAL DEFAULT    1 _start
    179: 8000131c     4 FUNC    GLOBAL HIDDEN     1 __am_disk_status
    180: 80001edc    52 FUNC    GLOBAL HIDDEN     1 rand
-   181: 80002e40     0 NOTYPE  GLOBAL DEFAULT    3 audio_payload
+   181: 80002e48     0 NOTYPE  GLOBAL DEFAULT    3 audio_payload
    182: 00000000     0 NOTYPE  GLOBAL DEFAULT  ABS _entry_offset
    183: 8000117c    24 FUNC    GLOBAL HIDDEN     1 __am_timer_uptime
    184: 80001a0c   116 FUNC    GLOBAL HIDDEN     1 strncmp
@@ -252,21 +252,21 @@ Symbol table '.symtab' contains 211 entries:
    187: 8000157c    32 FUNC    GLOBAL HIDDEN     1 cte_init
    188: 80001304     4 FUNC    GLOBAL HIDDEN     1 __am_audio_ctrl
    189: 80000e48   464 FUNC    GLOBAL HIDDEN     1 main
-   190: 80010ef0     8 OBJECT  GLOBAL HIDDEN     5 heap
+   190: 80010ef8     8 OBJECT  GLOBAL HIDDEN     5 heap
    191: 800015b0     0 NOTYPE  GLOBAL DEFAULT    1 __am_asm_trap
    192: 80000a30   100 FUNC    GLOBAL HIDDEN     1 hello_intr
    193: 800019c8    68 FUNC    GLOBAL HIDDEN     1 strcmp
    194: 80001390     8 FUNC    GLOBAL HIDDEN     1 cpu_current
    195: 80000a94    40 FUNC    GLOBAL HIDDEN     1 mp_print
    196: 800010e4    92 FUNC    GLOBAL HIDDEN     1 ioe_init
-   197: 80010e5c   128 OBJECT  GLOBAL HIDDEN     3 reg_names_rv32
-   198: 80010eec     0 NOTYPE  GLOBAL DEFAULT    3 _data
+   197: 80010e64   128 OBJECT  GLOBAL HIDDEN     3 reg_names_rv32
+   198: 80010ef4     0 NOTYPE  GLOBAL DEFAULT    3 _data
    199: 80001310     4 FUNC    GLOBAL HIDDEN     1 __am_audio_play
    200: 80001e68   116 FUNC    GLOBAL HIDDEN     1 __ctzsi2
    201: 800000ec   300 FUNC    GLOBAL HIDDEN     1 audio_test
    202: 8009e000     0 NOTYPE  GLOBAL DEFAULT    7 _end
    203: 80001024    12 FUNC    GLOBAL HIDDEN     1 halt
-   204: 80010c4c    15 OBJECT  GLOBAL HIDDEN     3 code
+   204: 80010c54    15 OBJECT  GLOBAL HIDDEN     3 code
    205: 80001738    88 FUNC    GLOBAL HIDDEN     1 protect
    206: 80001314     8 FUNC    GLOBAL HIDDEN     1 __am_disk_config
    207: 80000700   432 FUNC    GLOBAL HIDDEN     1 update
