@@ -35,6 +35,7 @@ void print_context(struct Context *ctx) {
 Context* __am_irq_handle(Context *c) {
   if (user_handler) {
     Event ev = {0};
+    printf("%u\n", c->mcause);
     // !!! only deal with ev.event until now
     switch (c->mcause) {
       case 0xb: ev.event = EVENT_YIELD; break;
