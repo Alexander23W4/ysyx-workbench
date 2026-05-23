@@ -10353,6 +10353,6 @@
 0x800014d4:     34 20 22 f3     csrr	t0, mcause
 0x800014d8:     30 00 23 73     csrr	t1, mstatus
 [1;34m[src/cpu/cpu-exec.c:234 cpu_exec] nemu: [1;31mABORT[0m at pc = 0x800014d8[0m
-[1;34m[src/cpu/cpu-exec.c:59 statistic] host time spent = 28,235 us[0m
+[1;34m[src/cpu/cpu-exec.c:59 statistic] host time spent = 26,574 us[0m
 [1;34m[src/cpu/cpu-exec.c:60 statistic] total guest instructions = 6,693[0m
-[1;34m[src/cpu/cpu-exec.c:61 statistic] simulation frequency = 237,046 inst/s[0m
+[1;34m[src/cpu/cpu-exec.c:61 statistic] simulation frequency = 251,862 inst/s[0m
