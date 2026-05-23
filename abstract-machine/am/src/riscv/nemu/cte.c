@@ -17,10 +17,9 @@ void print_context(struct Context *ctx) {
     printf("[Context] Pointer is NULL!\n");
     return;
   }
-  printf("Address of Context struct: %p\n", (void*)ctx);
   
   for (int i = 0; i < 32; i++) {
-    printf("%s: %d  ", reg_names_rv32[i], (unsigned long)ctx->gpr[i]);
+    printf("%s: %d  ", reg_names_rv32[i], ctx->gpr[i]);
     if ((i + 1) % 4 == 0) {
       printf("\n");
     }
@@ -35,13 +34,12 @@ void print_context(struct Context *ctx) {
 Context* __am_irq_handle(Context *c) {
   if (user_handler) {
     Event ev = {0};
-    printf("%d\n", c->mcause);
     // !!! only deal with ev.event until now
     switch (c->mcause) {
       case 0xb: ev.event = EVENT_YIELD; break;
       default: ev.event = EVENT_ERROR; break;
     }
-    print_context(c);
+    // print_context(c);
     c = user_handler(ev, c);   // call exception process guest call back function (Guest do some arrangement)
     assert(c != NULL);
   }
