@@ -192,7 +192,7 @@ Disassembly of section .text:
 800002b8:	00f12623          	sw	a5,12(sp)
 800002bc:	00c12783          	lw	a5,12(sp)
 800002c0:	fef758e3          	bge	a4,a5,800002b0 <vm_handler+0x50>
-800002c4:	00842583          	lw	a1,8(s0)
+800002c4:	00042583          	lw	a1,0(s0)
 800002c8:	00002517          	auipc	a0,0x2
 800002cc:	ba850513          	addi	a0,a0,-1112 # 80001e70 <_etext+0xe0>
 800002d0:	3c8010ef          	jal	ra,80001698 <printf>
@@ -1369,7 +1369,7 @@ Disassembly of section .text:
 800013d4:	03010113          	addi	sp,sp,48
 800013d8:	00008067          	ret
 800013dc:	00008067          	ret
-800013e0:	01000613          	li	a2,16
+800013e0:	01100613          	li	a2,17
 800013e4:	00001597          	auipc	a1,0x1
 800013e8:	75c58593          	addi	a1,a1,1884 # 80002b40 <mainargs+0x138>
 800013ec:	00001517          	auipc	a0,0x1
