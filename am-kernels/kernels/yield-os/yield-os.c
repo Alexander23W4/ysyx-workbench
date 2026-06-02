@@ -4,7 +4,14 @@
 #define STACK_SIZE (4096 * 8)
 
 /*
-  all that needs to be done is to return the cp pointer from the PCB to the CTE's __am_irq_handle()
+Whole Structure of CTE: 
+  OS-Context-Switch program(Host Context storage & switch)       
+  OS-Event-Handler    [Code area]
+  OS-Guest-Context_init   [Code area]
+
+  Guest-Handler Program   [Code area]
+
+  PCB (Stack   Context)     Program Code (Function)   [Stack area, Code area]
 */
 
 /*
@@ -26,15 +33,16 @@
 │                         │                                                 │
 pcb->cp 占用了这里        整个 stack[STACK_SIZE] 占满了这一整块空间         栈底(sp的初始起点)
 */
+
 typedef union {
   uint8_t stack[STACK_SIZE];
   struct { Context *cp; };
 } PCB;
 
-// This build 2 * 4KB space at RAM (in general stack, 2 tiny process stack)
+// This build 2 * 4KB space at STACK AREA (in general stack, 2 tiny process stack)
 static PCB pcb[2], pcb_boot, *current = &pcb_boot;   
 
-// programs in both process
+// programs in both process 
 static void f(void *arg) {
   while (1) {
     putch("?AB"[(uintptr_t)arg > 2 ? 0 : (uintptr_t)arg]);  // "?AB"[1] = 'A'
@@ -43,7 +51,7 @@ static void f(void *arg) {
   }
 }
 
-// schedule, switch process
+// guest-handler, should base on different event
 static Context *schedule(Event ev, Context *prev) {
   current->cp = prev;  // update context of current process
   current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);   // change process
