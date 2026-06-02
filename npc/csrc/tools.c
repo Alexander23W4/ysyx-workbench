@@ -91,6 +91,7 @@ void ram_write(uint32_t addr, uint32_t data, int amount) {
         putc((char)data, stderr);
     }
     else {
+        printf("kkkk1\n");
         if (paddr >= RAM_SIZE * 4){
             printf("invalid ram_write addr, addr: 0x%08X, paddr: 0x%08X\n", addr, paddr);
         }
