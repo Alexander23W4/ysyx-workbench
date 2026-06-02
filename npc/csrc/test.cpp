@@ -53,6 +53,7 @@ int main(int argc, char** argv) {
     while(1){
         // fetch
         uint32_t pc_idx = (top->_pc - RAM_BASE) >> 2; 
+        printf("pc: 0x%8x  ", top->_pc);
         printf("pc_idx: %u\n", pc_idx);
 
         if (pc_idx >= RAM_SIZE || pc_idx < 0){
@@ -79,7 +80,7 @@ int main(int argc, char** argv) {
         cpu.mtvec = top->_mtvec;
         cpu.mcycle = (((uint64_t)(top->_mcycleh)) << 32) + (uint64_t)(top->_mcycle);
 
-        
+
         if(diff_flag == 0){
             init_difftest(diff_so_file, ram, img_size, 1);
             diff_flag = 1;
