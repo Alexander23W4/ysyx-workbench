@@ -44,12 +44,12 @@ void load_memory(char* filename, uint32_t* M, size_t *img_size) {
     assert(fp);
 
     fseek(fp, 0, SEEK_END);   
-    uint32_t size = ftell(fp);    
-    printf("img_size: %u\n", size);
+    size_t size = ftell(fp);   
+    printf("image size: %zu\n", size); 
     fseek(fp, 0, SEEK_SET);      
 
     if (img_size != NULL) {
-        *img_size = (size_t)size;
+        *img_size = size;
     }
 
     size_t loaded_instr = fread(M, sizeof(uint32_t), RAM_SIZE, fp);
