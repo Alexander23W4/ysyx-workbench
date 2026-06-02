@@ -63,7 +63,7 @@ int main(int argc, char** argv) {
 
         top->instr = ram[pc_idx];
         instr = ram[pc_idx];
-        printf("Current instr: 0x%08x \n", ram[pc_idx]);
+        // printf("Current instr: 0x%08x \n", ram[pc_idx]);
         
         // operation a period
         tick(top);
