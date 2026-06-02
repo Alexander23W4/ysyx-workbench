@@ -88,6 +88,7 @@ void ram_write(uint32_t addr, uint32_t data, int amount) {
     uint8_t* ram_byte = (uint8_t*)ram; 
     check((paddr % amount) == 0, "misaligned access, paddr: 0x%08X, amount: %d", paddr, amount);
     if (addr == MMIO_SERIAL){
+        printf("kkkk0\n");
         putc((char)data, stderr);
     }
     else {
