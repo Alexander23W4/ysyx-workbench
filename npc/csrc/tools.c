@@ -98,8 +98,8 @@ void ram_write(uint32_t addr, uint32_t data, int amount) {
         for (int i = 0; i < amount; i++) {
             ram_byte[paddr + i] = (uint8_t)(data >> (8 * i));
         }
-        return;
     }
+    return;
 error:
     assert(0);
 }
