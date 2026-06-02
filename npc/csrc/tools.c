@@ -122,5 +122,4 @@ void prt_gprs(Vtop* top) {
     printf("mcause:  0x%08x\n", top->_mcause);
     printf("mstatus: 0x%08x\n", top->_mstatus);
     printf("mcycle: %" PRIu64 "\n", (((uint64_t)(top->_mcycleh)) << 32) + (uint64_t)(top->_mcycle));
-    printf("-----------------------------------------------------\n");
 }
