@@ -87,9 +87,13 @@ void ram_write(uint32_t addr, uint32_t data, int amount) {
     assert(amount <= 4 && amount >= 1);
     uint8_t* ram_byte = (uint8_t*)ram; 
     check((paddr % amount) == 0, "misaligned access, paddr: 0x%08X, amount: %d", paddr, amount);
-    if (paddr >= RAM_SIZE * 4){
+    if (addr == MMIO_SERIAL){
+        putc((char)data, stderr);
+    }
+    else if (paddr >= RAM_SIZE * 4){
         printf("invalid ram_write addr, addr: 0x%08X, paddr: 0x%08X\n", addr, paddr);
     }
+
     for (int i = 0; i < amount; i++) {
         ram_byte[paddr + i] = (uint8_t)(data >> (8 * i));
     }

@@ -16,6 +16,9 @@
 #define MEMORY_LOAD_EFFECTIVENESS 20000
 #define DIFF_TEST 1
 #define RAM_BASE 0x80000000
+
+#define MMIO_SERIAL 0xa00003f8
+
 extern char* diff_so_file;
 extern int endprog;
 extern const char *regs_name[];
