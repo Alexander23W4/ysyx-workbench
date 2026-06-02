@@ -90,14 +90,16 @@ void ram_write(uint32_t addr, uint32_t data, int amount) {
     if (addr == MMIO_SERIAL){
         putc((char)data, stderr);
     }
-    else if (paddr >= RAM_SIZE * 4){
-        printf("invalid ram_write addr, addr: 0x%08X, paddr: 0x%08X\n", addr, paddr);
-    }
+    else {
+        if (paddr >= RAM_SIZE * 4){
+            printf("invalid ram_write addr, addr: 0x%08X, paddr: 0x%08X\n", addr, paddr);
+        }
 
-    for (int i = 0; i < amount; i++) {
-        ram_byte[paddr + i] = (uint8_t)(data >> (8 * i));
+        for (int i = 0; i < amount; i++) {
+            ram_byte[paddr + i] = (uint8_t)(data >> (8 * i));
+        }
+        return;
     }
-    return;
 error:
     assert(0);
 }
