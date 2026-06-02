@@ -116,7 +116,7 @@ void prt_gprs(Vtop* top) {
             if (count % 4 == 0) printf("\n                | "); 
         }
     }
-    printf("--------------------- CSR State ---------------------\n");
+    printf("\n");
     printf("mtvec:   0x%08x\n", top->_mtvec);
     printf("mepc:    0x%08x\n", top->_mepc);
     printf("mcause:  0x%08x\n", top->_mcause);
