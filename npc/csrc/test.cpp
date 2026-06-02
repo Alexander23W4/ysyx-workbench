@@ -98,6 +98,7 @@ int main(int argc, char** argv) {
             printf("Hit ebreak instr, program end.\n");
             break;
         }
+        prt_gprs(top);
     }
 
     // final check
