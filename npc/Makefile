@@ -15,8 +15,8 @@ EXE=$(OBJ_DIR)/V$(TOP_MODULE)
 ALL_SOURCES=$(shell find ./vsrc -name "*.v")
 SOURCES=./vsrc/dbg_register.v ./vsrc/decode.v
 
-INC_SOURCES=-CFLAGS "-I./csrc -I./csrc/difftest"
-GDB_INC_SOURCES=-CFLAGS "-g -I./csrc -I./csrc/difftest"
+INC_SOURCES=-CFLAGS "-I./csrc -I./csrc/difftest -I./csrc/trace"
+GDB_INC_SOURCES=-CFLAGS "-g -I./csrc -I./csrc/difftest -I./csrc/trace"
 
 # Verilator basic setup
 # for WARNING_IGNORE_FLAG : -Wno-xxx
@@ -29,23 +29,23 @@ WARNING_IGNORE_FLAG=-Wno-UNUSEDSIGNAL
 STATIC_CHECK_FLAG=--lint-only
 WAVE_GEN_FLAG=--trace
 TOP_FLAG=--top-module
-DIFF_TEST=1    
-LOG_FILE=./record.txt
+
+# features
+DIFF_TEST_ENABLE=1
+TRACE_ENABLE=1
+
 
 NPC_EXE=$(NPC_HOME)/obj_dir/Vtop
 ARGS=$(IMAGE).bin
 
+# config macro generation
+-include $(NPC_HOME)/scripts/config.mk 
+
 # difftest 
-ifneq ($(DIFF_TEST),)
+ifeq ($(DIFF_TEST_ENABLE),1)
 DIFF_REF_SO=$(NEMU_HOME)/build/riscv32-nemu-interpreter-so
 ARGS+=-d $(DIFF_REF_SO)
 endif
-
-
-
-
-$(LOG_FILE):
-	touch $(LOG_FILE)
 
 
 runtrace:
@@ -61,7 +61,7 @@ trace:
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(WAVE_GEN_FLAG) $(V_SRC) $(CPP_SRC)
 
 # 3. --cc --exe --build -j 0 -Wall
-fasts: 
+fasts:
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) $(V_SRC) $(SOURCES) $(CPP_SRC) $(INC_SOURCES)
 
 npc-gdb:
@@ -82,8 +82,9 @@ top:
 	make clean
 	$(VERILATOR) $(TOP_FLAG) $(TOP_MODULE) $(V_SRC) $(ALL_SOURCES) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(CPP_SRC)
 
-# clean:
-# 	rm -rf $(OBJ_DIR) 
+clean_npc:
+	rm -rf $(OBJ_DIR) 
+	rm -rf $(NPC_HOME)/build_rsrc/*
 
 .PHONY: all binary trace fast clean run top
 

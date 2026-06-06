@@ -13,11 +13,12 @@ Iteration:
 
 using namespace std;
 int endprog = 0;
-uint32_t* ram = NULL;
+uint32_t* ram = NULL;    
 CPU_state cpu = {};
 size_t img_size;
 uint32_t instr;
 static int diff_flag = 0;
+I_ring_buf ring_buf;
 
 void tick(Vtop* top) {
     top->clk = 0;
@@ -57,7 +58,7 @@ int main(int argc, char** argv) {
         // printf("pc_idx: %u\n", pc_idx);
 
         if (pc_idx >= RAM_SIZE || pc_idx < 0){
-            printf("Invalid pc\n"); 
+            printf("Invalid pc\n");
             break;
         }
 
@@ -68,7 +69,18 @@ int main(int argc, char** argv) {
         // operation a period
         tick(top);
 
-        #if DIFF_TEST
+    #if TRACE_ENABLE
+        // itrace
+    /*
+        trace file
+        addr(pc) instr assembly 
+
+    */
+        get_itrace_line((uint32_t)(top->_pc), &ring_buf);
+
+    #endif
+
+    #if DIFF_TEST_ENABLE
         printf("Difftest circuiting.\n");
         cpu.pc = top->_pc;
         for (int i = 0; i < 32; i++) {
@@ -88,7 +100,7 @@ int main(int argc, char** argv) {
         else{
             difftest_step();
         }
-        #endif
+    #endif
 
 
         // check end
@@ -104,11 +116,19 @@ int main(int argc, char** argv) {
     if(top->dbg_reg[10] != 0){   
         printf("HIT BAD TRAP\n");
         printf("ERROR, PROGRAM ENDED, X0 is not equal to 0\n");
+
         prt_gprs(top);
+    #if TRACE_ENABLE
+        i_ring_buf_logout(&ring_buf);
+    #endif
     }
     else{
         printf("HIT GOOD TRAP\n");
     }
+
+#if TRACE_ENABLE
+    close_trace_file();
+#endif
 
     top->final();
     free(ram);
