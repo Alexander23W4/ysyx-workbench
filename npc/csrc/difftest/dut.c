@@ -79,7 +79,6 @@ static void checkregs(CPU_state *ref) {
     printf("Difftest Abort.\n");
     difftest_abort_print(ref);
   #if TRACE_ENABLE
-    printf("_+_+_+_\n");
     i_ring_buf_logout(&ring_buf);
   #endif
     assert(0);

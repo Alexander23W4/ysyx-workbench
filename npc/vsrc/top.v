@@ -276,7 +276,7 @@ decode Decode(
 */
 
     assign wdata = ({32{lui}} & immU) | 
-                   ({32{add | addi | auipc}} & add_rst) | 
+                   ({32{add | addi | auipc}} & (add_rst + 1)) | 
                    ({32{jalr | jal}} & pc_next_dft) |
                    ({32{lw}} & lw_rst) |
                    ({32{lbu}} & lbu_rst) |
