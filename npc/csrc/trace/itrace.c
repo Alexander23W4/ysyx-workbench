@@ -29,9 +29,7 @@ void get_itrace_line(uint32_t pc, I_ring_buf* i_ring_buf) {
         if (strncmp(line, target, 8) == 0) {   // find pc
             int idx = (i_ring_buf->amt) % MAX_LOGAMT;
         
-            strncpy(i_ring_buf->ring_buf[idx], line, MAX_LOGBUF - 1);
-            
-            i_ring_buf->ring_buf[idx][MAX_LOGBUF - 1] = '\0';
+            snprintf(i_ring_buf->ring_buf[idx], MAX_LOGBUF, "%s", line);
             i_ring_buf->amt++;
             last_pc = pc;
             return;
