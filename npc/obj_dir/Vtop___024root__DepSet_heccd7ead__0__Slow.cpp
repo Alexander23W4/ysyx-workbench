@@ -747,7 +747,7 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                & vlSelf->instr)) 
                                | (((- (IData)(((IData)(vlSelf->top__DOT____VdfgTmp_h71776512__0) 
                                                | (IData)(vlSelf->top__DOT__auipc)))) 
-                                   & ((IData)(1U) + vlSelf->top__DOT__add_rst)) 
+                                   & vlSelf->top__DOT__add_rst) 
                                   | (((- (IData)(((IData)(vlSelf->top__DOT__jal) 
                                                   | (IData)(vlSelf->top__DOT__jalr)))) 
                                       & ((IData)(4U) 
