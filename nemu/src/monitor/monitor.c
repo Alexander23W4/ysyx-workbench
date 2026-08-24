@@ -78,20 +78,23 @@ static int parse_args(int argc, char *argv[]) {  // break up (deal with) argumen
     {"diff"     , required_argument, NULL, 'd'},
     {"port"     , required_argument, NULL, 'p'},
     {"help"     , no_argument      , NULL, 'h'},
+    {"elf"      , no_argument      , NULL, 'e'},
     {0          , 0                , NULL,  0 },
   };
 
   int o;
-  while ( (o = getopt_long(argc, argv, "-bhl:d:p:", table, NULL)) != -1) {   
+  while ( (o = getopt_long(argc, argv, "-bhle:d:p:", table, NULL)) != -1) {   
     switch (o) {
       case 'b': sdb_set_batch_mode(); break;           // set batch mode == true
+      case 'e': 
       case 'p': sscanf(optarg, "%d", &difftest_port); break;   // scanf (stdin)   fscanf(file)  sscanf(string)
       case 'l': log_file = optarg; break;
       case 'd': diff_so_file = optarg; break;
       case 1: img_file = optarg; return 0;
       default:
         printf("Usage: %s [OPTION...] IMAGE [args]\n\n", argv[0]);
-        printf("\t-b,--batch              run with batch mode\n");
+        printf("\t-b,--batch              run in batch mode\n");
+        printf("\t-e,--elf                send guest elf to nemu\n");
         printf("\t-l,--log=FILE           output log to FILE\n");
         printf("\t-d,--diff=REF_SO        run DiffTest with reference REF_SO\n");
         printf("\t-p,--port=PORT          run DiffTest with port PORT\n");

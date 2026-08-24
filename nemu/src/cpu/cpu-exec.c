@@ -51,7 +51,7 @@ void statistic() {
   } 
 
 #if _LIMITED_ITRACE_REC_AVIL
-  i_ring_buf_logout(&i_ring_buf);
+  i_ring_buf_logout(&i_ring_buf);   // ouput itraces in i_ring_buf to i_ring_buf-file
 #endif
 
   IFNDEF(CONFIG_TARGET_AM, setlocale(LC_NUMERIC, ""));
@@ -99,8 +99,7 @@ static void trace_and_difftest(Decode *_this, vaddr_t dnpc, vaddr_t pre_pc) {   
 
 // output itrace to cmd
   if (g_print_step) { 
-    IFDEF(CONFIG_ITRACE, puts(_this->logbuf)); 
-    printf("%s\n", ANSI_FMT("***哈哈哈***", ANSI_FG_CYAN));
+    IFDEF(CONFIG_ITRACE, puts(_this->logbuf));   // // if so many instr exec once, do not output itrace to cmd (check in cpu_exec)
   }
 
 // difftest
@@ -188,8 +187,8 @@ translate them into function names  (Throught ELF file)
 #if CONFIG_MTRACE
   if(mtrace_flag != 0){
     p += sprintf(p, "                   ");
-    if(mtrace_flag == 1){
-      p += sprintf(p, "M_read: [ADDR]0x%08x, [DATA]0x%08x (%d)\n", mem_addr, content, content);
+    if(mtrace_flag == 1){    // mtrace_flag is changed in vaddr.c -> vaddr_read/write
+      p += sprintf(p, "M_read: [ADDR]0x%08x, [DATA]0x%08x (%d)\n", mem_addr, content, content);   
     }
     else if(mtrace_flag == 2){
       p += sprintf(p, "M_write: [ADDR]0x%08x, [DATA]0x%08x (%d)\n", mem_addr, content, content);
@@ -225,7 +224,7 @@ static void execute(uint64_t n) {
 
 /* Simulate how the CPU works. */
 void cpu_exec(uint64_t n) {
-  g_print_step = (n < MAX_INST_TO_PRINT);
+  g_print_step = (n < MAX_INST_TO_PRINT);     // if so many instr exec once, do not output itrace to cmd
   switch (nemu_state.state) {  // start state checking
     case NEMU_END: 
     case NEMU_ABORT: 
