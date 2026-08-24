@@ -57,6 +57,7 @@ int main(int argc, char *argv[]) {   // the args will diliver to init_monitor ->
 
 
 void _check_args(int argc, char** argv){
+  printf("***PRINT ARGUMENTS!\n");
   for (int i = 0; i < argc; i++)
   {
     printf("arg%d: %s\n", i, argv[i]);
