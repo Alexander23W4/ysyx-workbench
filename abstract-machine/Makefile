@@ -265,6 +265,8 @@
 # ARCH_H := arch/riscv.h
 
 # ---------------------------------------------------------------------------------------------------------------------------
+# run 命令是在具体的platform那里定义的, nemu, npc都有自己的make run定义
+
 ### *Get a more readable version of this Makefile* by `make html` (requires python-markdown)
 html:
 	cat Makefile | sed 's/^\([^#]\)/    \1/g' | markdown_py > Makefile.html
@@ -300,7 +302,7 @@ ARCH_SPLIT = $(subst -, ,$(ARCH))
 ISA        = $(word 1,$(ARCH_SPLIT))
 PLATFORM   = $(word 2,$(ARCH_SPLIT))
 
-### Check if there is something to build
+### Check if there is something to build     SRCS在这里是 用户文件 比如dummy.c
 ifeq ($(flavor SRCS), undefined)
   $(error Nothing to build)
 endif
@@ -320,7 +322,8 @@ IMAGE_REL = build/$(NAME)-$(ARCH)      # image relative
 IMAGE     = $(abspath $(IMAGE_REL))
 ARCHIVE   = $(WORK_DIR)/build/$(NAME)-$(ARCH).a
 
-### Collect the files to be linked: object files (`.o`) and libraries (`.a`)
+### Collect the files to be linked: object files (`.o`) and libraries (`.a`)  OBJS是用户文件('dummy.c)
+# 这一步定义完, linkage还只有用户文件, 之后LIB_TEMPLATE这个函数还会吧libs里面的文件都加进去, 最终linkage就包含所有需要编译的文件了, 然后送去链接生成IMG.elf
 OBJS      = $(addprefix $(DST_DIR)/, $(addsuffix .o, $(basename $(SRCS))))
 LIBS     := $(sort $(LIBS) am klib) # lazy evaluation ("=") causes infinite recursions
 LINKAGE   = $(OBJS)  # library archives are added by LIB_TEMPLATE below
@@ -353,7 +356,7 @@ CXXFLAGS +=  $(CFLAGS) -ffreestanding -fno-rtti -fno-exceptions
 ASFLAGS  += -MMD $(INCFLAGS)
 LDFLAGS  += -z noexecstack $(addprefix -T, $(LDSCRIPTS))
 
-## 4. Arch-Specific Configurations
+## 4. Arch-Specific Configurations  这里就把run的 platform specific定义拉过来了
 
 ### Paste in arch-specific configurations (e.g., from `scripts/x86_64-qemu.mk`)
 -include $(AM_HOME)/scripts/$(ARCH).mk
@@ -403,6 +406,7 @@ endif
 
 
 ### Rule (link): objects (`*.o`) and libraries (`*.a`) -> `IMAGE.elf`, the final ELF binary to be packed into image (ld)
+# 这里的linkage就包含了所有的.o和.a, 所以到这一步保证已经编译生成.a和.o, 之后就link就行了
 $(IMAGE).elf: $(LINKAGE) $(LDSCRIPTS)
 	@echo \# Creating image [$(ARCH)]
 	@echo + LD "->" $(IMAGE_REL).elf
