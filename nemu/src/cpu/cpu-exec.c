@@ -100,6 +100,7 @@ static void trace_and_difftest(Decode *_this, vaddr_t dnpc, vaddr_t pre_pc) {   
 // output itrace to cmd
   if (g_print_step) { 
     IFDEF(CONFIG_ITRACE, puts(_this->logbuf)); 
+    printf("%s\n", ANSI_FMT("***哈哈哈***", ANSI_FG_CYAN));
   }
 
 // difftest
