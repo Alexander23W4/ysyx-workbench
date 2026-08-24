@@ -57,7 +57,7 @@ int main(int argc, char *argv[]) {   // the args will diliver to init_monitor ->
 
 
 void _check_args(int argc, char** argv){
-  printf("***PRINT ARGUMENTS!***\n");
+  printf("%s\n", ANSI_FMT("***PRINT ARGUMENTS!***", ANSI_FG_GREEN));
   for (int i = 0; i < argc; i++)
   {
     printf("arg%d: %s\n", i, argv[i]);
