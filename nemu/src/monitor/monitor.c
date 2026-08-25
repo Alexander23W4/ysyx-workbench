@@ -88,10 +88,10 @@ static int parse_args(int argc, char *argv[]) {  // break up (deal with) argumen
   while ( (o = getopt_long(argc, argv, "-bhle:d:p:", table, NULL)) != -1) {   
     printf("^&^&^&^&^&^&\n");
     switch (o) {
-      case 'b': sdb_set_batch_mode();printf("^&^&^&^&^&^&\n"); break;           // set batch mode == true
+      case 'b': sdb_set_batch_mode(); break;           // set batch mode == true
       case 'e': ftrace_init(argv[argc - 1]); break;
       case 'p': sscanf(optarg, "%d", &difftest_port); break;   // scanf (stdin)   fscanf(file)  sscanf(string)
-      case 'l': log_file = optarg; break;
+      case 'l': log_file = optarg; printf("^&^&^&^&^&^&\n"); break;
       case 'd': diff_so_file = optarg; break;
       case 1: img_file = optarg; return 0;
       default:
