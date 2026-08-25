@@ -222,6 +222,7 @@ translate them into function names  (Throught ELF file)
 #endif
 
 #if CONFIG_MTRACE
+  printf("MTRACE!!!\n");
   int mtrace_len = 0;
   if(mtrace_flag != 0){
     if(mtrace_flag == 1){    // mtrace_flag is changed in vaddr.c -> vaddr_read/write
