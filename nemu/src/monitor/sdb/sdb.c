@@ -79,7 +79,6 @@ static char* rl_gets() {
 
 void sdb_set_batch_mode() {
   is_batch_mode = true;
-  // printf("^&^&^&^&^&^&\n");
 }
 
 
