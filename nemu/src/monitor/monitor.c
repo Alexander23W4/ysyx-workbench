@@ -16,6 +16,7 @@
 #include <isa.h>
 #include <memory/paddr.h>
 #include "/home/wang/InternalDependent_ysyx-workbench/nemu/src/cpu/trace/ftrace.h"
+#include "/home/wang/InternalDependent_ysyx-workbench/nemu/src/cpu/trace/pftrace.h"
 
 void init_rand();
 void init_log(const char *log_file);
@@ -24,6 +25,7 @@ void init_difftest(char *ref_so_file, long img_size, int port);
 void init_device();
 void init_sdb();
 void init_disasm();
+
 
 static void welcome() {    // welcome
   Log("Trace: %s", MUXDEF(CONFIG_TRACE, ANSI_FMT("ON", ANSI_FG_GREEN), ANSI_FMT("OFF", ANSI_FG_RED)));
@@ -86,7 +88,7 @@ static int parse_args(int argc, char *argv[]) {  // break up (deal with) argumen
   while ( (o = getopt_long(argc, argv, "-bhle:d:p:", table, NULL)) != -1) {   
     switch (o) {
       case 'b': sdb_set_batch_mode(); break;           // set batch mode == true
-      case 'e': 
+      case 'e': ftrace_init(argv[argc - 1]); break;
       case 'p': sscanf(optarg, "%d", &difftest_port); break;   // scanf (stdin)   fscanf(file)  sscanf(string)
       case 'l': log_file = optarg; break;
       case 'd': diff_so_file = optarg; break;
