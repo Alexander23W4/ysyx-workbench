@@ -43,8 +43,8 @@ void ftrace_init(const char* dir){
     Elf32_Ehdr* ehdr = map_elf_file(elf_file, &file_size);
     fill_symbols(ehdr);
     printf("YYYY&&&: Symbol Names in Symarr: %s\n", Func_symbols[0].name);
-    unmap_elf_file(ehdr, file_size);
     print_func_syms();
+    unmap_elf_file(ehdr, file_size);
 }
 
 
