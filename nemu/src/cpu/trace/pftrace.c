@@ -86,6 +86,7 @@ void fill_symbols(Elf32_Ehdr *ehdr){
         
         if (type == STT_FUNC) {
             Func_symbols[function_amt].name = strtab + sym->st_name;
+            printf("%d\n", i);
             printf("XXXX: Symbol Names in Strtab: %s\n", strtab + sym->st_name);
             Func_symbols[function_amt].low_addr = sym->st_value;
             Func_symbols[function_amt].high_addr = sym->st_value + sym->st_size;
