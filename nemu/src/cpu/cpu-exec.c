@@ -247,8 +247,7 @@ translate them into function names  (Throught ELF file)
   }
 
   p += mtrace_len;
-  int mtrace_remain_space = 50 - mtrace_len;
-  printf("---->%d\n", mtrace_remain_space);
+  int mtrace_remain_space = 70 - mtrace_len;
   memset(p, ' ', mtrace_remain_space);   // ****
   p += mtrace_remain_space;
   
