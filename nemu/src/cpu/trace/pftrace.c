@@ -43,8 +43,8 @@ void ftrace_init(const char* dir){
     Elf32_Ehdr* ehdr = map_elf_file(elf_file, &file_size);
     fill_symbols(ehdr);
     printf("YYYY&&&: Symbol Names in Symarr: %s\n", Func_symbols[0].name);
-    print_func_syms();
     unmap_elf_file(ehdr, file_size);
+    print_func_syms();
 }
 
 
@@ -86,7 +86,8 @@ void fill_symbols(Elf32_Ehdr *ehdr){
         int type = ELF32_ST_TYPE(sym->st_info);
         
         if (type == STT_FUNC) {
-            Func_symbols[function_amt].name = strtab + sym->st_name;
+            strcpy(Func_symbols[function_amt].name, strtab + sym->st_name);
+            // Func_symbols[function_amt].name = strtab + sym->st_name;
             printf("XXXX: Symbol Names in Strtab: %s\n", strtab + sym->st_name);
             Func_symbols[function_amt].low_addr = sym->st_value;
             Func_symbols[function_amt].high_addr = sym->st_value + sym->st_size;
