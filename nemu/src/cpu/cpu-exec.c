@@ -171,6 +171,7 @@ We can record the destination address in the function call instruction, indicati
 translate them into function names  (Throught ELF file)
 */
 #if CONFIG_FTRACE
+  printf("FTRACE!!!\n");
   // int jump_status = sieve_jump_func(s->isa.inst);
   // if(jump_status == 0 || jump_status == 1){
   //   p += sprintf(p, "                   ");
