@@ -10,27 +10,25 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x80000000
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          5372 (bytes into file)
+  Start of section headers:          4944 (bytes into file)
   Flags:                             0x0
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
   Number of program headers:         3
   Size of section headers:           40 (bytes)
-  Number of section headers:         10
-  Section header string table index: 9
+  Number of section headers:         8
+  Section header string table index: 7
 
 Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
-  [ 1] .text             PROGBITS        80000000 001000 000118 00  AX  0   0  4
-  [ 2] .rodata           PROGBITS        80000118 001118 000040 00   A  0   0  4
-  [ 3] .data             PROGBITS        80000158 001158 000034 00  WA  0   0  4
-  [ 4] .bss              NOBITS          8000018c 00118c 00003c 00  WA  0   0  4
-  [ 5] .comment          PROGBITS        00000000 00118c 00002b 01  MS  0   0  1
-  [ 6] .riscv.attributes RISCV_ATTRIBUTE 00000000 0011b7 00001f 00      0   0  1
-  [ 7] .symtab           SYMTAB          00000000 0011d8 000230 10      8  16  4
-  [ 8] .strtab           STRTAB          00000000 001408 0000a5 00      0   0  1
-  [ 9] .shstrtab         STRTAB          00000000 0014ad 00004f 00      0   0  1
+  [ 1] .text             PROGBITS        80000000 001000 000038 00  AX  0   0  4
+  [ 2] .rodata           PROGBITS        80000038 001038 000040 00   A  0   0  4
+  [ 3] .comment          PROGBITS        00000000 001078 00002b 01  MS  0   0  1
+  [ 4] .riscv.attributes RISCV_ATTRIBUTE 00000000 0010a3 00001f 00      0   0  1
+  [ 5] .symtab           SYMTAB          00000000 0010c4 0001b0 10      6  12  4
+  [ 6] .strtab           STRTAB          00000000 001274 000095 00      0   0  1
+  [ 7] .shstrtab         STRTAB          00000000 001309 000044 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -41,15 +39,15 @@ There are no section groups in this file.
 
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  RISCV_ATTRIBUT 0x0011b7 0x00000000 0x00000000 0x0001f 0x00000 R   0x1
-  LOAD           0x001000 0x80000000 0x80000000 0x00158 0x00158 R E 0x1000
-  LOAD           0x001158 0x80000158 0x80000158 0x00034 0x00070 RW  0x1000
+  RISCV_ATTRIBUT 0x0010a3 0x00000000 0x00000000 0x0001f 0x00000 R   0x1
+  LOAD           0x001000 0x80000000 0x80000000 0x00078 0x00078 R E 0x1000
+  LOAD           0x000094 0x00000000 0x00000000 0x00000 0x00000     0x1000
 
  Section to Segment mapping:
   Segment Sections...
    00     .riscv.attributes 
    01     .text .rodata 
-   02     .data .bss 
+   02     
 
 There is no dynamic section in this file.
 
@@ -57,43 +55,35 @@ There are no relocations in this file.
 
 The decoding of unwind sections for machine type RISC-V is not currently supported.
 
-Symbol table '.symtab' contains 35 entries:
+Symbol table '.symtab' contains 27 entries:
    Num:    Value  Size Type    Bind   Vis      Ndx Name
      0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND 
      1: 80000000     0 SECTION LOCAL  DEFAULT    1 .text
-     2: 80000118     0 SECTION LOCAL  DEFAULT    2 .rodata
-     3: 80000158     0 SECTION LOCAL  DEFAULT    3 .data
-     4: 8000018c     0 SECTION LOCAL  DEFAULT    4 .bss
-     5: 00000000     0 SECTION LOCAL  DEFAULT    5 .comment
-     6: 00000000     0 SECTION LOCAL  DEFAULT    6 .riscv.attributes
-     7: 00000000     0 FILE    LOCAL  DEFAULT  ABS start.o
-     8: 80000000     0 NOTYPE  LOCAL  DEFAULT    1 $x
-     9: 00000000     0 FILE    LOCAL  DEFAULT  ABS fact.c
-    10: 80000010     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    11: 80000028     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    12: 00000000     0 FILE    LOCAL  DEFAULT  ABS trm.c
-    13: 800000ec     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    14: 800000f8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    15: 80000118    64 OBJECT  LOCAL  DEFAULT    2 mainargs
-    16: 800000f8    32 FUNC    GLOBAL HIDDEN     1 _trm_init
-    17: 80009000     0 NOTYPE  GLOBAL DEFAULT    4 _stack_pointer
-    18: 8000018c    60 OBJECT  GLOBAL HIDDEN     4 f
-    19: 80000118     0 NOTYPE  GLOBAL DEFAULT    1 _etext
-    20: 80000000     0 NOTYPE  GLOBAL DEFAULT  ABS _pmem_start
-    21: 8000018c     0 NOTYPE  GLOBAL DEFAULT    4 _bss_start
-    22: 8000018c     0 NOTYPE  GLOBAL DEFAULT    3 edata
-    23: 80009000     0 NOTYPE  GLOBAL DEFAULT    4 _heap_start
-    24: 80001000     0 NOTYPE  GLOBAL DEFAULT    4 _stack_top
-    25: 80009000     0 NOTYPE  GLOBAL DEFAULT    4 end
-    26: 80000010    24 FUNC    GLOBAL HIDDEN     1 check
-    27: 80000118     0 NOTYPE  GLOBAL DEFAULT    1 etext
-    28: 80000000    16 FUNC    GLOBAL DEFAULT    1 _start
-    29: 00000000     0 NOTYPE  GLOBAL DEFAULT  ABS _entry_offset
-    30: 80000028   196 FUNC    GLOBAL HIDDEN     1 main
-    31: 8000018c     0 NOTYPE  GLOBAL DEFAULT    3 _data
-    32: 80000158    52 OBJECT  GLOBAL HIDDEN     3 ans
-    33: 80009000     0 NOTYPE  GLOBAL DEFAULT    4 _end
-    34: 800000ec    12 FUNC    GLOBAL HIDDEN     1 halt
+     2: 80000038     0 SECTION LOCAL  DEFAULT    2 .rodata
+     3: 00000000     0 SECTION LOCAL  DEFAULT    3 .comment
+     4: 00000000     0 SECTION LOCAL  DEFAULT    4 .riscv.attributes
+     5: 00000000     0 FILE    LOCAL  DEFAULT  ABS start.o
+     6: 80000000     0 NOTYPE  LOCAL  DEFAULT    1 $x
+     7: 00000000     0 FILE    LOCAL  DEFAULT  ABS dummy.c
+     8: 80000010     0 NOTYPE  LOCAL  DEFAULT    1 $x
+     9: 00000000     0 FILE    LOCAL  DEFAULT  ABS trm.c
+    10: 80000018     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    11: 80000038    64 OBJECT  LOCAL  DEFAULT    2 mainargs
+    12: 80000018    32 FUNC    GLOBAL HIDDEN     1 _trm_init
+    13: 80009000     0 NOTYPE  GLOBAL DEFAULT    2 _stack_pointer
+    14: 80000038     0 NOTYPE  GLOBAL DEFAULT    1 _etext
+    15: 80000000     0 NOTYPE  GLOBAL DEFAULT  ABS _pmem_start
+    16: 80000078     0 NOTYPE  GLOBAL DEFAULT    2 _bss_start
+    17: 80000078     0 NOTYPE  GLOBAL DEFAULT    2 edata
+    18: 80009000     0 NOTYPE  GLOBAL DEFAULT    2 _heap_start
+    19: 80001000     0 NOTYPE  GLOBAL DEFAULT    2 _stack_top
+    20: 80009000     0 NOTYPE  GLOBAL DEFAULT    2 end
+    21: 80000038     0 NOTYPE  GLOBAL DEFAULT    1 etext
+    22: 80000000    16 FUNC    GLOBAL DEFAULT    1 _start
+    23: 00000000     0 NOTYPE  GLOBAL DEFAULT  ABS _entry_offset
+    24: 80000010     8 FUNC    GLOBAL HIDDEN     1 main
+    25: 80000078     0 NOTYPE  GLOBAL DEFAULT    2 _data
+    26: 80009000     0 NOTYPE  GLOBAL DEFAULT    2 _end
 
 No version information found in this file.
 Attribute Section: riscv
