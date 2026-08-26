@@ -64,6 +64,7 @@ void difftest_skip_dut(int nr_ref, int nr_dut) {
   After the above initialization, the DUT and REF are in the same state.
 */
 void init_difftest(char *ref_so_file, long img_size, int port) {
+  printf("XXXXXX!!!\n");
   assert(ref_so_file != NULL);      // Open the incoming dynamic library file ref_so_file.
 
   // Resolve and relocate the API symbols in the dynamic libraries through dynamic loading, and return their addresses.
