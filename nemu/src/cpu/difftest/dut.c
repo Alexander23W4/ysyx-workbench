@@ -64,7 +64,6 @@ void difftest_skip_dut(int nr_ref, int nr_dut) {
   After the above initialization, the DUT and REF are in the same state.
 */
 void init_difftest(char *ref_so_file, long img_size, int port) {
-  printf("XXXXXX!!!\n");
   assert(ref_so_file != NULL);      // Open the incoming dynamic library file ref_so_file.
 
   // Resolve and relocate the API symbols in the dynamic libraries through dynamic loading, and return their addresses.
@@ -86,6 +85,9 @@ void init_difftest(char *ref_so_file, long img_size, int port) {
 
   void (*ref_difftest_init)(int) = dlsym(handle, "difftest_init");
   assert(ref_difftest_init);
+
+  printf("%s", ANSI_FMT("REF_SO file mapped successfully: ", ANSI_FG_CYAN));
+  printf("%s\n", ref_so_file);
 
   Log("Differential testing: %s", ANSI_FMT("ON", ANSI_FG_GREEN));
   Log("The result of every instruction will be compared with %s. "
