@@ -231,7 +231,7 @@ translate them into function names  (Throught ELF file)
   }
 
   p += ftrace_len;
-  int ftrace_remain_space = 50 - ftrace_len;
+  int ftrace_remain_space = 70 - ftrace_len;
   memset(p, ' ', ftrace_remain_space);
   p += ftrace_remain_space;
 
