@@ -199,7 +199,6 @@ translate them into function names  (Throught ELF file)
 
   if(current_inst == 0x00008067){
     // ret 
-    printf("FTRACE!!!\n");
     for (int i = 0; i < function_amt; i++)
     {
       if((s->pc < Func_symbols[i].high_addr) && (s->pc >= Func_symbols[i].low_addr)){
@@ -213,7 +212,6 @@ translate them into function names  (Throught ELF file)
   }
   else if(((current_inst & 0x7F) == 0x6F) || (((current_inst & 0x7F) == 0x67) && (((current_inst >> 12) & 0x7) == 0))){
     // jal or jalr
-    printf("FTRACE!!!\n");
     for (int i = 0; i < function_amt; i++)
     {
       if((s->pc < Func_symbols[i].high_addr) && (s->pc >= Func_symbols[i].low_addr)){
@@ -236,7 +234,6 @@ translate them into function names  (Throught ELF file)
 #if CONFIG_MTRACE
   int mtrace_len = 0;
   if(mtrace_flag != 0){
-    printf("MTRACE!!!\n");
     if(mtrace_flag == 1){    // mtrace_flag is changed in vaddr.c -> vaddr_read/write
       mtrace_len = sprintf(p, "M_read: [ADDR]0x%08x, [DATA]0x%08x (%d)\n", mem_addr, content, content);   
     }
