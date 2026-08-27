@@ -28,6 +28,7 @@ void final_check(Vtop* top){
 
 
 void parse_args(int argc, char *argv[]) {
+    printf("%s", ANSI_FMT("ARGS: \n", ANSI_FG_CYAN));
     for (int i = 0; i < argc; i++)
     {
         printf("Argument[%d]: %s\n", i, argv[i]);
