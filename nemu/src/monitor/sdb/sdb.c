@@ -232,7 +232,7 @@ static int cmd_x(char* args){
   }
   else {
     unsigned long base_addr = strtol(arg2, NULL, 16);  // string to long
-    if(base_addr >= PMEM_RIGHT || base_addr < PMEM_LEFT){
+    if(base_addr > PMEM_RIGHT - 3 || base_addr < PMEM_LEFT){
       printf("NOT AVAILABLE BASE ADDR\n");
       return 1;
     }
@@ -240,7 +240,7 @@ static int cmd_x(char* args){
     for (int i = 0; i < N; i++)
     {
       printf("0x%08lx\n", addr);
-      if(addr >= PMEM_RIGHT - 4){
+      if(addr > PMEM_RIGHT - 3){
         printf("HIT THE MEM CELLING WHILE READING\n");
         return 1;
       }
