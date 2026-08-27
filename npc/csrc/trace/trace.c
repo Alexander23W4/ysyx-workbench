@@ -132,11 +132,11 @@ void trace(Vtop* top){
   
 
 
-#if CONFIG_ETRACE
-  if(s->isa.inst == 0x00000073){
-    p += sprintf(p, "[Exception] pc: 0x%08x\n", s->pc);
-  }
-#endif
+    // ETRACE
+    if(top->instr == 0x00000073){
+        p += sprintf(p, "[Exception] pc: 0x%08x\n", pc);
+    }
+
 
     // printf("%d: %s\n", ring.amt, ring.ring_buf[ring_pos]);
     ring.amt++;
