@@ -43,7 +43,8 @@ void parse_args(int argc, char *argv[]) {
         switch (o) {
             case 'd':
                 diff_so_file = optarg;
-                printf("[NPC] Using Difftest REF: %s\n", diff_so_file);
+                printf("%s", ANSI_FMT("[NPC] Using Difftest REF: ", ANSI_FG_CYAN));
+                printf("%s\n", diff_so_file);
                 break;
         }
     }
