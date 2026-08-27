@@ -240,7 +240,7 @@ static int cmd_x(char* args){
     for (int i = 0; i < N; i++)
     {
       printf("0x%08lx\n", addr);
-      if(addr > PMEM_RIGHT - 4){
+      if(addr >= PMEM_RIGHT - 4){
         printf("HIT THE MEM CELLING WHILE READING\n");
       }
       printf("0x%08x\n", paddr_read(addr, 4)); // output 8 bits, if not enough, fill 0 at left
