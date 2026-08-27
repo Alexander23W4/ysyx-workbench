@@ -1,4 +1,4 @@
-#include "/home/wang/InternalDependent_ysyx-workbench/npc/csrc/test.h"
+#include "/home/wang/InternalDependent_ysyx-workbench/npc/include/test.h"
 
 /*
 Iteration:
@@ -19,17 +19,15 @@ CPU_state cpu = {};
 size_t img_size;
 uint32_t instr;
 static int diff_flag = 0;
-I_ring_buf ring_buf;
+uint32_t pc = 0;
 
-void tick(Vtop* top) {
-    top->clk = 0;
-    top->eval();   //
-    top->clk = 1;
-    top->eval();
-}
+I_ring_buf ring = {.amt = 0};
 
-// diliver .bin -> argv[1]
+
+// diliver .bin -> argv[1] 
 int main(int argc, char** argv) {
+
+// ⭐ init()
     assert(argc >= 2);
     parse_args(argc, argv);
 
@@ -38,7 +36,7 @@ int main(int argc, char** argv) {
     
     // malloc ram
     ram = (uint32_t*)malloc(sizeof(uint32_t) * RAM_SIZE);
-    assert(ram);
+    assert(ram); 
 
     // rst
     top->rst = 1;  
@@ -50,9 +48,17 @@ int main(int argc, char** argv) {
     load_memory(argv[1], ram, &img_size);
     assert(img_size <= RAM_SIZE);
 
-// ---------------------------------------------------------
+    #if TRACE_ENABLE
+    init_disasm();
+    ftrace_init(argv[1]);
+    #endif
 
+
+// ----------------------------------------------------------------------
+
+// ⭐ cpu-exec()
     while(1){
+
         // fetch
         uint32_t pc_idx = (top->_pc - RAM_BASE) >> 2; 
         // printf("pc: 0x%8x  ", top->_pc);
@@ -67,19 +73,14 @@ int main(int argc, char** argv) {
         instr = ram[pc_idx];
         // printf("Current instr: 0x%08x \n", ram[pc_idx]);
         
-        // operation a period
+
+        pc = top->_pc;   // 存下这个周期的pc;
+        // operation a period  ⭐ exec_once()
         tick(top);
 
     #if TRACE_ENABLE
         // itrace
-    /*
-        trace file
-        addr(pc) instr assembly 
-
-    */  
-        top->check_ram_op(&ram_op);
-        get_itrace_line((uint32_t)(top->_pc), &ring_buf);
-        i_ring_buf_logout(&ring_buf);
+        trace(top);
         
     #endif
 
@@ -115,23 +116,12 @@ int main(int argc, char** argv) {
         }
     }
 
+
+// ----------------------------------------------------------------------
+
     // final check
-    if(top->dbg_reg[10] != 0){   
-        printf("HIT BAD TRAP\n");
-        printf("ERROR, PROGRAM ENDED, X0 is not equal to 0\n");
+    final_check(top);
 
-        prt_gprs(top);
-    #if TRACE_ENABLE
-        i_ring_buf_logout(&ring_buf);
-    #endif
-    }
-    else{
-        printf("HIT GOOD TRAP\n");
-    }
-
-#if TRACE_ENABLE
-    close_trace_file();
-#endif
 
     top->final();
     free(ram);

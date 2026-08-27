@@ -1,7 +1,31 @@
-#include "test.h"
-
+#include "/home/wang/InternalDependent_ysyx-workbench/npc/include/test.h"
 
 char* diff_so_file = NULL; 
+
+void tick(Vtop* top) {
+    top->clk = 0;
+    top->eval();   //
+    top->clk = 1;
+    top->eval();
+}
+
+void final_check(Vtop* top){
+    #if TRACE_ENABLE
+        i_ring_buf_logout(&ring);
+    #endif
+    
+    if(top->dbg_reg[10] != 0){   
+        printf("[HIT BAD TRAP]\n");
+        printf("ERROR, PROGRAM ENDED, X0 is not equal to 0\n");
+
+        prt_gprs(top);
+    }
+    else{
+        printf("[HIT GOOD TRAP]\n");
+    }
+}
+
+
 
 void parse_args(int argc, char *argv[]) {
     for (int i = 0; i < argc; i++)
@@ -74,6 +98,12 @@ uint32_t ram_read(uint32_t addr, int amount) {
         for (int i = 0; i < amount; i++) {
             result |= ((uint32_t)_ram[paddr + i]) << (8 * i);
         }
+        #ifdef TRACE_ENABLE
+            mtrace_flag = 1;    // mtrace
+            mem_addr = addr;
+            content = (int32_t) result;
+        #endif
+
         return result;
     }
     else {
@@ -98,7 +128,13 @@ void ram_write(uint32_t addr, uint32_t data, int amount) {
         for (int i = 0; i < amount; i++) {
             ram_byte[paddr + i] = (uint8_t)(data >> (8 * i));
         }
+        #ifdef TRACE_ENABLE
+            mtrace_flag = 2;    // mtrace
+            mem_addr = addr;
+            content = (int32_t) data;
+        #endif
     }
+    
     return;
 error:
     assert(0);

@@ -10,9 +10,15 @@
 #include <getopt.h>
 #include <string.h>
 #include <inttypes.h>
-#include <../config.h>
-#include "/home/wang/InternalDependent_ysyx-workbench/npc/csrc/trace/trace.h"
+#include "/home/wang/InternalDependent_ysyx-workbench/npc/config.h"
 
+#include "/home/wang/InternalDependent_ysyx-workbench/npc/include/trace/trace.h"
+#include "/home/wang/InternalDependent_ysyx-workbench/npc/include/log.h"
+
+/*
+头文件包含tip: 一个大头文件, 包含所有小头文件, 然后所有小头文件只做声明
+    所有的.c文件, 全部只包含大头文件
+*/
 
 #define RAM_SIZE 50000000
 #define MEMORY_LOAD_EFFECTIVENESS 20000
@@ -23,8 +29,9 @@
 extern char* diff_so_file;
 extern int endprog;
 extern const char *regs_name[];
-extern I_ring_buf ring_buf;
 extern int ram_op;
+extern I_ring_buf ring;
+extern uint32_t pc;
 
 typedef struct{
     uint32_t gpr[32];
@@ -40,6 +47,7 @@ extern uint32_t instr;
 extern CPU_state cpu;
 extern uint32_t* ram;
 
+void tick(Vtop* top);
 void parse_args(int argc, char *argv[]);
 void load_memory(char* filename, uint32_t* M, size_t *img_size);
 uint32_t ram_read(uint32_t addr, int amount);
@@ -47,6 +55,7 @@ void ram_write(uint32_t addr, uint32_t data, int amount);
 void prt_gprs(Vtop* top);
 uint32_t get_gpr(Vtop* top, int reg_id);
 void cpu_state_print();
+void final_check(Vtop* top);
 
 
 void init_difftest(char *diff_so_file, uint32_t* ram, long img_size, int port);
