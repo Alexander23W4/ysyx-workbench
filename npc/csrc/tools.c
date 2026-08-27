@@ -15,13 +15,13 @@ void final_check(Vtop* top){
     #endif
     
     if(top->dbg_reg[10] != 0){   
-        printf("[HIT BAD TRAP]\n");
+        printf("%s", ANSI_FMT("[HIT BAD TRAP]\n", ANSI_FG_RED));
         printf("ERROR, PROGRAM ENDED, X0 is not equal to 0\n");
 
         prt_gprs(top);
     }
     else{
-        printf("[HIT GOOD TRAP]\n");
+        printf("%s", ANSI_FMT("[HIT GOOD TRAP]\n", ANSI_FG_GREEN));
     }
 }
 

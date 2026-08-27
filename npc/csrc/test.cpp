@@ -110,7 +110,7 @@ int main(int argc, char** argv) {
         top->halt(&endprog);
 
         if(endprog){
-            printf("Hit ebreak instr, program end.\n");
+            printf("%s", ANSI_FMT("Hit ebreak instr, program end.\n", ANSI_FG_BLACK));
             break;
         }
     }
