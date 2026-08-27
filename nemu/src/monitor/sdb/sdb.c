@@ -239,6 +239,7 @@ static int cmd_x(char* args){
     unsigned long addr = base_addr;
     for (int i = 0; i < N; i++)
     {
+      printf("0x%08lx\n", addr);
       if(addr > PMEM_RIGHT - 4){
         printf("HIT THE MEM CELLING WHILE READING\n");
       }
