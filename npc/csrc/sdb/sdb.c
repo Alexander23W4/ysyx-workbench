@@ -74,12 +74,12 @@ static struct {
   const char *description;
   void (*handler) (char *);
 } cmd_table [] = {
-  { "help", "Display information about all supported commands", cmd_help },
-  { "c", "Continue the execution of the program", cmd_c },
-  { "q", "Exit NEMU", cmd_q },
+  { "help", "Display information about all supported commands", cmd_help },   // @
+  { "c", "Continue the execution of the program", cmd_c },   // @
+  { "q", "Exit NEMU", cmd_q },   // @
 
   // more commands
-  { "si", "Single step debug", cmd_si},
+  { "si", "Single step debug", cmd_si},   
   { "info", "Print out some info", cmd_info},
   { "x", "Scan memory", cmd_x},
   { "p", "Expression evaluation", cmd_p},
@@ -206,7 +206,7 @@ static void cmd_p(char* args){
   }
 }
 
-// x  check memory  (x N addr)
+// x  check memory  (x N addr)  @
 static void cmd_x(char* args){
   Log("x command started.");
   char* arg1 = strtok(args, " ");
