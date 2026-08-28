@@ -29,7 +29,7 @@ static void cmd_c(char *args) {     // c   execute the guest code
 }
 
 static void cmd_q(char *args) {     // q   quit the nemu sdb
-    Status = NPC_END;
+    Status = NPC_QUIT;
 }
 
 static void cmd_help(char *args);   // help   
