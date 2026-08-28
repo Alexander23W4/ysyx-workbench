@@ -116,7 +116,7 @@ void main_loop(){
         for (i = 0; i < NR_CMD; i ++) {
         if (strcmp(cmd, cmd_table[i].name) == 0) {
             cmd_table[i].handler(args);
-            if((Status == NPC_END || Status == NPC_CRASH)) {return;}
+            if(Status == NPC_END || Status == NPC_CRASH || Status == NPC_QUIT) {return;}
             break;
         }
         }
