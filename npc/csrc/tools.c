@@ -104,11 +104,9 @@ void prt_gprs() {
     int count = 0;
     for (int i = 0; i < 32; i++) {
         uint32_t val = cpu.gpr[i];
-        if (val != 0) {
-            printf("x%-2d: 0x%08x  ", i, val);
-            count++;
-            if (count % 4 == 0) printf("\n                | "); 
-        }
+        printf("x%-2d: 0x%08x  ", i, val);
+        count++;
+        if (count % 4 == 0) printf("\n                | "); 
     }
     printf("\n");
     printf("mtvec:   0x%08x\n", cpu.mtvec);
