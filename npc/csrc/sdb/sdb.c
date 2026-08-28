@@ -79,13 +79,13 @@ static struct {
   { "q", "Exit NEMU", cmd_q },   // @
 
   // more commands
-  { "si", "Single step debug", cmd_si},   
+  { "si", "Single step debug", cmd_si},   // @
   { "info", "Print out some info", cmd_info},
-  { "x", "Scan memory", cmd_x},
+  { "x", "Scan memory", cmd_x},   // @
   { "p", "Expression evaluation", cmd_p},
   { "d", "Delete watchpoint", cmd_d},
   { "w", "Create new watchpoint", cmd_w},
-  { "hb", "Hex to Binary", cmd_hb},
+  { "hb", "Hex to Binary", cmd_hb},   // @
 };
 
 // --------------------------------------------------------------------------
@@ -247,7 +247,7 @@ static void cmd_info(char* args){
   Log("info command started.");
   char* arg = strtok(args, " ");
   if(strcmp(arg, "r") == 0){
-    prt_gprs();
+    cpu_state_print();
   }
   else if(strcmp(arg, "w") == 0){  // display watchpoints
     WP* temp = get_head();

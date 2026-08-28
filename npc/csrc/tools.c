@@ -27,22 +27,6 @@ void final_check(){
 }
 
 
-
-void cpu_state_print(){
-  printf("pc: 0x%08x\n", cpu.pc);
-  for (int i = 0; i < 32; i++)
-  {
-    printf("reg: %d: %d\n", i, cpu.gpr[i]);
-  } 
-}
-
-
-uint32_t get_gpr(int reg_id) {
-    return top->dbg_reg[reg_id]; 
-}
-
-
-
 // allow misalign access
 uint32_t ram_read(uint32_t addr, int amount) {
     if((top->instr & 0x7f) == 3 || sdb_read_ram == 1){
@@ -99,6 +83,31 @@ void ram_write(uint32_t addr, uint32_t data, int amount) {
     return;
 error:
     assert(0);
+}
+
+void rep_cpu(){
+    cpu.pc = top->_pc;
+    for (int i = 0; i < 32; i++) {
+        cpu.gpr[i] = top->dbg_reg[i];
+    }
+    cpu.mcause = top->_mcause;
+    cpu.mepc = top->_mepc;
+    cpu.mstatus = top->_mstatus;
+    cpu.mtvec = top->_mtvec;
+    cpu.mcycle = (((uint64_t)(top->_mcycleh)) << 32) + (uint64_t)(top->_mcycle);
+}
+
+void cpu_state_print(){
+  printf("pc: 0x%08x\n", cpu.pc);
+  for (int i = 0; i < 32; i++)
+  {
+    printf("reg: %d: %d\n", i, cpu.gpr[i]);
+  } 
+}
+
+
+uint32_t get_gpr(int reg_id) {
+    return top->dbg_reg[reg_id]; 
 }
 
 void prt_gprs() {
