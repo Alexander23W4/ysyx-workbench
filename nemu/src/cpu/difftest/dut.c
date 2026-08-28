@@ -141,6 +141,7 @@ static void difftest_abort_print(CPU_state* ref){
 }
 
 static void checkregs(CPU_state *ref, vaddr_t pc) {
+  difftest_abort_print(ref);
   if (!isa_difftest_checkregs(ref, pc)) {
     printf("Difftest Abort.\n");
     difftest_abort_print(ref);
