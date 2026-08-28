@@ -24,27 +24,17 @@
 头文件包含tip: 一个大头文件, 包含所有小头文件, 然后所有小头文件只做声明
     所有的.c文件, 全部只包含大头文件
 */
-#define ARRLEN(arr) (int)(sizeof(arr) / sizeof(arr[0]))
-#define Log(format, ...) \
-    _Log(ANSI_FMT("[%s:%d %s] " format, ANSI_FG_BLUE) "\n", \
-        __FILE__, __LINE__, __func__, ## __VA_ARGS__)
 
 #define RAM_SIZE 50000000    // unit: Word (4Byte)
 #define MEMORY_LOAD_EFFECTIVENESS 20000
 #define RAM_BASE 0x80000000
+#define NR_WP 32
 
-#define MMIO_SERIAL 0xa00003f8
-
-extern char* diff_so_file;  // ref 的 so文件
-extern int endprog;
-extern const char *regs_name[];
-extern int ram_op;
-extern I_ring_buf ring;
-extern uint32_t pc;
-extern bool batch_mode;
-extern size_t img_size;
-extern uint32_t* ram;
-
+typedef enum {
+    NPC_NORM = 0,
+    NPC_CRASH,
+    NPC_END,
+} NPC_status;
 
 typedef struct{
     uint32_t gpr[32];
@@ -56,30 +46,67 @@ typedef struct{
     uint64_t mcycle;
 } CPU_state;
 
+typedef struct watchpoint {
+  int NO;
+  struct watchpoint *next;
+  char expression[64];
+  uint32_t result;
+
+} WP;
+
+#define MMIO_SERIAL 0xa00003f8
+
+extern NPC_status Status;
+extern int endprog;
+extern Vtop* top;
+extern char* diff_so_file;  // ref 的 so文件
+extern const char *regs_name[];
+extern int ram_op;
+extern I_ring_buf ring;
+extern uint32_t pc;
+extern bool batch_mode;
+extern size_t img_size;
+extern uint32_t* ram;
+extern int diff_flag;
+
+
+
 extern CPU_state cpu;
 
-void _init(int argc, char** argv, Vtop* top);
+void _init(int argc, char** argv);
 void parse_args(int argc, char *argv[]);
 void init_ram();
-void reset(Vtop* top);
+void reset();
 void load_memory(char* filename, uint32_t* M, size_t *img_size);
-void end_process(Vtop* top);
+void end_process();
 
-void main_loop(Vtop* top);
+void main_loop();
 void init_sdb();
 
-void exec_once(Vtop* top);
+void exec_once();
 
-void tick(Vtop* top);
+void init_regex();
+uint32_t expr(char *e, bool *success);
+
+WP* new_wp();
+void free_wp(WP *wp);
+WP* get_head();
+
+char* hex_to_bin(const char *hex);
+
+void tick();
 uint32_t ram_read(uint32_t addr, int amount);
 void ram_write(uint32_t addr, uint32_t data, int amount);
-void prt_gprs(Vtop* top);
-uint32_t get_gpr(Vtop* top, int reg_id);
+void prt_gprs();
+uint32_t get_gpr(int reg_id);
 void cpu_state_print();
-void final_check(Vtop* top);
+void final_check();
+uint32_t isa_reg_str2val(const char *s, bool *success);
 
 
 void init_difftest(char *diff_so_file, uint32_t* ram, long img_size, int port);
 void difftest_step();
 bool difftest_checkregs(CPU_state* ref_r);
 void difftest_state_print(CPU_state* ref);
+
+

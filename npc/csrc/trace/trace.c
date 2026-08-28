@@ -1,5 +1,4 @@
 #include "/home/wang/InternalDependent_ysyx-workbench/npc/include/_All.h"
-#include "../../config.h"
 
 /*
     npc trace 的开发 process:
@@ -37,7 +36,7 @@ int32_t content;
 int mtrace_flag = 0;
 
 
-void trace(Vtop* top){
+void trace(){
     // 用iringbuf, 每周期填入到 iringbuf里面, 最终将ring里面的东西输出出去
 
     // 定位:

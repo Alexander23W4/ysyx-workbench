@@ -1,5 +1,6 @@
 #include "/home/wang/InternalDependent_ysyx-workbench/npc/include/_All.h"
-
+#include <readline/readline.h>
+#include <readline/history.h>
 /*
 sdb的底色是一个ISA状态机运行时的小工具的合集
 
@@ -22,13 +23,13 @@ void init_regex();
 void init_wp_pool();
 
 static void cmd_c(char *args) {     // c   execute the guest code
-    while(!endprog){
-        exec_once(top);
+    while(!(Status == NPC_END || Status == NPC_CRASH)){
+        exec_once();
     }
 }
 
 static void cmd_q(char *args) {     // q   quit the nemu sdb
-    endprog = 1;
+    Status = NPC_END;
 }
 
 static void cmd_help(char *args);   // help   
@@ -87,13 +88,13 @@ static struct {
 
 // --------------------------------------------------------------------------
 
-void main_loop(Vtop* top){
+void main_loop(){
     if(batch_mode){
-        while(!endprog){
-            exec_once(top);
+        while(!(Status == NPC_END || Status == NPC_CRASH)){
+            exec_once();
         }
     }
-    // 不停的检查cmd输入, 直到检测到endprog==1, 退出
+    // 不停的检查cmd输入, 直到检测到State为 NPC_END 或者 NPC_CRASH, 退出
     for (char *str; (str = rl_gets()) != NULL; ) {
         char *str_end = str + strlen(str);
 
@@ -113,8 +114,8 @@ void main_loop(Vtop* top){
 
         for (i = 0; i < NR_CMD; i ++) {
         if (strcmp(cmd, cmd_table[i].name) == 0) {
-            cmd_table[i].handler(args)
-            if(endprog) {return;}
+            cmd_table[i].handler(args);
+            if((Status == NPC_END || Status == NPC_CRASH)) {return;}
             break;
         }
         }
@@ -128,12 +129,12 @@ void main_loop(Vtop* top){
 static void cmd_hb(char* args){
   Log("hb command started.");
   if(args == NULL){
-    printf("No hex number given.\n");
+    printf("%s", ANSI_FMT("No hex number given.\n", ANSI_FG_RED));
     return;
   }
   char* hex = args;
   if(hex[0] != '0' && (hex[1] != 'x' || hex[1] != 'X')){
-    printf("NOT A HEXIMAL NUM\n");
+    printf("%s", ANSI_FMT("NOT A HEXIMAL NUM\n", ANSI_FG_RED));
     return;
   }
   printf("Result bin: %s\n", hex_to_bin(hex));
@@ -143,16 +144,16 @@ static void cmd_hb(char* args){
 static void cmd_w(char* args){   // complete
   Log("w command started.");
   if(args == NULL){
-    printf("No expression given.\n");
-    return 0;    
+    printf("%s", ANSI_FMT("No expression given.\n", ANSI_FG_RED));
+    return;    
   }
   char* expression = args;
   bool success = true;
   uint32_t result = expr(expression, &success);
   
   if(!success){
-    printf("Error expression.\n");
-    return 0;
+    printf("%s", ANSI_FMT("Error expression.\n", ANSI_FG_RED));
+    return;
   }
   else{
     printf("Add watchpoint successfully, RESULT: %u (0x%x)\n", result, result);
@@ -162,15 +163,14 @@ static void cmd_w(char* args){   // complete
   strncpy(wp->expression, args, sizeof(wp->expression) - 1);
   wp->expression[sizeof(wp->expression) - 1] = '\0';
   wp->result = result;  // restore original result
-  return 0;
 }
 
 // d   delete watchpoint
-static int cmd_d(char* args){
+static void cmd_d(char* args){
   Log("d command started.");
   if(args == NULL){
-    printf("No expression given.\n");
-    return 0;    
+    printf("%s", ANSI_FMT("No expression given.\n", ANSI_FG_RED));
+    return;    
   }
   int wp_index = atoi(args);
   int index = 1;
@@ -184,16 +184,15 @@ static int cmd_d(char* args){
     temp = temp->next;
     index++;
   }
-  if(temp == NULL) printf("Unavailable index of watchpoint.\n");
-  return 0;
+  if(temp == NULL) printf("%s", ANSI_FMT("Unavailable index of watchpoint.\n", ANSI_FG_RED));
 }
 
 // p  expression 
-static int cmd_p(char* args){
+static void cmd_p(char* args){
   Log("p command started.");
   if(args == NULL){
-    printf("No expression given.\n");
-    return 0;
+    printf("%s", ANSI_FMT("No expression given.\n", ANSI_FG_RED));
+    return;
   }
   char *expression = args;   
   bool success = true;
@@ -202,7 +201,6 @@ static int cmd_p(char* args){
   if(success){
     printf("RESULT: %u (0x%x)\n", result, result);
   }
-  return 0;
 }
 
 // x  check memory  (x N addr)
@@ -223,29 +221,29 @@ static void cmd_x(char* args){
   }
   else {
     unsigned long base_addr = strtol(arg2, NULL, 16);  // string to long
-    if(base_addr >= RAM_BASE + RAM_SIZE * 4 || base_addr < RAM_BASE){
+    if(base_addr > RAM_BASE + RAM_SIZE * 4 - 4 || base_addr < RAM_BASE){
       printf("%s", ANSI_FMT("NOT AVAILABLE BASE ADDR\n", ANSI_FG_RED));
       return;
     }
     unsigned long addr = base_addr;
     for (int i = 0; i < N; i++)
     {
-      if(addr > RAM_BASE + RAM_SIZE - 4){
+      if(addr > RAM_BASE + RAM_SIZE * 4 - 4){
         printf("%s", ANSI_FMT("HIT THE MEM CELLING WHILE READING\n", ANSI_FG_RED));
         return;
       }
-      printf("0x%08x\n", paddr_read(addr, 4)); // output 8 bits, if not enough, fill 0 at left
+      printf("0x%08x\n", ram_read(addr, 4)); // output 8 bits, if not enough, fill 0 at left
       addr += 4;   // read 4 Bytes one time
     }
   }
 }
 
 // info   print info (info r for register; info w for watchpoints)
-static int cmd_info(char* args){
+static void cmd_info(char* args){
   Log("info command started.");
   char* arg = strtok(args, " ");
   if(strcmp(arg, "r") == 0){
-    isa_reg_display();
+    prt_gprs();
   }
   else if(strcmp(arg, "w") == 0){  // display watchpoints
     WP* temp = get_head();
@@ -257,29 +255,32 @@ static int cmd_info(char* args){
     }
   }
   else{
-    printf("NOT AVAILABLE ARGUMENT\n");
+    printf("%s", ANSI_FMT("NOT AN AVAILABLE ARGUMENT\n", ANSI_FG_RED));
   }
-  return 0;
 }
 
 // si  single pace execute (si N)
 // !!! when N >> available step, the output info of exec_once(): "addr content instr" will disappear
-static int cmd_si(char* args){
+static void cmd_si(char* args){
   Log("si command started.");
   char* arg = strtok(args, " ");
 
   int N = arg ? (int)atoi(arg) : 1;   // default N = 1
   if(N < 1){
-    printf("The step you choose to execute must be equal or larger than 1\n");
-    return 1;
+    printf("%s", ANSI_FMT("The step you choose to execute must be equal or larger than 1\n", ANSI_FG_RED));
+    return;
   }
   Log("Get N, N = %d", N);
-  cpu_exec(N);
-  return 0;
+  for (int i = 0; i < N; i++)
+  {
+    if(Status == NPC_END || Status == NPC_CRASH){return;}
+    exec_once();
+  }
+  
 }
 
 // help
-static int cmd_help(char *args) {    // !!! for every command added, update log printed of "help"
+static void cmd_help(char *args) {    // !!! for every command added, update log printed of "help"
   /* extract the first argument */
   char *arg = strtok(NULL, " ");
   int i;
@@ -294,12 +295,11 @@ static int cmd_help(char *args) {    // !!! for every command added, update log 
     for (i = 0; i < NR_CMD; i ++) {
       if (strcmp(arg, cmd_table[i].name) == 0) {
         printf("%s - %s\n", cmd_table[i].name, cmd_table[i].description);
-        return 0;
+        return;
       }
     }
     printf("Unknown command '%s'\n", arg);
   }
-  return 0;
 }
 
 void init_sdb() {
@@ -308,95 +308,4 @@ void init_sdb() {
 
   /* Initialize the watchpoint pool. */
   init_wp_pool();
-}
-
-static char* hex_to_bin(const char *hex) {
-    if (!hex) return NULL;
-
-    // skip 0x / 0X
-    int i = 0;
-    if (hex[0] == '0' && (hex[1] == 'x' || hex[1] == 'X')) {
-        i = 2;
-    }
-
-    // count valid hex chars
-    int len = 0;
-    for (int j = i; hex[j]; j++) {
-        char c = toupper(hex[j]);
-        if ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'F')) {
-            len++;
-        }
-    }
-
-    // max 32 bits → 32 bits + 5 spaces + '\0'
-    char *bin = (char *)malloc(32 + 5 + 1);
-    if (!bin) return NULL;
-
-    char tmp[128];
-    int pos = 0;
-
-    // build raw binary (no padding, no spaces)
-    for (; hex[i]; i++) {
-        char c = toupper(hex[i]);
-        int val;
-
-        if (c >= '0' && c <= '9') val = c - '0';
-        else if (c >= 'A' && c <= 'F') val = c - 'A' + 10;
-        else continue;
-
-        for (int b = 3; b >= 0; b--) {
-            tmp[pos++] = ((val >> b) & 1) + '0';
-        }
-    }
-
-    tmp[pos] = '\0';
-
-    // ensure 32-bit (left pad with '0')
-    int total_bits = pos;
-    int pad = 32 - total_bits;
-    if (pad < 0) pad = 0;
-
-    char full[33];
-    int idx = 0;
-
-    // padding
-    for (int k = 0; k < pad; k++) {
-        full[idx++] = '0';
-    }
-
-    // original bits
-    for (int k = 0; k < total_bits && idx < 32; k++) {
-        full[idx++] = tmp[k];
-    }
-
-    full[32] = '\0';
-
-    // ===== NEW: RISC-V field formatting =====
-    int out = 0;
-
-    // [31:25] 7 bits
-    for (int k = 0; k < 7; k++) bin[out++] = full[k];
-    bin[out++] = ' ';
-
-    // [24:20] 5 bits
-    for (int k = 7; k < 12; k++) bin[out++] = full[k];
-    bin[out++] = ' ';
-
-    // [19:15] 5 bits
-    for (int k = 12; k < 17; k++) bin[out++] = full[k];
-    bin[out++] = ' ';
-
-    // [14:12] 3 bits
-    for (int k = 17; k < 20; k++) bin[out++] = full[k];
-    bin[out++] = ' ';
-
-    // [11:7] 5 bits
-    for (int k = 20; k < 25; k++) bin[out++] = full[k];
-    bin[out++] = ' ';
-
-    // [6:0] 7 bits
-    for (int k = 25; k < 32; k++) bin[out++] = full[k];
-
-    bin[out] = '\0';
-    return bin;
 }

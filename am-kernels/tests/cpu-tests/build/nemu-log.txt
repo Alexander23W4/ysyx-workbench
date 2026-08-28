@@ -7,9 +7,11 @@
 [1;34m[src/monitor/monitor.c:32 welcome] If trace is enabled, a log file will be generated to record the trace. This may lead to a large log file. If it is not necessary, you can disable it in menuconfig[0m
 [1;34m[src/monitor/monitor.c:35 welcome] Build time: 23:18:02, Aug 27 2026[0m
 [1;34m[src/monitor/sdb/sdb.c:219 cmd_x] x command started.[0m
-[1;34m[src/monitor/sdb/sdb.c:222 cmd_x] arg1: 1, arg2: 0x87fffffe[0m
-[1;34m[src/monitor/sdb/sdb.c:219 cmd_x] x command started.[0m
 [1;34m[src/monitor/sdb/sdb.c:222 cmd_x] arg1: 1, arg2: 0x87fffffc[0m
+[1;34m[src/monitor/sdb/sdb.c:219 cmd_x] x command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:222 cmd_x] arg1: 1, arg2: 0x87fffffd[0m
+[1;34m[src/monitor/sdb/sdb.c:219 cmd_x] x command started.[0m
+[1;34m[src/monitor/sdb/sdb.c:222 cmd_x] arg1: 2, arg2: 0x87fffffc[0m
 [1;34m[src/cpu/cpu-exec.c:60 statistic] host time spent = 0 us[0m
 [1;34m[src/cpu/cpu-exec.c:61 statistic] total guest instructions = 0[0m
 [1;34m[src/cpu/cpu-exec.c:63 statistic] Finish running in less than 1 us and can not calculate the simulation frequency[0m
