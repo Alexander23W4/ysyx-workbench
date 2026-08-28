@@ -9,22 +9,16 @@
             
 0x80000128    0xf01ff0ef    jal	0x80000028                [CALL] PRE: _trm_init, DST: main                                                                                        
 0x80000028    0xfe010113    addi	sp, sp, -0x20                                                                                                                                    
-0x8000002c    0x00000797    auipc	a5, 0                                                                                                                                           
-0x80000030    0x34c78793    addi	a5, a5, 0x34c                                                                                                                                    
-0x80000034    0x00f12823    sw	a5, 0x10(sp)                                                                 M_write: [ADDR]0x80008fe4, [DATA]0x80000378 (-2147482760)
-            
-0x80000038    0x00000797    auipc	a5, 0                                                                                                                                           
-0x8000003c    0x14078793    addi	a5, a5, 0x140                                                                                                                                    
-0x80000040    0x00112e23    sw	ra, 0x1c(sp)                                                                 M_write: [ADDR]0x80008ff0, [DATA]0x8000012c (-2147483348)
-            
-0x80000044    0x00812c23    sw	s0, 0x18(sp)                                                                 M_write: [ADDR]0x80008fec, [DATA]0x00000000 (0)
-                      
-0x80000048    0x00912a23    sw	s1, 0x14(sp)                                                                 M_write: [ADDR]0x80008fe8, [DATA]0x00000000 (0)
-                      
-0x8000004c    0x00f12623    sw	a5, 0xc(sp)                                                                  M_write: [ADDR]0x80008fe0, [DATA]0x80000178 (-2147483272)
-            
-0x80000050    0x00012423    sw	zero, 8(sp)                                                                  M_write: [ADDR]0x80008fdc, [DATA]0x00000000 (0)
-                      
+
+
+
+
+
+
+
+
+
+
 
 
 
