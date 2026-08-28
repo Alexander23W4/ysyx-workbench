@@ -102,8 +102,6 @@ void tick();
 uint32_t ram_read(uint32_t addr, int amount);
 void ram_write(uint32_t addr, uint32_t data, int amount);
 void prt_gprs();
-uint32_t get_gpr(int reg_id);
-void cpu_state_print();
 void final_check();
 uint32_t isa_reg_str2val(const char *s, bool *success);
 void rep_cpu();

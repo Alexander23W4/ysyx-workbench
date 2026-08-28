@@ -247,7 +247,7 @@ static void cmd_info(char* args){
   Log("info command started.");
   char* arg = strtok(args, " ");
   if(strcmp(arg, "r") == 0){
-    cpu_state_print();
+    prt_gprs();
   }
   else if(strcmp(arg, "w") == 0){  // display watchpoints
     WP* temp = get_head();
