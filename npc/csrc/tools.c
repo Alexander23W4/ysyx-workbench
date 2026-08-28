@@ -106,7 +106,7 @@ void prt_gprs() {
         uint32_t val = cpu.gpr[i];
         printf("x%-2d: 0x%08x  ", i, val);
         count++;
-        if (count % 2 == 0) printf("\n                 "); 
+        if (count % 2 == 0) printf("\n"); 
     }
     printf("\n");
     printf("mtvec:   0x%08x\n", cpu.mtvec);
