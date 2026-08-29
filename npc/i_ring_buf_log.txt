@@ -1,33 +1,33 @@
 0x80000000    0x00000413    li	s0, 0                                                                                                                                              
 0x80000004    0x00009117    auipc	sp, 9                                                                                                                                           
 0x80000008    0xffc10113    addi	sp, sp, -4                                                                                                                                       
-0x8000000c    0x140000ef    jal	0x8000014c                [CALL] PRE: _start, DST: _trm_init                                                                                      
-0x8000014c    0xff410113    addi	sp, sp, -0xc                                                                                                                                     
-0x80000150    0x00000517    auipc	a0, 0                                                                                                                                           
-0x80000154    0x01850513    addi	a0, a0, 0x18                                                                                                                                     
-0x80000158    0x00112423    sw	ra, 8(sp)                                                                    M_write: [ADDR]0x80008ffc, [DATA]0x80000010 (-2147483632)
+0x8000000c    0x0d0000ef    jal	0x800000dc                [CALL] PRE: _start, DST: _trm_init                                                                                      
+0x800000dc    0xff410113    addi	sp, sp, -0xc                                                                                                                                     
+0x800000e0    0x00000517    auipc	a0, 0                                                                                                                                           
+0x800000e4    0x03c50513    addi	a0, a0, 0x3c                                                                                                                                     
+0x800000e8    0x00112423    sw	ra, 8(sp)                                                                    M_write: [ADDR]0x80008ffc, [DATA]0x80000010 (-2147483632)
             
-0x8000015c    0xecdff0ef    jal	0x80000028                [CALL] PRE: _trm_init, DST: main                                                                                        
-0x80000028    0xfdc10113    addi	sp, sp, -0x24                                                                                                                                    
+0x800000ec    0xf3dff0ef    jal	0x80000028                [CALL] PRE: _trm_init, DST: main                                                                                        
+0x80000028    0xfec10113    addi	sp, sp, -0x14                                                                                                                                    
 0x8000002c    0x00000797    auipc	a5, 0                                                                                                                                           
-0x80000030    0x27c78793    addi	a5, a5, 0x27c                                                                                                                                    
-0x80000034    0x02112023    sw	ra, 0x20(sp)                                                                 M_write: [ADDR]0x80008ff0, [DATA]0x80000160 (-2147483296)
+0x80000030    0x16478793    addi	a5, a5, 0x164                                                                                                                                    
+0x80000034    0x00112823    sw	ra, 0x10(sp)                                                                 M_write: [ADDR]0x80008ff0, [DATA]0x800000f0 (-2147483408)
             
-0x80000038    0x00812e23    sw	s0, 0x1c(sp)                                                                 M_write: [ADDR]0x80008fec, [DATA]0x00000000 (0)
+0x80000038    0x00812623    sw	s0, 0xc(sp)                                                                  M_write: [ADDR]0x80008fec, [DATA]0x00000000 (0)
                       
-0x8000003c    0x00912c23    sw	s1, 0x18(sp)                                                                 M_write: [ADDR]0x80008fe8, [DATA]0x00000000 (0)
+0x8000003c    0x00912423    sw	s1, 8(sp)                                                                    M_write: [ADDR]0x80008fe8, [DATA]0x00000000 (0)
                       
-0x80000040    0x00f12a23    sw	a5, 0x14(sp)                                                                 M_write: [ADDR]0x80008fe4, [DATA]0x800002a8 (-2147482968)
+0x80000040    0x00f12223    sw	a5, 4(sp)                                                                    M_write: [ADDR]0x80008fe4, [DATA]0x80000190 (-2147483248)
             
-0x80000044    0x00012823    sw	zero, 0x10(sp)                                                               M_write: [ADDR]0x80008fe0, [DATA]0x00000000 (0)
+0x80000044    0x00012023    sw	zero, 0(sp)                                                                  M_write: [ADDR]0x80008fe0, [DATA]0x00000000 (0)
                       
-0x80000048    0x01412783    lw	a5, 0x14(sp)                                                                 M_read: [ADDR]0x80008fe4, [DATA]0x000002a8 (680)
-                     
-
-
-
-
-
+0x80000048    0x00100513    li	a0, 1                                                                                                                                              
+0x8000004c    0x00012703    lw	a4, 0(sp)                                                                    M_read: [ADDR]0x80008fe0, [DATA]0x00000000 (0)
+                       
+0x80000050    0x00000697    auipc	a3, 0                                                                                                                                           
+0x80000054    0x10c68693    addi	a3, a3, 0x10c                                                                                                                                    
+0x80000058    0x00271793    slli	a5, a4, 2                                                                                                                                        
+0x8000005c    0x00f687b3    add	a5, a3, a5                                                                                                                                        
 
 
 
