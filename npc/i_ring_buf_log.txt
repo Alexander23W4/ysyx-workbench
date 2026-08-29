@@ -1,315 +1,313 @@
-0x80000000    0x00000413    li	s0, 0                                                                                                                                              
-0x80000004    0x00009117    auipc	sp, 9                                                                                                                                           
-0x80000008    0xffc10113    addi	sp, sp, -4                                                                                                                                       
-0x8000000c    0x0e4000ef    jal	0x800000f0                [CALL] PRE: _start, DST: _trm_init                                                                                      
-0x800000f0    0xff410113    addi	sp, sp, -0xc                                                                                                                                     
-0x800000f4    0x00000517    auipc	a0, 0                                                                                                                                           
-0x800000f8    0x39850513    addi	a0, a0, 0x398                                                                                                                                    
-0x800000fc    0x00112423    sw	ra, 8(sp)                                                                    M_write: [ADDR]0x80008ffc, [DATA]0x80000010 (-2147483632)
-            
-0x80000100    0xf29ff0ef    jal	0x80000028                [CALL] PRE: _trm_init, DST: main                                                                                        
-0x80000028    0xff410113    addi	sp, sp, -0xc                                                                                                                                     
-0x8000002c    0x00812223    sw	s0, 4(sp)                                                                    M_write: [ADDR]0x80008fec, [DATA]0x00000000 (0)
-                      
-0x80000030    0x00000417    auipc	s0, 0                                                                                                                                           
-0x80000034    0x4ac40413    addi	s0, s0, 0x4ac                                                                                                                                    
-0x80000038    0x00000617    auipc	a2, 0                                                                                                                                           
-0x8000003c    0x41460613    addi	a2, a2, 0x414                                                                                                                                    
-0x80000040    0x00000597    auipc	a1, 0                                                                                                                                           
-0x80000044    0x41c58593    addi	a1, a1, 0x41c                                                                                                                                    
-0x80000048    0x00040513    mv	a0, s0                                                                                                                                             
-0x8000004c    0x00112423    sw	ra, 8(sp)                                                                    M_write: [ADDR]0x80008ff0, [DATA]0x80000104 (-2147483388)
-            
-0x80000050    0x188000ef    jal	0x800001d8                [CALL] PRE: main, DST: sprintf                                                                                          
-0x800001d8    0xf9c10113    addi	sp, sp, -0x64                                                                                                                                    
-0x800001dc    0x04112823    sw	ra, 0x50(sp)                                                                 M_write: [ADDR]0x80008fd4, [DATA]0x80000054 (-2147483564)
-            
-0x800001e0    0x04812623    sw	s0, 0x4c(sp)                                                                 M_write: [ADDR]0x80008fd0, [DATA]0x800004dc (-2147482404)
-            
-0x800001e4    0x04912423    sw	s1, 0x48(sp)                                                                 M_write: [ADDR]0x80008fcc, [DATA]0x00000000 (0)
-                      
-0x800001e8    0x0005c303    lbu	t1, 0(a1)                                                                   M_read: [ADDR]0x8000045c, [DATA]0x00007325 (29477)
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001c8    0x008485b3    add	a1, s1, s0                                                                                                                                        
+0x800001cc    0x00060313    mv	t1, a2                                                                                                                                             
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001c8    0x008485b3    add	a1, s1, s0                                                                                                                                        
+0x800001cc    0x00060313    mv	t1, a2                                                                                                                                             
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001c8    0x008485b3    add	a1, s1, s0                                                                                                                                        
+0x800001cc    0x00060313    mv	t1, a2                                                                                                                                             
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001c8    0x008485b3    add	a1, s1, s0                                                                                                                                        
+0x800001cc    0x00060313    mv	t1, a2                                                                                                                                             
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001c8    0x008485b3    add	a1, s1, s0                                                                                                                                        
+0x800001cc    0x00060313    mv	t1, a2                                                                                                                                             
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001c8    0x008485b3    add	a1, s1, s0                                                                                                                                        
+0x800001cc    0x00060313    mv	t1, a2                                                                                                                                             
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001c8    0x008485b3    add	a1, s1, s0                                                                                                                                        
+0x800001cc    0x00060313    mv	t1, a2                                                                                                                                             
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001c8    0x008485b3    add	a1, s1, s0                                                                                                                                        
+0x800001cc    0x00060313    mv	t1, a2                                                                                                                                             
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001a8    0x00668633    add	a2, a3, t1                                                                                                                                        
+0x800001ac    0x00177393    andi	t2, a4, 1                                                                                                                                        
+0x800001b0    0x00f58433    add	s0, a1, a5                                                                                                                                        
+0x800001b4    0x01f6d293    srli	t0, a3, 0x1f                                                                                                                                     
+0x800001b8    0x00175713    srli	a4, a4, 1                                                                                                                                        
+0x800001bc    0x006634b3    sltu	s1, a2, t1                                                                                                                                       
+0x800001c0    0x00179793    slli	a5, a5, 1                                                                                                                                        
+0x800001c4    0x00038663    beqz	t2, 0x800001d0                                                                                                                                   
+0x800001c8    0x008485b3    add	a1, s1, s0                                                                                                                                        
+0x800001cc    0x00060313    mv	t1, a2                                                                                                                                             
+0x800001d0    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800001d4    0x0057e7b3    or	a5, a5, t0                                                                                                                                         
+0x800001d8    0xfc0718e3    bnez	a4, 0x800001a8                                                                                                                                   
+0x800001dc    0x00012703    lw	a4, 0(sp)                                                                    M_read: [ADDR]0x80008fbc, [DATA]0x00000000 (0)
+                       
+0x800001e0    0x00058793    mv	a5, a1                                                                                                                                             
+0x800001e4    0x00070863    beqz	a4, 0x800001f4                                                                                                                                   
+0x800001f4    0x00412703    lw	a4, 4(sp)                                                                    M_read: [ADDR]0x80008fc0, [DATA]0x00000000 (0)
+                       
+0x800001f8    0x00070a63    beqz	a4, 0x8000020c                                                                                                                                   
+0x8000020c    0x01412083    lw	ra, 0x14(sp)                                                                 M_read: [ADDR]0x80008fd0, [DATA]0x0000009c (156)
+                     
+0x80000210    0x01012403    lw	s0, 0x10(sp)                                                                 M_read: [ADDR]0x80008fcc, [DATA]0x000002f0 (752)
+                     
+0x80000214    0x00c12483    lw	s1, 0xc(sp)                                                                  M_read: [ADDR]0x80008fc8, [DATA]0x000002d8 (728)
+                     
+0x80000218    0x00030513    mv	a0, t1                                                                                                                                             
+0x8000021c    0x00078593    mv	a1, a5                                                                                                                                             
+0x80000220    0x01810113    addi	sp, sp, 0x18                                                                                                                                     
+0x80000224    0x00008067    ret                           [RET] PRE: __muldi3, DST: main                                                                                          
+0x8000009c    0x0004a783    lw	a5, 0(s1)                                                                    M_read: [ADDR]0x800002d8, [DATA]0x0000cc40 (52288)
                    
-0x800001ec    0x06f12023    sw	a5, 0x60(sp)                                                                 M_write: [ADDR]0x80008fe4, [DATA]0x00000000 (0)
-                      
-0x800001f0    0x05410793    addi	a5, sp, 0x54                                                                                                                                     
-0x800001f4    0x04e12e23    sw	a4, 0x5c(sp)                                                                 M_write: [ADDR]0x80008fe0, [DATA]0x00000000 (0)
-                      
-0x800001f8    0x04c12a23    sw	a2, 0x54(sp)                                                                 M_write: [ADDR]0x80008fd8, [DATA]0x8000044c (-2147482548)
-            
-0x800001fc    0x04d12c23    sw	a3, 0x58(sp)                                                                 M_write: [ADDR]0x80008fdc, [DATA]0x00000000 (0)
-                      
-0x80000200    0x00f12223    sw	a5, 4(sp)                                                                    M_write: [ADDR]0x80008f88, [DATA]0x80008fd8 (-2147446824)
-            
-0x80000204    0x00050713    mv	a4, a0                                                                                                                                             
-0x80000208    0x0c030a63    beqz	t1, 0x800002dc                                                                                                                                   
-0x8000020c    0x00058413    mv	s0, a1                                                                                                                                             
-0x80000210    0x00050493    mv	s1, a0                                                                                                                                             
-0x80000214    0x00000697    auipc	a3, 0                                                                                                                                           
-0x80000218    0x2b868693    addi	a3, a3, 0x2b8                                                                                                                                    
-0x8000021c    0x0180006f    j	0x80000234                  [CALL] PRE: sprintf, DST: number_to_str.part.0                                                                          
-0x80000234    0x02500793    li	a5, 0x25                                                                                                                                           
-0x80000238    0xfef314e3    bne	t1, a5, 0x80000220                                                                                                                                
-0x8000023c    0x00144783    lbu	a5, 1(s0)                                                                   M_read: [ADDR]0x8000045d, [DATA]0x00000073 (115)
+0x800000a0    0x0044a683    lw	a3, 4(s1)                                                                    M_read: [ADDR]0x800002dc, [DATA]0x000055a4 (21924)
+                   
+0x800000a4    0x00848493    addi	s1, s1, 8                                                                                                                                        
+0x800000a8    0x00a7c7b3    xor	a5, a5, a0                                                                                                                                        
+0x800000ac    0x00b6c6b3    xor	a3, a3, a1                                                                                                                                        
+0x800000b0    0x00d7e7b3    or	a5, a5, a3                                                                                                                                         
+0x800000b4    0x0017b513    seqz	a0, a5                                                                                                                                           
+0x800000b8    0xf59ff0ef    jal	0x80000010                [CALL] PRE: main, DST: check                                                                                            
+0x80000010    0x00050463    beqz	a0, 0x80000018                                                                                                                                   
+0x80000014    0x00008067    ret                           [RET] PRE: check, DST: main                                                                                             
+0x800000bc    0x00000797    auipc	a5, 0                                                                                                                                           
+0x800000c0    0x23478793    addi	a5, a5, 0x234                                                                                                                                    
+0x800000c4    0x00878a63    beq	a5, s0, 0x800000d8                                                                                                                                
+0x800000d8    0x00c12783    lw	a5, 0xc(sp)                                                                  M_read: [ADDR]0x80008fe0, [DATA]0x00000009 (9)
+                       
+0x800000dc    0x00812403    lw	s0, 8(sp)                                                                    M_read: [ADDR]0x80008fdc, [DATA]0x00000003 (3)
+                       
+0x800000e0    0x00100513    li	a0, 1                                                                                                                                              
+0x800000e4    0x00478793    addi	a5, a5, 4                                                                                                                                        
+0x800000e8    0x408787b3    sub	a5, a5, s0                                                                                                                                        
+0x800000ec    0x00f12623    sw	a5, 0xc(sp)                                                                  M_write: [ADDR]0x80008fe0, [DATA]0x0000000a (10)
                      
-0x80000240    0x02678e63    beq	a5, t1, 0x8000027c                                                                                                                                
-0x80000244    0x0006c603    lbu	a2, 0(a3)                                                                   M_read: [ADDR]0x800004cc, [DATA]0x00000064 (100)
+0x800000f0    0xf21ff0ef    jal	0x80000010                [CALL] PRE: main, DST: check                                                                                            
+0x80000010    0x00050463    beqz	a0, 0x80000018                                                                                                                                   
+0x80000014    0x00008067    ret                           [RET] PRE: check, DST: main                                                                                             
+0x800000f4    0x00300793    li	a5, 3                                                                                                                                              
+0x800000f8    0x02f40a63    beq	s0, a5, 0x8000012c                                                                                                                                
+0x8000012c    0x00100513    li	a0, 1                                                                                                                                              
+0x80000130    0xee1ff0ef    jal	0x80000010                [CALL] PRE: main, DST: check                                                                                            
+0x80000010    0x00050463    beqz	a0, 0x80000018                                                                                                                                   
+0x80000014    0x00008067    ret                           [RET] PRE: check, DST: main                                                                                             
+0x80000134    0x01c12083    lw	ra, 0x1c(sp)                                                                 M_read: [ADDR]0x80008ff0, [DATA]0x00000168 (360)
                      
-0x80000248    0x0af60a63    beq	a2, a5, 0x800002fc                                                                                                                                
-0x8000024c    0x0086c603    lbu	a2, 8(a3)                                                                   M_read: [ADDR]0x800004d4, [DATA]0x00000073 (115)
-                     
-0x80000250    0x02f60e63    beq	a2, a5, 0x8000028c                                                                                                                                
-0x8000028c    0x00100793    li	a5, 1                                                                                                                                              
-0x80000290    0x00379793    slli	a5, a5, 3                                                                                                                                        
-0x80000294    0x00f687b3    add	a5, a3, a5                                                                                                                                        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+0x80000138    0x01812403    lw	s0, 0x18(sp)                                                                 M_read: [ADDR]0x80008fec, [DATA]0x00000000 (0)
+                       
+0x8000013c    0x01412483    lw	s1, 0x14(sp)                                                                 M_read: [ADDR]0x80008fe8, [DATA]0x00000000 (0)
+                       
+0x80000140    0x00000513    li	a0, 0                                                                                                                                              
+0x80000144    0x02010113    addi	sp, sp, 0x20                                                                                                                                     
+0x80000148    0x00008067    ret                           [RET] PRE: main, DST: _trm_init                                                                                         
+0x80000168    0x00100073    ebreak                                                                                                                                                
