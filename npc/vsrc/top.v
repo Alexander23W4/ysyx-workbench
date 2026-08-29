@@ -291,7 +291,7 @@ module top(
                    ({32{sltiu}} & sltiu_rst) |
                    {{32{csrrw | csrrs | csrrc}} & csrw_rst};
 
-    // read ram
+    // ===== read ram =====
     logic [31:0] lw_rst;
     logic [31:0] lbu_rst;
     logic [31:0] lhu_rst;
@@ -299,12 +299,19 @@ module top(
     logic [31:0] lh_rst;
     logic [31:0] ram_read_data;
 
-    // assign lw_rst = ram_read(add_rst, 4);
-    // assign lbu_rst = ram_read(add_rst, 1);
-    // assign lhu_rst = ram_read(add_rst, 2);
-    // assign lb_rst = {{25{lbu_rst[7]}}, lbu_rst[6:0]};
-    // assign lh_rst = {{17{lhu_rst[15]}}, lhu_rst[14:0]};
+    // ⭐ 新增：锁存读地址的寄存器
+    reg [31:0] load_addr_latch;
 
+    // ⭐ 时序逻辑：在时钟上升沿锁存读地址
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            load_addr_latch <= 32'b0;
+        end else if (lw | lb | lbu | lh | lhu) begin
+            load_addr_latch <= add_rst;
+        end
+    end
+
+    // ⭐ 组合逻辑：使用锁存的地址读取内存（ram_read 仍然是组合逻辑）
     always @(*) begin
         ram_read_data = 0;
         lw_rst = 0;
@@ -315,9 +322,9 @@ module top(
 
         if (lw | lb | lbu | lh | lhu) begin
             case (1'b1)
-                lw:  ram_read_data = ram_read(add_rst, 4);
-                lb, lbu: ram_read_data = ram_read(add_rst, 1);
-                lh, lhu: ram_read_data = ram_read(add_rst, 2);
+                lw:  ram_read_data = ram_read(load_addr_latch, 4);
+                lb, lbu: ram_read_data = ram_read(load_addr_latch, 1);
+                lh, lhu: ram_read_data = ram_read(load_addr_latch, 2);
             endcase
 
             lw_rst  = lw  ? ram_read_data : 0;
@@ -476,3 +483,4 @@ module top(
 
 endmodule
 /* verilator lint_off UNUSEDSIGNAL */
+
