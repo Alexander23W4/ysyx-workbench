@@ -26,7 +26,7 @@
 0x80003a74    0xf8060613    addi	a2, a2, -0x80                                                                                                                                    
 0x80003a78    0x00c0006f    j	0x80003a84                  [CALL] PRE: ioe_init, DST: text                                                                                         
 0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008cd0, [DATA]0x00000000 (0)
-                       
+                   
 0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
 0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008cd0, [DATA]0x800039f0 (-2147468816)
             
