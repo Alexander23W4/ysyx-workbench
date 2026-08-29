@@ -21,3 +21,4 @@
 [        switch] [1;32mPASS[0m
 [    quick-sort] [1;31m***FAIL***[0m
 [        pascal] [1;32mPASS[0m
+[           bit] [1;31m***FAIL***[0m
