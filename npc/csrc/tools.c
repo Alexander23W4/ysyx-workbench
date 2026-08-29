@@ -37,8 +37,9 @@ uint32_t ram_read(uint32_t addr, int amount) {
         uint32_t result = 0;
         
         if (paddr >= RAM_SIZE * 4){
-            // printf("invalid ram_read addr, addr: 0x%08X, paddr: 0x%08X\n", addr, paddr);
-            return 0;
+            // printf("invalid ram_read addr, pc: 0x%08x, addr: 0x%08X, paddr: 0x%08X\n", cpu.pc, addr, paddr);
+            return mmio_read(addr, amount); 
+            // return 0;
         }
         for (int i = 0; i < amount; i++) {
             result |= ((uint32_t)_ram[paddr + i]) << (8 * i);
@@ -56,6 +57,7 @@ uint32_t ram_read(uint32_t addr, int amount) {
     }
 }
 
+
 // doesn't misalign access
 void ram_write(uint32_t addr, uint32_t data, int amount) {
     uint32_t paddr = addr - RAM_BASE;
@@ -67,7 +69,8 @@ void ram_write(uint32_t addr, uint32_t data, int amount) {
     }
     else {
         if (paddr >= RAM_SIZE * 4){
-            printf("invalid ram_write addr, addr: 0x%08X, paddr: 0x%08X\n", addr, paddr);
+            mmio_write(addr, amount, data);
+            return;
         }
 
         for (int i = 0; i < amount; i++) {

@@ -19,6 +19,9 @@
 
 #include "/home/wang/InternalDependent_ysyx-workbench/npc/include/trace/trace.h"
 #include "/home/wang/InternalDependent_ysyx-workbench/npc/include/log.h"
+#include "/home/wang/InternalDependent_ysyx-workbench/npc/include/time.h"
+#include "/home/wang/InternalDependent_ysyx-workbench/npc/include/device.h"
+
 
 /*
 头文件包含tip: 一个大头文件, 包含所有小头文件, 然后所有小头文件只做声明
@@ -29,6 +32,7 @@
 #define MEMORY_LOAD_EFFECTIVENESS 20000
 #define RAM_BASE 0x80000000
 #define NR_WP 32
+#define TIMER_HZ 60
 
 typedef enum {
     NPC_NORM = 0,
@@ -111,6 +115,34 @@ void init_difftest(char *diff_so_file, uint32_t* ram, long img_size, int port);
 void difftest_step();
 bool difftest_checkregs(CPU_state* ref_r);
 void difftest_state_print(CPU_state* ref);
+void difftest_skip_ref();
+void difftest_skip_dut(int nr_ref, int nr_dut);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
