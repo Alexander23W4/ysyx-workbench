@@ -72,6 +72,7 @@ static IOMap* fetch_mmio_map(uint32_t addr) {
 // BUS interface to devices.   The toppest IOE API
 // MMIO Device addressing API (nestly call general I/O API map_read/write())
 uint32_t mmio_read(uint32_t addr, int len) {     // addr provided by upper layer, len provided by instr (sw, sb...)
+  printf("MMIO!!!!\n");
   return map_read(addr, len, fetch_mmio_map(addr));
 }
 
