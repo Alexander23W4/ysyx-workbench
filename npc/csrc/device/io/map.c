@@ -13,10 +13,7 @@
 * See the Mulan PSL v2 for more details.
 ***************************************************************************************/
 
-#include <isa.h>
-#include <memory/host.h>
-#include <memory/vaddr.h>
-#include <device/map.h>
+#include "/home/wang/InternalDependent_ysyx-workbench/npc/include/_All.h"
 
 #define IO_SPACE_MAX (32 * 1024 * 1024)
 
@@ -33,22 +30,22 @@ uint8_t* new_space(int size) {
   return p;
 }
 
-static void check_bound(IOMap *map, paddr_t addr) {
+static void check_bound(IOMap *map, uint32_t addr) {
   if (map == NULL) {
-    Assert(map != NULL, "address (" FMT_PADDR ") is out of bound at pc = " FMT_WORD, addr, cpu.pc);
+    Assert(map != NULL, "address (0x%x) is out of bound at pc = 0x%x", addr, cpu.pc);
   } else {
     Assert(addr <= map->high && addr >= map->low,
-        "address (" FMT_PADDR ") is out of bound {%s} [" FMT_PADDR ", " FMT_PADDR "] at pc = " FMT_WORD,
-        addr, map->name, map->low, map->high, cpu.pc);
+           "address (0x%x) is out of bound {%s} [0x%x, 0x%x] at pc = 0x%x",
+           addr, map->name, map->low, map->high, cpu.pc);
   }
 }
 
-static void invoke_callback(io_callback_t c, paddr_t offset, int len, bool is_write) {   // call callback function
+static void invoke_callback(io_callback_t c, uint32_t offset, int len, bool is_write) {   // call callback function
   if (c != NULL) { c(offset, len, is_write); }    
 }
 
 void init_map() {
-  io_space = malloc(IO_SPACE_MAX);
+  io_space = (uint8_t*)malloc(IO_SPACE_MAX);
   assert(io_space);
   p_space = io_space;
 }
@@ -60,21 +57,21 @@ These two functions are core Device I/O API, when instr-ram-addr falls in device
   the API calls callback function for operating device internally (invoke_callback)
 */
 
-word_t map_read(paddr_t addr, int len, IOMap *map) {   // map 
+uint32_t map_read(uint32_t addr, int len, IOMap *map) {   // map 
   assert(len >= 1 && len <= 8);
   check_bound(map, addr);     // check range  (assert)
 
-  paddr_t offset = addr - map->low;    // offset = read_addr - device_base_addr
+  uint32_t offset = addr - map->low;    // offset = read_addr - device_base_addr
   invoke_callback(map->callback, offset, len, false);  // prepare data to "space" 
-  word_t ret = host_read(map->space + offset, len);    // 这里map->space + offset, 这个指针直接指到对应的heap的位置上
+  uint32_t ret = host_read((void*)((uint8_t*)(map->space) + offset), len);    // 这里map->space + offset, 这个指针直接指到对应的heap的位置上
   return ret;
 }
 
-void map_write(paddr_t addr, int len, word_t data, IOMap *map) {
+void map_write(uint32_t addr, int len, uint32_t data, IOMap *map) {
   assert(len >= 1 && len <= 8);
   check_bound(map, addr);
 
-  paddr_t offset = addr - map->low;
-  host_write(map->space + offset, len, data);
+  uint32_t offset = addr - map->low;
+  host_write((void*)((uint8_t*)(map->space) + offset), len, data);
   invoke_callback(map->callback, offset, len, true);
 }
