@@ -8,3 +8,4 @@
 [    matrix-mul] [1;32mPASS[0m
 [        string] [1;32mPASS[0m
 [        wanshu] [1;32mPASS[0m
+[          min3] [1;31m***FAIL***[0m
