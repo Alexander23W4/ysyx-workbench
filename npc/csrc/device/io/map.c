@@ -30,17 +30,15 @@ uint8_t* new_space(int size) {
   return p;
 }
 
-static bool check_bound(IOMap *map, uint32_t addr) {
+static void check_bound(IOMap *map, uint32_t addr) {
   if (map == NULL) {
-    printf("(mmio check bound) address (0x%x) is out of bound at pc = 0x%x\n", addr, cpu.pc);
-    Status = NPC_CRASH;
-    return false;
+    Assert(map != NULL, "address (0x%x) is out of bound at pc = 0x%x", addr, cpu.pc);
+    #if TRACE_ENABLE
+    i_ring_buf_logout(&ring);
+    #endif
   } else {
-    printf("(mmio check bound) address (0x%x) is out of bound {%s} [0x%x, 0x%x] at pc = 0x%x\n", addr, map->name, map->low, map->high, cpu.pc);
-    Status = NPC_CRASH;
-    return false;
+    Assert(addr <= map->high && addr >= map->low, "address (0x%x) is out of bound {%s} [0x%x, 0x%x] at pc = 0x%x", addr, map->name, map->low, map->high, cpu.pc);
   }
-  return true;
 }
 
 static void invoke_callback(io_callback_t c, uint32_t offset, int len, bool is_write) {   // call callback function
@@ -62,7 +60,7 @@ These two functions are core Device I/O API, when instr-ram-addr falls in device
 
 uint32_t map_read(uint32_t addr, int len, IOMap *map) {   // map 
   assert(len >= 1 && len <= 8);
-  if(check_bound(map, addr)) {return 0;}     
+  check_bound(map, addr);     // check range  (assert)
 
   uint32_t offset = addr - map->low;    // offset = read_addr - device_base_addr
   invoke_callback(map->callback, offset, len, false);  // prepare data to "space" 
@@ -72,7 +70,7 @@ uint32_t map_read(uint32_t addr, int len, IOMap *map) {   // map
 
 void map_write(uint32_t addr, int len, uint32_t data, IOMap *map) {
   assert(len >= 1 && len <= 8);
-  if(check_bound(map, addr)) {return ;} 
+  check_bound(map, addr);
 
   uint32_t offset = addr - map->low;
   host_write((void*)((uint8_t*)(map->space) + offset), len, data);
