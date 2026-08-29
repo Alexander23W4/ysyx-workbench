@@ -29,3 +29,4 @@
 [         shift] [1;32mPASS[0m
 [   shuixianhua] [1;32mPASS[0m
 [ to-lower-case] [1;32mPASS[0m
+[    load-store] [1;32mPASS[0m
