@@ -11,3 +11,4 @@
 [          min3] [1;31m***FAIL***[0m
 [          fact] [1;31m***FAIL***[0m
 [         dummy] [1;32mPASS[0m
+[   select-sort] [1;32mPASS[0m
