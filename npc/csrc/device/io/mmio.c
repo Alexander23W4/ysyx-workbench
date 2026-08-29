@@ -54,7 +54,7 @@ inline int find_mapid_by_addr(IOMap *maps, int size, uint32_t addr) {  // check 
   int i;
   for (i = 0; i < size; i ++) {
     if (map_inside(maps + i, addr)) {    // check loop
-      difftest_skip_ref();   // skip check with REF(reference machine) when difftest, device behaviour perform different between REF & emulator
+      // difftest_skip_ref();   // skip check with REF(reference machine) when difftest, device behaviour perform different between REF & emulator
       return i;
     }
   }
