@@ -408,8 +408,6 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                                            >> 0x1fU))) 
                                << 0xcU) | (vlSelf->instr 
                                            >> 0x14U));
-    vlSelf->top__DOT__rdata1 = vlSelf->top__DOT__GPR__DOT__gpr
-        [(0x1fU & (vlSelf->instr >> 0xfU))];
     vlSelf->top__DOT__rdata2 = vlSelf->top__DOT__GPR__DOT__gpr
         [(0x1fU & (vlSelf->instr >> 0x14U))];
     vlSelf->top__DOT__add = 0U;
@@ -666,6 +664,8 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
             }
         }
     }
+    vlSelf->top__DOT__rdata1 = vlSelf->top__DOT__GPR__DOT__gpr
+        [(0x1fU & (vlSelf->instr >> 0xfU))];
     vlSelf->top__DOT____VdfgTmp_haf3ac130__0 = ((IData)(vlSelf->top__DOT__csrrw) 
                                                 | ((IData)(vlSelf->top__DOT__csrrc) 
                                                    | (IData)(vlSelf->top__DOT__csrrs)));
@@ -687,13 +687,13 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
            | (IData)(vlSelf->top__DOT__lbu)) | (IData)(vlSelf->top__DOT__lh)) 
          | (IData)(vlSelf->top__DOT__lhu))) {
         if (vlSelf->top__DOT__lw) {
-            Vtop___024root____Vdpiimwrap_top__DOT__ram_read_TOP(vlSelf->top__DOT__load_addr_latch, 4U, vlSelf->__Vfunc_top__DOT__ram_read__0__Vfuncout);
+            Vtop___024root____Vdpiimwrap_top__DOT__ram_read_TOP(vlSelf->top__DOT__rdata1, 4U, vlSelf->__Vfunc_top__DOT__ram_read__0__Vfuncout);
             vlSelf->top__DOT__ram_read_data = vlSelf->__Vfunc_top__DOT__ram_read__0__Vfuncout;
         } else if (((IData)(vlSelf->top__DOT__lb) | (IData)(vlSelf->top__DOT__lbu))) {
-            Vtop___024root____Vdpiimwrap_top__DOT__ram_read_TOP(vlSelf->top__DOT__load_addr_latch, 1U, vlSelf->__Vfunc_top__DOT__ram_read__1__Vfuncout);
+            Vtop___024root____Vdpiimwrap_top__DOT__ram_read_TOP(vlSelf->top__DOT__rdata1, 1U, vlSelf->__Vfunc_top__DOT__ram_read__1__Vfuncout);
             vlSelf->top__DOT__ram_read_data = vlSelf->__Vfunc_top__DOT__ram_read__1__Vfuncout;
         } else if (((IData)(vlSelf->top__DOT__lh) | (IData)(vlSelf->top__DOT__lhu))) {
-            Vtop___024root____Vdpiimwrap_top__DOT__ram_read_TOP(vlSelf->top__DOT__load_addr_latch, 2U, vlSelf->__Vfunc_top__DOT__ram_read__2__Vfuncout);
+            Vtop___024root____Vdpiimwrap_top__DOT__ram_read_TOP(vlSelf->top__DOT__rdata1, 2U, vlSelf->__Vfunc_top__DOT__ram_read__2__Vfuncout);
             vlSelf->top__DOT__ram_read_data = vlSelf->__Vfunc_top__DOT__ram_read__2__Vfuncout;
         }
         vlSelf->top__DOT__lw_rst = ((IData)(vlSelf->top__DOT__lw)
@@ -1011,7 +1011,6 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->top__DOT__lb_rst = VL_RAND_RESET_I(32);
     vlSelf->top__DOT__lh_rst = VL_RAND_RESET_I(32);
     vlSelf->top__DOT__ram_read_data = VL_RAND_RESET_I(32);
-    vlSelf->top__DOT__load_addr_latch = VL_RAND_RESET_I(32);
     vlSelf->top__DOT____VdfgTmp_h71776512__0 = 0;
     vlSelf->top__DOT____VdfgTmp_haf3ac130__0 = 0;
     vlSelf->top__DOT____VdfgTmp_heb8827dd__0 = 0;

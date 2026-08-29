@@ -1,419 +1,340 @@
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008dec, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008dec, [DATA]0x800039f0 (-2147468816)
+0x80000000    0x00000413    li	s0, 0                                                                                                                                              
+0x80000004    0x00015117    auipc	sp, 0x15                                                                                                                                        
+0x80000008    0xffc10113    addi	sp, sp, -4                                                                                                                                       
+0x8000000c    0x1a5030ef    jal	0x800039b0                [CALL] PRE: _start, DST: _trm_init                                                                                      
+0x800039b0    0xff410113    addi	sp, sp, -0xc                                                                                                                                     
+0x800039b4    0x00005517    auipc	a0, 5                                                                                                                                           
+0x800039b8    0x25450513    addi	a0, a0, 0x254                                                                                                                                    
+0x800039bc    0x00112423    sw	ra, 8(sp)                                                                    M_write: [ADDR]0x80014ffc, [DATA]0x80000010 (-2147483632)
             
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008df0, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008df0, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008df4, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008df4, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008df8, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008df8, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008dfc, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008dfc, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e00, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e00, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e04, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e04, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e08, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e08, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e0c, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e0c, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e10, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e10, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e14, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e14, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e18, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e18, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e1c, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e1c, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e20, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e20, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e24, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e24, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e28, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e28, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e2c, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e2c, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e30, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e30, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e34, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e34, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e38, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e38, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e3c, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e3c, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e40, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e40, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e44, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e44, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e48, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e48, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e4c, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e4c, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e50, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e50, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e54, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e54, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e58, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e58, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e5c, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e5c, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e60, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e60, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e64, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e64, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e68, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e68, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e6c, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e6c, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e70, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e70, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e74, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e74, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e78, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e78, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e7c, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e7c, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e80, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e80, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e84, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e84, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e88, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e88, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e8c, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e8c, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e90, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e90, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e94, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e94, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e98, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e98, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008e9c, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008e9c, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008ea0, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008ea0, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008ea4, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008ea4, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008ea8, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008ea8, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008eac, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008eac, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008eb0, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008eb0, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008eb4, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008eb4, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008eb8, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008eb8, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008ebc, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008ebc, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008ec0, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008ec0, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008ec4, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008ec4, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008ec8, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008ec8, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a84    0x0007a703    lw	a4, 0(a5)                                                                    M_read: [ADDR]0x80008ecc, [DATA]0x00000000 (0)
-                       
-0x80003a88    0xfe071ae3    bnez	a4, 0x80003a7c                                                                                                                                   
-0x80003a8c    0x00c7a023    sw	a2, 0(a5)                                                                    M_write: [ADDR]0x80008ecc, [DATA]0x800039f0 (-2147468816)
-            
-0x80003a90    0x00478793    addi	a5, a5, 4                                                                                                                                        
-0x80003a94    0xfed798e3    bne	a5, a3, 0x80003a84                                                                                                                                
-0x80003a98    0x04c000ef    jal	0x80003ae4                [CALL] PRE: ioe_init, DST: __am_timer_init                                                                              
-0x80003ae4    0x00008067    ret                           [RET] PRE: __am_timer_init, DST: ioe_init                                                                               
-0x80003a9c    0x00812083    lw	ra, 8(sp)                                                                    M_read: [ADDR]0x80014fdc, [DATA]0x000024b8 (9400)
-                    
-0x80003aa0    0x00100513    li	a0, 1                                                                                                                                              
-0x80003aa4    0x00c10113    addi	sp, sp, 0xc                                                                                                                                      
-0x80003aa8    0x00008067    ret                           [RET] PRE: ioe_init, DST: main                                                                                          
-0x800024b8    0x00044783    lbu	a5, 0(s0)                                                                   M_read: [ADDR]0x80008c08, [DATA]0x00000031 (49)
+0x800039c0    0xae5fe0ef    jal	0x800024a4                [CALL] PRE: _trm_init, DST: main                                                                                        
+0x800024a4    0xfec10113    addi	sp, sp, -0x14                                                                                                                                    
+0x800024a8    0x00812623    sw	s0, 0xc(sp)                                                                  M_write: [ADDR]0x80014fec, [DATA]0x00000000 (0)
                       
-0x800024bc    0x00700713    li	a4, 7                                                                                                                                              
-0x800024c0    0xfcf78793    addi	a5, a5, -0x31                                                                                                                                    
-0x800024c4    0x0ff7f793    andi	a5, a5, 0xff                                                                                                                                     
-0x800024c8    0x08f76e63    bltu	a4, a5, 0x80002564                                                                                                                               
-0x800024cc    0x00006717    auipc	a4, 6                                                                                                                                           
-0x800024d0    0x70470713    addi	a4, a4, 0x704                                                                                                                                    
-0x800024d4    0x00279793    slli	a5, a5, 2                                                                                                                                        
-0x800024d8    0x00e787b3    add	a5, a5, a4                                 
+0x800024ac    0x00112823    sw	ra, 0x10(sp)                                                                 M_write: [ADDR]0x80014ff0, [DATA]0x800039c4 (-2147468860)
+            
+0x800024b0    0x00050413    mv	s0, a0                                                                                                                                             
+0x800024b4    0x5a4010ef    jal	0x80003a58                [CALL] PRE: main, DST: ioe_init                                                                                         
+0x80003a58    0xff410113    addi	sp, sp, -0xc                                                                                                                                     
+0x80003a5c    0x00112423    sw	ra, 8(sp)                                                                    M_write: [ADDR]0x80014fdc, [DATA]0x800024b8 (-2147474248)
+            
+0x80003a60    0x00005797    auipc	a5, 5                                                                                                                                           
+0x80003a64    0x27078793    addi	a5, a5, 0x270                                                                                                                                    
+0x80003a68    0x00005697    auipc	a3, 5                                                                                                                                           
+0x80003a6c    0x46868693    addi	a3, a3, 0x468                                                                                                                                    
+0x80003a70    0x00000617    auipc	a2, 0                                                                                                                                           
+0x80003a74    0xf8060613    addi	a2, a2, -0x80                                                                                                                                    
+0x80003a78    0x00c0006f    j	0x80003a84                  [CALL] PRE: ioe_init, DST: text    
+
+
+
+reg 10 [ a0]: [DUT] 0x80008c08, [REF] 0x80008c08
+reg 11 [ a1]: [DUT] 0x00000000, [REF] 0x00000000
+reg 12 [ a2]: [DUT] 0x800039f0, [REF] 0x800039f0
+reg 13 [ a3]: [DUT] 0x80008ed0, [REF] 0x80008ed0
+reg 14 [ a4]: [DUT] 0x00000000, [REF] 0x00000000
+reg 15 [ a5]: [DUT] 0x80008cd0, [REF] 0x80008cd0
+reg 16 [ a6]: [DUT] 0x00000000, [REF] 0x00000000
+reg 17 [ a7]: [DUT] 0x00000000, [REF] 0x00000000
+reg 18 [ s2]: [DUT] 0x00000000, [REF] 0x00000000
+reg 19 [ s3]: [DUT] 0x00000000, [REF] 0x00000000
+reg 20 [ s4]: [DUT] 0x00000000, [REF] 0x00000000
+reg 21 [ s5]: [DUT] 0x00000000, [REF] 0x00000000
+reg 22 [ s6]: [DUT] 0x00000000, [REF] 0x00000000
+reg 23 [ s7]: [DUT] 0x00000000, [REF] 0x00000000
+reg 24 [ s8]: [DUT] 0x00000000, [REF] 0x00000000
+reg 25 [ s9]: [DUT] 0x00000000, [REF] 0x00000000
+reg 26 [s10]: [DUT] 0x00000000, [REF] 0x00000000
+reg 27 [s11]: [DUT] 0x00000000, [REF] 0x00000000
+reg 28 [ t3]: [DUT] 0x00000000, [REF] 0x00000000
+reg 29 [ t4]: [DUT] 0x00000000, [REF] 0x00000000
+reg 30 [ t5]: [DUT] 0x00000000, [REF] 0x00000000
+reg 31 [ t6]: [DUT] 0x00000000, [REF] 0x00000000
+--------------------- CSR State ---------------------
+mtvec:   0x00000000
+mepc:    0x00000000
+mcause:  0x00000000
+mstatus: 0x00001800
+mcycle: 23
+-----------------------------------------------------
+address (0x0) is out of bound at pc = 0x80003a84
+Vtop: ../csrc/device/io/map.c:38: void check_bound(IOMap*, uint32_t): Assertion `map != __null' failed.
+make: *** [/home/wang/InternalDependent_ysyx-workbench/abstract-machine/scripts/platform/npc.mk:49: run] Aborted (core dumped)
+wang@wang-virtual-machine:~/InternalDependent_ysyx-workbench/am-kernels/kernels/demo$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -101,7 +101,6 @@ class Vtop___024root final : public VerilatedModule {
         IData/*31:0*/ top__DOT__lb_rst;
         IData/*31:0*/ top__DOT__lh_rst;
         IData/*31:0*/ top__DOT__ram_read_data;
-        IData/*31:0*/ top__DOT__load_addr_latch;
         IData/*31:0*/ __Vfunc_top__DOT__ram_read__0__Vfuncout;
         IData/*31:0*/ __Vfunc_top__DOT__ram_read__1__Vfuncout;
         IData/*31:0*/ __Vfunc_top__DOT__ram_read__2__Vfuncout;

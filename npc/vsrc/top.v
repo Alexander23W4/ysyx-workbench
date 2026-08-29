@@ -322,9 +322,9 @@ module top(
 
         if (lw | lb | lbu | lh | lhu) begin
             case (1'b1)
-                lw:  ram_read_data = ram_read(load_addr_latch, 4);
-                lb, lbu: ram_read_data = ram_read(load_addr_latch, 1);
-                lh, lhu: ram_read_data = ram_read(load_addr_latch, 2);
+                lw:  ram_read_data = ram_read(rdata1, 4);
+                lb, lbu: ram_read_data = ram_read(rdata1, 1);
+                lh, lhu: ram_read_data = ram_read(rdata1, 2);
             endcase
 
             lw_rst  = lw  ? ram_read_data : 0;
