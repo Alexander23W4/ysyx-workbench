@@ -32,11 +32,11 @@ uint8_t* new_space(int size) {
 
 static bool check_bound(IOMap *map, uint32_t addr) {
   if (map == NULL) {
-    printf("address (0x%x) is out of bound at pc = 0x%x\n", addr, cpu.pc);
+    printf("(mmio check bound) address (0x%x) is out of bound at pc = 0x%x\n", addr, cpu.pc);
     Status = NPC_CRASH;
     return false;
   } else {
-    printf("address (0x%x) is out of bound {%s} [0x%x, 0x%x] at pc = 0x%x\n", addr, map->name, map->low, map->high, cpu.pc);
+    printf("(mmio check bound) address (0x%x) is out of bound {%s} [0x%x, 0x%x] at pc = 0x%x\n", addr, map->name, map->low, map->high, cpu.pc);
     Status = NPC_CRASH;
     return false;
   }
