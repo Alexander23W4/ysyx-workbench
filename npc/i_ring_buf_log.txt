@@ -1,24 +1,21 @@
-0x80000000    0x00000413    li	s0, 0                                                                                                                                              
-0x80000004    0x00009117    auipc	sp, 9                                                                                                                                           
-0x80000008    0xffc10113    addi	sp, sp, -4                                                                                                                                       
-0x8000000c    0x1f4000ef    jal	0x80000200                [CALL] PRE: _start, DST: _trm_init                                                                                      
-0x80000200    0xff410113    addi	sp, sp, -0xc                                                                                                                                     
-0x80000204    0x00000517    auipc	a0, 0                                                                                                                                           
-0x80000208    0x01850513    addi	a0, a0, 0x18                                                                                                                                     
-0x8000020c    0x00112423    sw	ra, 8(sp)                                                                    M_write: [ADDR]0x80008ffc, [DATA]0x80000010 (-2147483632)
-            
-0x80000210    0xe99ff0ef    jal	0x800000a8                [CALL] PRE: _trm_init, DST: main                                                                                        
-0x800000a8    0xff010113    addi	sp, sp, -0x10                                                                                                                                    
-0x800000ac    0x0aa00793    li	a5, 0xaa                                                                                                                                           
-0x800000b0    0x00000593    li	a1, 0                                                                                                                                              
-0x800000b4    0x00010513    mv	a0, sp                                                                                                                                             
-0x800000b8    0x00112623    sw	ra, 0xc(sp)                                                                  M_write: [ADDR]0x80008ff0, [DATA]0x80000214 (-2147483116)
-            
-0x800000bc    0x00f11023    sh	a5, 0(sp)                                                                    M_write: [ADDR]0x80008fe4, [DATA]0x000000aa (170)
-                    
-0x800000c0    0xf69ff0ef    jal	0x80000028                [CALL] PRE: main, DST: getbit                                                                                           
-0x80000028    0x4035d793    srai	a5, a1, 3                                                                                                                                        
-0x8000002c    0x00f50533    add	a0, a0, a5                                                                                                                                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

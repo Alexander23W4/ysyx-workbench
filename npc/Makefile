@@ -40,9 +40,8 @@ TOP_FLAG=--top-module
 
 # ------------------------------------------------------------------------------------------------------
 
-DIFF_TEST_ENABLE=0
+DIFF_TEST_ENABLE=1
 TRACE_ENABLE=1
-DEVICE_ENABLE=0
 
 # ------------------------------------------------------------------------------------------------------
 
@@ -63,7 +62,7 @@ ARGS+=-d $(DIFF_REF_SO)
 endif
 
 # other args dilivery
-ARGS+=-b
+ARGS+=
 
 # ------------------------------------------------------------------------------------------------------
 runtrace:
@@ -80,10 +79,10 @@ trace:
 
 # 3. --cc --exe --build -j 0 -Wall
 fasts:
-	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) $(V_SRC) $(SOURCES) $(CPP_SRC) $(INC_SOURCES) --LDFLAGS "-lcapstone -lreadline -lSDL2"
+	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) $(V_SRC) $(SOURCES) $(CPP_SRC) $(INC_SOURCES) --LDFLAGS "-lcapstone -lreadline"
 
 npc-gdb:
-	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) $(V_SRC) $(SOURCES) $(CPP_SRC) $(GDB_INC_SOURCES) --LDFLAGS "-lcapstone -lreadline -lSDL2"
+	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) $(V_SRC) $(SOURCES) $(CPP_SRC) $(GDB_INC_SOURCES)
 
 fast:
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(V_SRC) $(CPP_SRC) 
