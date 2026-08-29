@@ -15,3 +15,4 @@
 [      mersenne] [1;32mPASS[0m
 [   bubble-sort] [1;32mPASS[0m
 [     recursion] [1;31m***FAIL***[0m
+[           fib] [1;32mPASS[0m
