@@ -404,7 +404,7 @@
 0x80003aa0    0x00100513    li	a0, 1                                                                                                                                              
 0x80003aa4    0x00c10113    addi	sp, sp, 0xc                                                                                                                                      
 0x80003aa8    0x00008067    ret                           [RET] PRE: ioe_init, DST: main                                                                                          
-0x800024b8    0x00044783    lbu	a5, 0(s0)                                                                   M_read: [ADDR]0x80008c08, [DATA]0x00000033 (51)
+0x800024b8    0x00044783    lbu	a5, 0(s0)                                                                   M_read: [ADDR]0x80008c08, [DATA]0x00000034 (52)
                       
 0x800024bc    0x00700713    li	a4, 7                                                                                                                                              
 0x800024c0    0xfcf78793    addi	a5, a5, -0x31                                                                                                                                    
