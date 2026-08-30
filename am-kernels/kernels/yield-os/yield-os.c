@@ -26,7 +26,7 @@ Whole Structure of CTE:
 /*
 低地址 (PCB的起点) ──────────────────────────────────────────────────────────► 高地址
 ┌─────────────────────────┬─────────────────────────────────────────────────┐
-│  Context *cp (4 bytes)  │                                                 │
+│  Context *cp (4 bytes)  │                                   这里存Context  │
 ├─────────────────────────┴─────────────────────────────────────────────────┤
 │  stack[0] .. stack[3]   │  stack[4] ....................... stack[4095]   │
 └───────────────────────────────────────────────────────────────────────────┘
@@ -43,7 +43,7 @@ typedef union {
 // This build 2 * 4KB space at STACK AREA (in general stack, 2 tiny process stack)
 static PCB pcb[2], pcb_boot, *current = &pcb_boot;   
 
-// programs in both process 
+// programs in both process (只有这个是真正的用户程序)
 static void f(void *arg) {
   while (1) {
     putch("?AB"[(uintptr_t)arg > 2 ? 0 : (uintptr_t)arg]);  // "?AB"[1] = 'A'
