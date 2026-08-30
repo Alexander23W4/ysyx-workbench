@@ -37,7 +37,7 @@ ret-> 输出ret (监测现在pc的地址在哪个函数, 遍历aymarr输出函�
 */
 
 char elf_file[256];
-symbol Func_symbols[500];
+symbol Func_symbols[2048];
 int function_amt = 0;
 
 // Init, full process to build the func_symbols array
