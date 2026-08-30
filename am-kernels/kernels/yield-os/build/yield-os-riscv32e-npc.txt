@@ -115,8 +115,8 @@ Disassembly of section .text:
 80000194:	010000ef          	jal	ra,800001a4 <halt>
 
 80000198 <putch>:
-80000198:	a00007b7          	lui	a5,0xa0000
-8000019c:	3ea78c23          	sb	a0,1016(a5) # a00003f8 <_end+0x1ffdf3f8>
+80000198:	100007b7          	lui	a5,0x10000
+8000019c:	00a78023          	sb	a0,0(a5) # 10000000 <_entry_offset+0x10000000>
 800001a0:	00008067          	ret
 
 800001a4 <halt>:
