@@ -51,6 +51,7 @@ void init_timer();
 void init_vga();
 void init_i8042();
 void send_key(uint8_t, bool);
+inline void update_screen();
 void vga_update_screen();
 uint64_t get_time();
 void device_update();
