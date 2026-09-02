@@ -1,5 +1,4 @@
 #include <am.h>
-#include <nemu.h>
 #include "npc.h"
 
 #define SYNC_ADDR (NPC_VGACTL_ADDR + 4)   // sync_addr

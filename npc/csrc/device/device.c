@@ -43,7 +43,7 @@ void device_update() {
   last = now;
   
   // vga
-  vga_update_screen();
+  // vga_update_screen();
 
   // keyboard
   SDL_Event event;
