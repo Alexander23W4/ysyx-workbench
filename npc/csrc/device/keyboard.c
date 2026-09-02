@@ -63,6 +63,7 @@ static uint32_t key_dequeue() {
   if (key_f != key_r) {
     key = key_queue[key_f];
     key_f = (key_f + 1) % KEY_QUEUE_LEN;
+    printf("READ_KEY: %d-----------------------\n", key);
   }
   return key;
 }
@@ -86,6 +87,9 @@ static void i8042_data_io_handler(uint32_t offset, int len, bool is_write) {
   assert(!is_write);
   assert(offset == 0);
   i8042_data_port_base[0] = key_dequeue();  // into 4 byte data register
+  if(i8042_data_port_base[0] != 0){
+    printf("i8042_data_port_base: %d\n", i8042_data_port_base[0]);
+  }
 }
 
 // init  0xa0000060  4 bytes
