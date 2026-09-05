@@ -3,7 +3,7 @@
 #include <klib-macros.h>
 
 #define FPS            30
-#define CPS             5
+#define CPS             5     // 字符生成速度
 #define CHAR_W          8
 #define CHAR_H         16
 #define NCHAR         128
@@ -11,8 +11,11 @@
 #define COL_RED      0xff0033
 #define COL_GREEN    0x00cc33
 #define COL_PURPLE   0x2a0a29
+#define COL_BLACK    0x000000
 
 enum { WHITE = 0, RED, GREEN, PURPLE };
+
+// 当前屏幕上的所有字符
 struct character {
   char ch;
   int x, y, v, t;
@@ -29,6 +32,8 @@ int randint(int l, int r) {
   return l + (rand() & 0x7fffffff) % (r - l + 1);
 }
 
+// ------------------------------------------------------------------------------------------------
+
 void new_char() {
   for (int i = 0; i < LENGTH(chars); i++) {
     struct character *c = &chars[i];
@@ -36,7 +41,7 @@ void new_char() {
       c->ch = 'A' + randint(0, 25);
       c->x = randint(0, screen_w - CHAR_W);
       c->y = 0;
-      c->v = (screen_h - CHAR_H + 1) / randint(FPS * 3 / 2, FPS * 2);
+      c->v = (screen_h - CHAR_H + 1) / randint(FPS * 3 / 2, FPS * 2);   // 速度
       c->t = 0;
       return;
     }
@@ -44,20 +49,22 @@ void new_char() {
 }
 
 void game_logic_update(int frame) {
-  if (frame % (FPS / CPS) == 0) new_char();
+  // 生成新字符
+  if (frame % (FPS / CPS) == 0) new_char();   // 这里 6 桢一个 new char
+  // 更新已有字符
   for (int i = 0; i < LENGTH(chars); i++) {
     struct character *c = &chars[i];
-    if (c->ch) {
-      if (c->t > 0) {
+    if (c->ch) {   // '\0' 表示字符槽空闲
+      if (c->t > 0) {    // >0 表示闪退状态, 被击中的字符在消失前短暂停留
         if (--c->t == 0) {
           c->ch = '\0';
         }
-      } else {
+      } else {    // 运动状态
         c->y += c->v;
-        if (c->y < 0) {
+        if (c->y < 0) {  // 向上越界(被击中的字符)
           c->ch = '\0';
         }
-        if (c->y + CHAR_H >= screen_h) {
+        if (c->y + CHAR_H >= screen_h) {   // 触底
           miss++;
           c->v = 0;
           c->y = screen_h - CHAR_H;
@@ -71,37 +78,41 @@ void game_logic_update(int frame) {
 void render() {
   static int x[NCHAR], y[NCHAR], n = 0;
 
+  // 先擦除
   for (int i = 0; i < n; i++) {
-    io_write(AM_GPU_FBDRAW, x[i], y[i], blank, CHAR_W, CHAR_H, false);
+    io_write(AM_GPU_FBDRAW, x[i], y[i], blank, CHAR_W, CHAR_H, false);  // 只擦除上一桢写的地方
   }
 
   n = 0;
   for (int i = 0; i < LENGTH(chars); i++) {
     struct character *c = &chars[i];
     if (c->ch) {
-      x[n] = c->x; y[n] = c->y; n++;
-      int col = (c->v > 0) ? WHITE : (c->v < 0 ? GREEN : RED);
+      x[n] = c->x; y[n] = c->y; n++;   // 把当前位置存入 x[n]、y[n]，供下一帧擦除使用。
+      int col = (c->v > 0) ? WHITE : (c->v < 0 ? GREEN : RED);  
       io_write(AM_GPU_FBDRAW, c->x, c->y, texture[col][c->ch - 'A'], CHAR_W, CHAR_H, false);
     }
   }
-  io_write(AM_GPU_FBDRAW, 0, 0, NULL, 0, 0, true);   //
+  io_write(AM_GPU_FBDRAW, 0, 0, NULL, 0, 0, true);   // 刷新
   for (int i = 0; i < 40; i++) putch('\b');
   printf("Hit: %d; Miss: %d; Wrong: %d", hit, miss, wrong);
 }
 
+/*
+  在所有下落的字符中，找出匹配该字母且“最靠下”的那个字符，然后根据是否找到匹配来更新游戏分数（hit 或 wrong），并触发命中后的动画效果。
+*/
 void check_hit(char ch) {
   int m = -1;
   for (int i = 0; i < LENGTH(chars); i++) {
     struct character *c = &chars[i];
-    if (ch == c->ch && c->v > 0 && (m < 0 || c->y > chars[m].y)) {
+    if (ch == c->ch && c->v > 0 && (m < 0 || c->y > chars[m].y)) { // 下落中最靠下的
       m = i;
     }
   }
-  if (m == -1) {
+  if (m == -1) {   // 敲了有效按键, 但是不是屏幕中的, wrong
     wrong++;
   } else {
     hit++;
-    chars[m].v = -(screen_h - CHAR_H + 1) / (FPS);
+    chars[m].v = -(screen_h - CHAR_H + 1) / (FPS);  // 反向上升, 1s后从上方消失
   }
 }
 
@@ -113,24 +124,25 @@ void video_init() {
 
   extern char font[];
   for (int i = 0; i < CHAR_W * CHAR_H; i++)
-    blank[i] = COL_PURPLE;
+    blank[i] = COL_BLACK;
 
+  // 清空屏幕
   uint32_t blank_line[screen_w];
   for (int i = 0; i < screen_w; i++)
-    blank_line[i] = COL_PURPLE;
+    blank_line[i] = COL_BLACK;
 
-    // 
+  // 
   for (int y = 0; y < screen_h; y ++)
     io_write(AM_GPU_FBDRAW, 0, y, blank_line, screen_w, 1, false);
 
   for (int ch = 0; ch < 26; ch++) {
-    char *c = &font[CHAR_H * ch];
+    char *c = &font[CHAR_H * ch];    // c 指向当前字母的位图起始地址（每个字母占 16 字节）
     for (int i = 0, y = 0; y < CHAR_H; y++)
       for (int x = 0; x < CHAR_W; x++, i++) {
-        int t = (c[y] >> (CHAR_W - x - 1)) & 1;
-        texture[WHITE][ch][i] = t ? COL_WHITE : COL_PURPLE;
-        texture[GREEN][ch][i] = t ? COL_GREEN : COL_PURPLE;
-        texture[RED  ][ch][i] = t ? COL_RED   : COL_PURPLE;
+        int t = (c[y] >> (CHAR_W - x - 1)) & 1;   // t 通过位运算提取该像素的亮灭状态：1 表示笔画点，0 表示背景. 备好三种颜色的texture数据
+        texture[WHITE][ch][i] = t ? COL_WHITE : COL_BLACK;
+        texture[GREEN][ch][i] = t ? COL_GREEN : COL_BLACK;
+        texture[RED  ][ch][i] = t ? COL_RED   : COL_BLACK;
       }
   }
 }
@@ -145,33 +157,46 @@ char lut[256] = {
   [AM_KEY_Y] = 'Y', [AM_KEY_Z] = 'Z',
 };
 
-int main() {
-  ioe_init();
-  video_init();
+/*
+  读取用户输入  更新游戏逻辑   输出新的画面    (这三个要同步进行)
+  流程控制: frame(预期桢数)  current(逻辑桢数)  rendered(画面桢数), 目的是让画面桢数 和 逻辑桢数都跟上 预期桢数
 
+*/
+int main() {
+  // INIT ------------------------------------------------------------------------------------ 加载API, 初始化屏幕, 初始化游戏素材
+  // init am-device
+  ioe_init();
+
+  // get config
+  video_init();
   panic_on(!io_read(AM_TIMER_CONFIG).present, "requires timer");
   panic_on(!io_read(AM_INPUT_CONFIG).present, "requires keyboard");
 
   printf("Type 'ESC' to exit\n");
 
+  // GAME LOGIC -------------------------------------------------------------------------------
   int current = 0, rendered = 0;
   uint64_t t0 = io_read(AM_TIMER_UPTIME).us;
   while (1) {
-    int frames = (io_read(AM_TIMER_UPTIME).us - t0) / (1000000 / FPS);
-// update next frame
+    int frames = (io_read(AM_TIMER_UPTIME).us - t0) / (1000000 / FPS);   // 启动到现在的桢数
+
+// update next frame 更新逻辑
     for (; current < frames; current++) {
       game_logic_update(current);
     }
-// read guest input
+
+// read guest input 读取用户输入
     while (1) {
       AM_INPUT_KEYBRD_T ev = io_read(AM_INPUT_KEYBRD);
       if (ev.keycode == AM_KEY_NONE) break;
       if (ev.keydown && ev.keycode == AM_KEY_ESCAPE) halt(0);
       if (ev.keydown && lut[ev.keycode]) {
+        // printf("[GAME](main)(keybaord):%d\n", ev.keycode);
         check_hit(lut[ev.keycode]);
       }
     };
-// cal next fram info
+
+// cal next fram info 更新画面
     if (current > rendered) {
       render();
       rendered = current;

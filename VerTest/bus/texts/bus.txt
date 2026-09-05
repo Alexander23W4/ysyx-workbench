@@ -95,16 +95,164 @@ whether two modules can communicate with each other solely depends on their stat
 为了实现更低成本的存储器, 通常会采用其他存储密度更大的工艺来制造存储器, 例如DRAM. 
 但由于电气特性, 这些存储器的读延迟通常大于处理器的1周期.
 
+这是我们最终的 simple bus
++-----+ reqValid           ---> +-----+
+|     | <---           reqReady |     |
+|     | addr[log2(N)-1:0]  ---> |     |
+|     | wen                ---> |     |
+|     | wdata[31:0]        ---> |     |
+| CPU | wmask[3:0]         ---> | MEM |
+|     | <---          respValid |     |
+|     | respReady          ---> |     |
+|     | <---        rdata[31:0] |     |
+|     | <---              error |     |
++-----+                         +-----+
+
+⭐: 实现simple_bus -> 标准总线协议
+
+AMBA: AMBA(Advanced Microcontroller Bus Architecture)是一个在业界广泛使用的总线协议系列, 其中定义了面向各种性能场景的总线协议.
+
+APB(Advanced Peripheral Bus)是面向低速外设的总线协议.
+reqValid  --->          penable   --->          psel      --->
+addr      --->          paddr     --->          penable   --->
+wen       --->          pwrite    --->          paddr     --->
+wdata     --->    1     pwdata    --->    2     pwrite    --->
+wmask     --->   ===>   pstrb     --->   ===>   pwdata    --->
+<--- respValid          <---    pready          pstrb     --->
+<---     rdata          <---    prdata          <---    pready
+<---     error          <---   pslverr          <---    prdata
+                                                <---   pslverr
+
+APB比 simple bus 少了reqReady对, 只有reqValid对, 那么只有master的主动表明发出状态, slave被动表明是否已经完成操作.
+    没有slave主动表示状态(slave没有办法表示就绪)
+
+⭐: simple bus还是一个 单通道、单事务 的串行总线, 并不能支持 流水线 和 out or order
+1. 地址通道与数据通道未分离
+你的 Simple Bus 中，地址（addr）、写数据（wdata）、写使能（wen）等信号，和数据返回（rdata）、响应有效（respValid）是共用一套握手信号的。
+在 AXI 中，地址通道（Address Channel）和数据通道（Data Channel）是分离的。Master 可以连续发送多个地址请求（只要 AWREADY 为高），而 Slave 可以在后续的周期中返回数据，
+    允许 “发地址 → 发地址 → 收数据 → 收数据” 的流水线操作。
+你的 Simple Bus 则是 “发请求 → 等响应 → 发下一个请求” 的串行流程。即使有握手信号，Master 也必须等待当前的 respValid 到来，才能释放总线并发出下一个请求。
+
+2. 缺乏事务 ID (Transaction ID) 机制
+AXI 还支持 Out-of-Order（乱序）传输，关键在于它有 AXID 信号。不同的事务带有不同的 ID，Slave 可以按自己的节奏完成它们，Master 再根据 ID 将返回的数据与之前的请求对应起来。
+你的 Simple Bus 没有 ID 字段，Master 无法区分当前返回的 rdata 对应的是哪一个请求。因此，Master 必须严格顺序地发送请求、等待响应，否则数据将无法对齐，导致系统错误。
+
+⭐: 支持 流水线 和 out of order 的总线所需要的feature: 地址和数据分离    事务ID
+
+
+⭐ AXI(Advanced eXtensible Interface):  经典的 并行总线
+
+reqValid  --->           rreqValid --->           arvalid   --->  
+<---  reqReady           <--- rreqReady           <---   arready
+addr      --->           raddr     --->           araddr    --->
+wen       --->           <---rrespValid           <---    rvalid
+wdata     --->    1      rrespReady--->    2      rready    --->
+wmask     --->   ===>    <---     rdata   ===>    <---     rdata
+<--- respValid           <---    rerror           <---     rresp
+respReady --->           wreqValid --->           wvalid    --->
+<---     rdata           <--- wreqReady           <---    wready
+<---     error           waddr     --->           waddr     --->
+                         wdata     --->           wdata     --->
+                         wmask     --->           wstrb     --->
+                         <---wrespValid           <---    bvalid
+                         wrespReady--->           bready    --->
+                         <---    werror           <---     bresp
 
 
 
+                         arvalid   --->          araddr  ---> -+
+                         <---   arready          arvalid --->  AR
+                         araddr    --->          <--- arready -+
+                         <---    rvalid
+                  3      rready    --->    4     <--- rdata   -+
+                 ===>    <---     rdata   ===>   <--- rresp    |
+                         <---     rresp          <--- rvalid   R
+                         awvalid   --->          rready  ---> -+
+                         <---   awready
+                         awaddr    --->          awaddr  ---> -+
+                         wvalid    --->          awvalid --->  AW
+                         <---    wready          <--- awready -+
+                         wdata     --->
+                         wstrb     --->          wdata   ---> -+
+                         <---    bvalid          wstrb   --->  |
+                         bready    --->          wvalid  --->  W
+                         <---     bresp          <--- wready  -+
+
+                                                 <--- bresp   -+
+                                                 <--- bvalid   B
+                                                 bready  ---> -+
+
+AXI4-Lite是AXI的简化版, 它有5个事务通道, 分别是读地址(AR), 读数据(R), 写地址(AW), 写数据(W)和写回复(B). 
+    这些事务通道的工作状态只取决于各自的握手信号, 因此它们可以独立工作.
+
+读和写分离(读写并发)  地址和数据分离(DRAM可以先收地址)
+
+一次读操作:
+1次握手: 主设备arvalid和araddr持续拉高等待arready完成一周期握手
+2次握手: rvalid和rdata, rresp持续拉高, 等待rready完成一周期握手
+
+一次写操作:
+1次握手:AW
+2次握手:W
+3次握手:B
 
 
+ master端尽量不要同时读写同一个地址. 如果实在无法避免, 可以在master端加入检测逻辑, 在检测到读写同相同地址时, 可以延迟写操作, 先读出旧数据; 
+    或者延迟读操作, 先写入数据, 再读出写入后的新数据. 
+
+⭐ 当前前需要实现AXI的两个总线接口: IFU LSU, slave 仅为 RAM
+
+⭐ 死锁 和 活锁   dead lock    live lock
+在AXI的实际使用中, 我们还需要避免和握手信号相关的两种情况:
+
+master和slave互相都在等待对方先将握手信号置1: master在等slave将ready置1后, 才将valid置1; 而slave则在等master将valid置1后, 才将ready置1. 
+    结果就是双方无限制地等待, 造成死锁(dead lock).
+
+master和slave都在试探性地握手, 但试探失败后又都取消握手:
+    在第1周期, master将valid置1, 但此时ready置0, 握手失败
+    在第2周期, slave发现上一个周期master将valid置1, 因此这个周期将ready置1; 但因为上一个周期握手失败, master在这个周期将valid置0, 于是这个周期握手仍然失败
+    在第3周期, master发现上一个周期slave将ready置1, 因此这个周期将valid置1; 但因为上一个周期握手失败, slave在这个周期将ready置0, 于是这个周期握手仍然失败
+    结果双方仍然无限制地等待, 造成活锁(live lock).
+        +---+   +---+   +---+   +---+
+ clk    |   |   |   |   |   |   |   |
+        +   +---+   +---+   +---+   +---+
+        +-------+       +-------+
+valid           |       |       |
+                +-------+       +--------
+                +-------+       +--------
+ready           |       |       |
+        +-------+       +-------+
 
 
+B 为 writing response, 没有reading response, reading response 是将数据的返回作为bresp
+
+⭐ 仲裁器(Arbiter)-(多master): 因为存储器只有一个总线接口, 所以一个总线要连多个master, 需要仲裁器
+仲裁器需要实现如下功能:
+
+调度: 选择一个正在发送有效请求的 master  (!!!需要调度策略(算法))
+阻塞: 阻塞其他 master的访问
+转发: 将获得访问权的 master的请求转发给slave, 并在slave的请求到达时, 将其转发给之前的master
 
 
+⭐ Xbar (Crossbar)
+实际上, 硬件是通过crossbar（有时也写作Xbar）模块来实现内存映射I/O. 
+Xbar是一个总线的多路开关模块, 可以根据输入端的总线请求的地址, 将请求转发到不同的输出端, 从而传递给不同的下游模块. 
+这些下游模块可能是设备, 也可能是另一个Xbar. 
+例如, 下图中的Arbiter用于从IFU和LSU中选择一个请求转发给下游, 下游的Xbar收到请求后, 根据请求中的地址将其转发给下游设备.
 
++-----+      +---------+      +------+      +------+
+| IFU | ---> |         |      |      | ---> | UART |  [0x1000_0000, 0x1000_0fff]
++-----+      |         |      |      |      +------+
+             | Arbiter | ---> | Xbar |
++-----+      |         |      |      |      +------+
+| LSU | ---> |         |      |      | ---> | SRAM |  [0x8000_0000, 0x80ff_ffff]
++-----+      +---------+      +------+      +------+
+
+这里的“地址译码”表示将请求的地址转换为下游总线通道的编号, 而Xbar中的地址译码器可以看作是内存映射I/O在硬件实现中的核心模块.
+
+如果有映射->转发   无映射->decerr(通过resp信号返回)
+
+Arbiter和Xbar也可以合并成一个多进多出的Xbar, 视场合也称为Interconnect或总线桥.
 -----------------------------------------------------------------------------------------------------------------------
 
 
