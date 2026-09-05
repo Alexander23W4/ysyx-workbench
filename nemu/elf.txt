@@ -10,29 +10,26 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x80000000
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          76244 (bytes into file)
+  Start of section headers:          969440 (bytes into file)
   Flags:                             0x0
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
   Number of program headers:         3
   Size of section headers:           40 (bytes)
-  Number of section headers:         12
-  Section header string table index: 11
+  Number of section headers:         9
+  Section header string table index: 8
 
 Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
-  [ 1] .text             PROGBITS        80000000 001000 004a38 00  AX  0   0  4
-  [ 2] .rodata           PROGBITS        80004a38 005a38 0008f9 00   A  0   0  4
-  [ 3] .srodata.ppu[...] PROGBITS        80005334 006334 000008 00   A  0   0  4
-  [ 4] .data             PROGBITS        8000533c 00633c 00a220 00  WA  0   0  4
-  [ 5] .sdata.p          PROGBITS        8000f55c 01055c 000004 00  WA  0   0  4
-  [ 6] .bss              NOBITS          8000f560 010560 16b121 00  WA  0   0  8
-  [ 7] .comment          PROGBITS        00000000 010560 00002b 01  MS  0   0  1
-  [ 8] .riscv.attributes RISCV_ATTRIBUTE 00000000 01058b 00001f 00      0   0  1
-  [ 9] .symtab           SYMTAB          00000000 0105ac 0018d0 10     10 223  4
-  [10] .strtab           STRTAB          00000000 011e7c 000ada 00      0   0  1
-  [11] .shstrtab         STRTAB          00000000 012956 00007e 00      0   0  1
+  [ 1] .text             PROGBITS        80000000 001000 0008b0 00  AX  0   0  4
+  [ 2] .rodata           PROGBITS        800008b0 0018b0 0000d0 00   A  0   0  4
+  [ 3] .data             PROGBITS        80000980 001980 0ea808 00  WA  0   0  8
+  [ 4] .comment          PROGBITS        00000000 0ec188 00002b 01  MS  0   0  1
+  [ 5] .riscv.attributes RISCV_ATTRIBUTE 00000000 0ec1b3 00001f 00      0   0  1
+  [ 6] .symtab           SYMTAB          00000000 0ec1d4 000640 10      7  57  4
+  [ 7] .strtab           STRTAB          00000000 0ec814 00027f 00      0   0  1
+  [ 8] .shstrtab         STRTAB          00000000 0eca93 00004a 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -43,15 +40,15 @@ There are no section groups in this file.
 
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  RISCV_ATTRIBUT 0x01058b 0x00000000 0x00000000 0x0001f 0x00000 R   0x1
-  LOAD           0x001000 0x80000000 0x80000000 0x0533c 0x0533c R E 0x1000
-  LOAD           0x00633c 0x8000533c 0x8000533c 0x0a224 0x175345 RW  0x1000
+  RISCV_ATTRIBUT 0x0ec1b3 0x00000000 0x00000000 0x0001f 0x00000 R   0x1
+  LOAD           0x001000 0x80000000 0x80000000 0x00980 0x00980 R E 0x1000
+  LOAD           0x001980 0x80000980 0x80000980 0xea808 0xea808 RW  0x1000
 
  Section to Segment mapping:
   Segment Sections...
    00     .riscv.attributes 
-   01     .text .rodata .srodata.ppu_base_nametable_addresses 
-   02     .data .sdata.p .bss 
+   01     .text .rodata 
+   02     .data 
 
 There is no dynamic section in this file.
 
@@ -59,405 +56,108 @@ There are no relocations in this file.
 
 The decoding of unwind sections for machine type RISC-V is not currently supported.
 
-Symbol table '.symtab' contains 397 entries:
+Symbol table '.symtab' contains 100 entries:
    Num:    Value  Size Type    Bind   Vis      Ndx Name
      0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND 
      1: 80000000     0 SECTION LOCAL  DEFAULT    1 .text
-     2: 80004a38     0 SECTION LOCAL  DEFAULT    2 .rodata
-     3: 80005334     0 SECTION LOCAL  DEFAULT    3 .srodata.ppu_bas[...]
-     4: 8000533c     0 SECTION LOCAL  DEFAULT    4 .data
-     5: 8000f55c     0 SECTION LOCAL  DEFAULT    5 .sdata.p
-     6: 8000f560     0 SECTION LOCAL  DEFAULT    6 .bss
-     7: 00000000     0 SECTION LOCAL  DEFAULT    7 .comment
-     8: 00000000     0 SECTION LOCAL  DEFAULT    8 .riscv.attributes
-     9: 00000000     0 FILE    LOCAL  DEFAULT  ABS start.o
-    10: 80000000     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    11: 00000000     0 FILE    LOCAL  DEFAULT  ABS fce.c
-    12: 80000010     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    13: 8000f560 0x3c000 OBJECT  LOCAL  DEFAULT    6 canvas
-    14: 80000064     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    15: 800001ac     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    16: 800001dc     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    17: 800002f0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    18: 80004ad8   256 OBJECT  LOCAL  DEFAULT    2 palette
-    19: 8017a644     4 OBJECT  LOCAL  DEFAULT    6 buf
-    20: 8017a648     4 OBJECT  LOCAL  DEFAULT    6 fce_rom_header
-    21: 8017a64c     4 OBJECT  LOCAL  DEFAULT    6 frame_cnt
-    22: 8017a650     4 OBJECT  LOCAL  DEFAULT    6 gtime
-    23: 00000000     0 FILE    LOCAL  DEFAULT  ABS cpu.c
-    24: 80000444     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    25: 80000448     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    26: 80000488     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    27: 800004c8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    28: 80000508     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    29: 80000544     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    30: 80000580     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    31: 800005bc     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    32: 800005f0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    33: 80000624     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    34: 80000658     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    35: 8000068c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    36: 800006c0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    37: 800006d4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    38: 800006e8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    39: 80000724     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    40: 80000760     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    41: 8000079c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    42: 800007d8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    43: 8000081c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    44: 80000830     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    45: 80000844     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    46: 80000858     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    47: 800008bc     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    48: 80000920     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    49: 80000950     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    50: 80000970     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    51: 800009b4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    52: 800009f8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    53: 80000a3c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    54: 80000a80     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    55: 80000ac4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    56: 80000b08     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    57: 80000b4c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    58: 80000b90     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    59: 80000c64     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    60: 80000d40     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    61: 80000d7c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    62: 80000de8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    63: 80000e54     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    64: 80000ed8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    65: 80000f44     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    66: 80000fd4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    67: 8000105c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    68: 80001114     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    69: 800011ac     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    70: 80001258     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    71: 80001270     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    72: 800012e4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    73: 80001320     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    74: 80001394     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    75: 80001408     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    76: 80001418     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    77: 80001428     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    78: 80001438     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    79: 80001448     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    80: 80001458     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    81: 80001468     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    82: 80001478     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    83: 8000147c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    84: 800014c0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    85: 80001514     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    86: 80001568     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    87: 800015bc     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    88: 80001604     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    89: 80001664     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    90: 80001684     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    91: 800016e4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    92: 80001708     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    93: 80001760     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    94: 800017e4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    95: 800017fc     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    96: 80001814     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    97: 8000261c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    98: 80002660     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    99: 80002700     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   100: 80002714     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   101: 80053560  1024 OBJECT  LOCAL  DEFAULT    6 cpu_op_address_mode
-   102: 80053960  1024 OBJECT  LOCAL  DEFAULT    6 cpu_op_cycles
-   103: 80053d60  1024 OBJECT  LOCAL  DEFAULT    6 cpu_op_handler
-   104: 80004bd8   256 OBJECT  LOCAL  DEFAULT    2 cpu_zn_flag_table
-   105: 8017a660     8 OBJECT  LOCAL  DEFAULT    6 cpu_cycles
-   106: 8017a66c     1 OBJECT  LOCAL  DEFAULT    6 op_code
-   107: 00000000     0 FILE    LOCAL  DEFAULT  ABS common.c
-   108: 8000283c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   109: 8000285c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   110: 80002874     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   111: 80002890     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   112: 00000000     0 FILE    LOCAL  DEFAULT  ABS memory.c
-   113: 800028c0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   114: 8000290c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   115: 80002a0c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   116: 80002a58     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   117: 00000000     0 FILE    LOCAL  DEFAULT  ABS mmc.c
-   118: 80002a9c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   119: 80002ab0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   120: 80064160  8192 OBJECT  LOCAL  DEFAULT    6 mmc_chr_pages
-   121: 80002b40     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   122: 80002b50     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   123: 8017a678     4 OBJECT  LOCAL  DEFAULT    6 mmc_chr_pages_number
-   124: 00000000     0 FILE    LOCAL  DEFAULT  ABS ppu.c
-   125: 80002bac     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   126: 80002bc0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   127: 80002c28     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   128: 80066160 16384 OBJECT  LOCAL  DEFAULT    6 PPU_RAM
-   129: 80002cc0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   130: 800ea284 0x80000 OBJECT  LOCAL  DEFAULT    6 ppu_l_h_addition[...]
-   131: 8016a284 65472 OBJECT  LOCAL  DEFAULT    6 ppu_screen_background
-   132: 800030d8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   133: 8006a284 0x80000 OBJECT  LOCAL  DEFAULT    6 ppu_l_h_addition[...]
-   134: 800033ec     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   135: 8000356c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   136: 8000357c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   137: 800036e0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   138: 80003860     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   139: 80003948     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   140: 80003970     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   141: 8006a160   256 OBJECT  LOCAL  DEFAULT    6 PPU_SPRRAM
-   142: 8017a67d     1 OBJECT  LOCAL  DEFAULT    6 ppu_2007_first_read
-   143: 8017a67e     1 OBJECT  LOCAL  DEFAULT    6 ppu_addr_latch
-   144: 8017a67f     1 OBJECT  LOCAL  DEFAULT    6 ppu_sprite_hit_o[...]
-   145: 80005334     8 OBJECT  LOCAL  DEFAULT    3 ppu_base_nametab[...]
-   146: 00000000     0 FILE    LOCAL  DEFAULT  ABS psg.c
-   147: 8000398c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   148: 800039e8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   149: 80003a24     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   150: 8017a244  1024 OBJECT  LOCAL  DEFAULT    6 key_state
-   151: 80004d68  1024 OBJECT  LOCAL  DEFAULT    2 MAP
-   152: 8017a680     1 OBJECT  LOCAL  DEFAULT    6 prev_write.0
-   153: 8000f55c     4 OBJECT  LOCAL  DEFAULT    5 p
-   154: 00000000     0 FILE    LOCAL  DEFAULT  ABS main.c
-   155: 80003a70     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   156: 00000000     0 FILE    LOCAL  DEFAULT  ABS cpu-addressing.c
-   157: 80003b08     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   158: 80003b0c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   159: 80003b4c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   160: 80003ba4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   161: 80003c08     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   162: 80003c6c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   163: 80003cb8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   164: 80003d4c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   165: 80003de4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   166: 80003e60     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   167: 80003eec     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   168: 80003f84     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   169: 00000000     0 FILE    LOCAL  DEFAULT  ABS trm.c
-   170: 80004054     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   171: 80004060     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   172: 8000406c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   173: 80005270    64 OBJECT  LOCAL  DEFAULT    2 mainargs
-   174: 00000000     0 FILE    LOCAL  DEFAULT  ABS ioe.c
-   175: 8000408c    16 FUNC    LOCAL  DEFAULT    1 __am_timer_config
-   176: 8000408c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   177: 8000409c    12 FUNC    LOCAL  DEFAULT    1 __am_input_config
-   178: 8000409c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   179: 800040a8     8 FUNC    LOCAL  DEFAULT    1 __am_uart_config
-   180: 800040a8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   181: 800040b0     8 FUNC    LOCAL  DEFAULT    1 __am_net_config
-   182: 800040b0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   183: 800040b8   104 FUNC    LOCAL  DEFAULT    1 fail
-   184: 800040b8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   185: 80004120     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   186: 8000417c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   187: 80004198     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   188: 8000f34c   512 OBJECT  LOCAL  DEFAULT    4 lut
-   189: 00000000     0 FILE    LOCAL  DEFAULT  ABS timer.c
-   190: 800041b4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   191: 800041b8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   192: 800041d0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   193: 00000000     0 FILE    LOCAL  DEFAULT  ABS input.c
-   194: 80004208     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   195: 00000000     0 FILE    LOCAL  DEFAULT  ABS gpu.c
-   196: 8000423c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   197: 80004240     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   198: 80004280     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   199: 80004340     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   200: 00000000     0 FILE    LOCAL  DEFAULT  ABS audio.c
-   201: 8000434c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   202: 80004350     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   203: 80004358     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   204: 8000435c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   205: 80004364     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   206: 00000000     0 FILE    LOCAL  DEFAULT  ABS disk.c
-   207: 80004368     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   208: 80004370     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   209: 80004374     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   210: 00000000     0 FILE    LOCAL  DEFAULT  ABS stdio.c
-   211: 80004378   116 FUNC    LOCAL  DEFAULT    1 number_to_str.part.0
-   212: 80004378     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   213: 800043ec     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   214: 00000000     0 FILE    LOCAL  DEFAULT  ABS string.c
-   215: 8000459c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   216: 800045c0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   217: 00000000     0 FILE    LOCAL  DEFAULT  ABS int64.c
-   218: 80004600     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   219: 80004924     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   220: 8000492c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   221: 800049c4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-   222: 00000000     0 FILE    LOCAL  DEFAULT  ABS mario-rom.c
-   223: 800014c0    84 FUNC    GLOBAL HIDDEN     1 cpu_op_aso
-   224: 8000079c    60 FUNC    GLOBAL HIDDEN     1 cpu_op_dey
-   225: 80003948    40 FUNC    GLOBAL HIDDEN     1 ppu_sprram_write
-   226: 80001514    84 FUNC    GLOBAL HIDDEN     1 cpu_op_lse
-   227: 800005bc    52 FUNC    GLOBAL HIDDEN     1 cpu_op_tax
-   228: 80001114   152 FUNC    GLOBAL HIDDEN     1 cpu_op_rora
-   229: 80003b0c    64 FUNC    GLOBAL HIDDEN     1 cpu_address_immediate
-   230: 80003b08     4 FUNC    GLOBAL HIDDEN     1 cpu_address_implied
-   231: 80002b40    16 FUNC    GLOBAL HIDDEN     1 mmc_copy
-   232: 800043ec   432 FUNC    GLOBAL HIDDEN     1 printf
-   233: 80000580    60 FUNC    GLOBAL HIDDEN     1 cpu_op_ldy
-   234: 80000508    60 FUNC    GLOBAL HIDDEN     1 cpu_op_lda
-   235: 8000406c    32 FUNC    GLOBAL HIDDEN     1 _trm_init
-   236: 8017a674     4 OBJECT  GLOBAL HIDDEN     6 op_value
-   237: 8000105c   184 FUNC    GLOBAL HIDDEN     1 cpu_op_rol
-   238: 80183000     0 NOTYPE  GLOBAL DEFAULT    6 _stack_pointer
-   239: 80003cb8   148 FUNC    GLOBAL HIDDEN     1 cpu_address_abso[...]
-   240: 80000830    20 FUNC    GLOBAL HIDDEN     1 cpu_op_stx
-   241: 800006c0    20 FUNC    GLOBAL HIDDEN     1 cpu_op_txs
-   242: 80002a0c    76 FUNC    GLOBAL HIDDEN     1 memory_readw
-   243: 800033ec   384 FUNC    GLOBAL HIDDEN     1 ppu_cycle
-   244: 80001814  3592 FUNC    GLOBAL HIDDEN     1 cpu_init
-   245: 80001478     4 FUNC    GLOBAL HIDDEN     1 cpu_op_nop
-   246: 8017a668     4 OBJECT  GLOBAL HIDDEN     6 op_address
-   247: 80004340    12 FUNC    GLOBAL HIDDEN     1 __am_gpu_status
-   248: 80001270   116 FUNC    GLOBAL HIDDEN     1 cpu_op_cmp
-   249: 80004a38     0 NOTYPE  GLOBAL DEFAULT    1 _etext
-   250: 80002bac    20 FUNC    GLOBAL HIDDEN     1 ppu_generates_nmi
-   251: 80000ed8   108 FUNC    GLOBAL HIDDEN     1 cpu_op_lsra
-   252: 8000283c    32 FUNC    GLOBAL HIDDEN     1 common_bit_set
-   253: 80001568    84 FUNC    GLOBAL HIDDEN     1 cpu_op_rla
-   254: 8000459c    36 FUNC    GLOBAL HIDDEN     1 memcpy
-   255: 800016e4    36 FUNC    GLOBAL HIDDEN     1 cpu_op_php
-   256: 8017a654     8 OBJECT  GLOBAL HIDDEN     6 cpu
-   257: 80000000     0 NOTYPE  GLOBAL DEFAULT  ABS _pmem_start
-   258: 80000f44   144 FUNC    GLOBAL HIDDEN     1 cpu_op_lsr
-   259: 80003eec   152 FUNC    GLOBAL HIDDEN     1 cpu_address_indi[...]
-   260: 80001760   132 FUNC    GLOBAL HIDDEN     1 cpu_op_brk
-   261: 80001604    96 FUNC    GLOBAL HIDDEN     1 cpu_op_pla
-   262: 8000435c     8 FUNC    GLOBAL HIDDEN     1 __am_audio_status
-   263: 8000533c 40976 OBJECT  GLOBAL HIDDEN     4 rom_mario_nes
-   264: 8000434c     4 FUNC    GLOBAL HIDDEN     1 __am_audio_init
-   265: 800009f8    68 FUNC    GLOBAL HIDDEN     1 cpu_op_bmi
-   266: 80001684    96 FUNC    GLOBAL HIDDEN     1 cpu_op_rti
-   267: 80000a3c    68 FUNC    GLOBAL HIDDEN     1 cpu_op_bvs
-   268: 80004198    28 FUNC    GLOBAL HIDDEN     1 ioe_write
-   269: 80002700    20 FUNC    GLOBAL HIDDEN     1 cpu_clock
-   270: 8000f560     0 NOTYPE  GLOBAL DEFAULT    6 _bss_start
-   271: 8000f55c     0 NOTYPE  GLOBAL DEFAULT    4 edata
-   272: 8000417c    28 FUNC    GLOBAL HIDDEN     1 ioe_read
-   273: 800028c0    76 FUNC    GLOBAL HIDDEN     1 memory_readb
-   274: 8000290c   256 FUNC    GLOBAL HIDDEN     1 memory_writeb
-   275: 80000448    64 FUNC    GLOBAL HIDDEN     1 cpu_op_and
-   276: 800017e4    24 FUNC    GLOBAL HIDDEN     1 cpu_ram_read
-   277: 80001394   116 FUNC    GLOBAL HIDDEN     1 cpu_op_cpy
-   278: 80004600   804 FUNC    GLOBAL HIDDEN     1 __udivmoddi4
-   279: 80000e54   132 FUNC    GLOBAL HIDDEN     1 cpu_op_asl
-   280: 80004240    64 FUNC    GLOBAL HIDDEN     1 __am_gpu_config
-   281: 80002a58    68 FUNC    GLOBAL HIDDEN     1 memory_writew
-   282: 800012e4    60 FUNC    GLOBAL HIDDEN     1 cpu_op_dcm
-   283: 80001408    16 FUNC    GLOBAL HIDDEN     1 cpu_op_clc
-   284: 8000f54c    16 OBJECT  GLOBAL HIDDEN     4 types
-   285: 80001458    16 FUNC    GLOBAL HIDDEN     1 cpu_op_sed
-   286: 80003970    28 FUNC    GLOBAL HIDDEN     1 ppu_set_mirroring
-   287: 80054160 65536 OBJECT  GLOBAL HIDDEN     6 memory
-   288: 80004208    52 FUNC    GLOBAL HIDDEN     1 __am_input_keybrd
-   289: 80002c28   152 FUNC    GLOBAL HIDDEN     1 ppu_ram_read
-   290: 80004924     8 FUNC    GLOBAL HIDDEN     1 __udivdi3
-   291: 80004054    12 FUNC    GLOBAL HIDDEN     1 putch
-   292: 80000970    68 FUNC    GLOBAL HIDDEN     1 cpu_op_bcs
-   293: 8000068c    52 FUNC    GLOBAL HIDDEN     1 cpu_op_tsx
-   294: 80002ab0   144 FUNC    GLOBAL HIDDEN     1 mmc_write
-   295: 80003de4   124 FUNC    GLOBAL HIDDEN     1 cpu_address_relative
-   296: 80000658    52 FUNC    GLOBAL HIDDEN     1 cpu_op_tya
-   297: 80004374     4 FUNC    GLOBAL HIDDEN     1 __am_disk_blkio
-   298: 8000081c    20 FUNC    GLOBAL HIDDEN     1 cpu_op_sta
-   299: 80001448    16 FUNC    GLOBAL HIDDEN     1 cpu_op_sec
-   300: 80001438    16 FUNC    GLOBAL HIDDEN     1 cpu_op_clv
-   301: 80000544    60 FUNC    GLOBAL HIDDEN     1 cpu_op_ldx
-   302: 80183000     0 NOTYPE  GLOBAL DEFAULT    6 _heap_start
-   303: 8017a67c     1 OBJECT  GLOBAL HIDDEN     6 mmc_id
-   304: 8017b000     0 NOTYPE  GLOBAL DEFAULT    6 _stack_top
-   305: 80000a80    68 FUNC    GLOBAL HIDDEN     1 cpu_op_bne
-   306: 80003c08   100 FUNC    GLOBAL HIDDEN     1 cpu_address_zero[...]
-   307: 80000844    20 FUNC    GLOBAL HIDDEN     1 cpu_op_sty
-   308: 80000d7c   108 FUNC    GLOBAL HIDDEN     1 cpu_op_bit
-   309: 80003f84   208 FUNC    GLOBAL HIDDEN     1 cpu_address_indi[...]
-   310: 80001468    16 FUNC    GLOBAL HIDDEN     1 cpu_op_sei
-   311: 80003c6c    76 FUNC    GLOBAL HIDDEN     1 cpu_address_absolute
-   312: 800017fc    24 FUNC    GLOBAL HIDDEN     1 cpu_ram_write
-   313: 80002bc0   104 FUNC    GLOBAL HIDDEN     1 ppu_get_real_ram[...]
-   314: 80002874    28 FUNC    GLOBAL HIDDEN     1 common_unset_bitb
-   315: 80183000     0 NOTYPE  GLOBAL DEFAULT    6 end
-   316: 80004280   192 FUNC    GLOBAL HIDDEN     1 __am_gpu_fbdraw
-   317: 8000261c    68 FUNC    GLOBAL HIDDEN     1 cpu_reset
-   318: 80003d4c   152 FUNC    GLOBAL HIDDEN     1 cpu_address_abso[...]
-   319: 800002f0   340 FUNC    GLOBAL HIDDEN     1 fce_update_screen
-   320: 800041d0    56 FUNC    GLOBAL HIDDEN     1 __am_timer_rtc
-   321: 8000492c   152 FUNC    GLOBAL HIDDEN     1 __clzsi2
-   322: 80003a24    76 FUNC    GLOBAL HIDDEN     1 psg_detect_key
-   323: 80004a38     0 NOTYPE  GLOBAL DEFAULT    1 etext
-   324: 80004350     8 FUNC    GLOBAL HIDDEN     1 __am_audio_config
-   325: 80000000    16 FUNC    GLOBAL DEFAULT    1 _start
-   326: 80004370     4 FUNC    GLOBAL HIDDEN     1 __am_disk_status
-   327: 800006e8    60 FUNC    GLOBAL HIDDEN     1 cpu_op_inx
-   328: 00000000     0 NOTYPE  GLOBAL DEFAULT  ABS _entry_offset
-   329: 800005f0    52 FUNC    GLOBAL HIDDEN     1 cpu_op_txa
-   330: 8000356c    16 FUNC    GLOBAL HIDDEN     1 ppu_copy
-   331: 800008bc   100 FUNC    GLOBAL HIDDEN     1 cpu_op_dec
-   332: 800041b8    24 FUNC    GLOBAL HIDDEN     1 __am_timer_uptime
-   333: 800007d8    68 FUNC    GLOBAL HIDDEN     1 cpu_op_lax
-   334: 80000b08    68 FUNC    GLOBAL HIDDEN     1 cpu_op_bpl
-   335: 80000950    32 FUNC    GLOBAL HIDDEN     1 cpu_op_axs
-   336: 8000423c     4 FUNC    GLOBAL HIDDEN     1 __am_gpu_init
-   337: 800041b4     4 FUNC    GLOBAL HIDDEN     1 __am_timer_init
-   338: 8004b560 32768 OBJECT  GLOBAL HIDDEN     6 CPU_RAM
-   339: 80000c64   220 FUNC    GLOBAL HIDDEN     1 cpu_op_sbc
-   340: 80000488    64 FUNC    GLOBAL HIDDEN     1 cpu_op_eor
-   341: 800039e8    60 FUNC    GLOBAL HIDDEN     1 psgio_write
-   342: 8000398c    92 FUNC    GLOBAL HIDDEN     1 psgio_read
-   343: 80000b4c    68 FUNC    GLOBAL HIDDEN     1 cpu_op_bvc
-   344: 80000fd4   136 FUNC    GLOBAL HIDDEN     1 cpu_op_rola
-   345: 8000285c    24 FUNC    GLOBAL HIDDEN     1 common_set_bitb
-   346: 800045c0    64 FUNC    GLOBAL HIDDEN     1 memcmp
-   347: 80001708    88 FUNC    GLOBAL HIDDEN     1 cpu_op_jsr
-   348: 80003b4c    88 FUNC    GLOBAL HIDDEN     1 cpu_address_zero_page
-   349: 80000760    60 FUNC    GLOBAL HIDDEN     1 cpu_op_dex
-   350: 80004358     4 FUNC    GLOBAL HIDDEN     1 __am_audio_ctrl
-   351: 80000064   328 FUNC    GLOBAL HIDDEN     1 fce_load_rom
-   352: 800011ac   172 FUNC    GLOBAL HIDDEN     1 cpu_op_ror
-   353: 80003a70   152 FUNC    GLOBAL HIDDEN     1 main
-   354: 80000920    48 FUNC    GLOBAL HIDDEN     1 cpu_op_axa
-   355: 800001dc   276 FUNC    GLOBAL HIDDEN     1 fce_run
-   356: 80001664    32 FUNC    GLOBAL HIDDEN     1 cpu_op_pha
-   357: 8000147c    68 FUNC    GLOBAL HIDDEN     1 cpu_op_rts
-   358: 80000d40    60 FUNC    GLOBAL HIDDEN     1 cpu_op_ins
-   359: 80003e60   140 FUNC    GLOBAL HIDDEN     1 cpu_address_indirect
-   360: 8000357c   356 FUNC    GLOBAL HIDDEN     1 ppuio_read
-   361: 800036e0   384 FUNC    GLOBAL HIDDEN     1 ppuio_write
-   362: 80004120    92 FUNC    GLOBAL HIDDEN     1 ioe_init
-   363: 800004c8    64 FUNC    GLOBAL HIDDEN     1 cpu_op_ora
-   364: 80003ba4   100 FUNC    GLOBAL HIDDEN     1 cpu_address_zero[...]
-   365: 80000ac4    68 FUNC    GLOBAL HIDDEN     1 cpu_op_bcc
-   366: 80000858   100 FUNC    GLOBAL HIDDEN     1 cpu_op_inc
-   367: 8000f55c     0 NOTYPE  GLOBAL DEFAULT    4 _data
-   368: 800009b4    68 FUNC    GLOBAL HIDDEN     1 cpu_op_beq
-   369: 800015bc    72 FUNC    GLOBAL HIDDEN     1 cpu_op_plp
-   370: 80004364     4 FUNC    GLOBAL HIDDEN     1 __am_audio_play
-   371: 80000444     4 FUNC    GLOBAL HIDDEN     1 ____FE____
-   372: 80002a9c    20 FUNC    GLOBAL HIDDEN     1 mmc_read
-   373: 8017a670     4 OBJECT  GLOBAL HIDDEN     6 op_cycles
-   374: 80000624    52 FUNC    GLOBAL HIDDEN     1 cpu_op_tay
-   375: 800049c4   116 FUNC    GLOBAL HIDDEN     1 __ctzsi2
-   376: 80003860   232 FUNC    GLOBAL HIDDEN     1 ppu_init
-   377: 80002b50    92 FUNC    GLOBAL HIDDEN     1 mmc_append_chr_r[...]
-   378: 80183000     0 NOTYPE  GLOBAL DEFAULT    6 _end
-   379: 80004060    12 FUNC    GLOBAL HIDDEN     1 halt
-   380: 80000724    60 FUNC    GLOBAL HIDDEN     1 cpu_op_iny
-   381: 800001ac    48 FUNC    GLOBAL HIDDEN     1 fce_init
-   382: 80000b90   212 FUNC    GLOBAL HIDDEN     1 cpu_op_adc
-   383: 80001258    24 FUNC    GLOBAL HIDDEN     1 cpu_op_rra
-   384: 80000de8   108 FUNC    GLOBAL HIDDEN     1 cpu_op_asla
-   385: 80004368     8 FUNC    GLOBAL HIDDEN     1 __am_disk_config
-   386: 80000010    84 FUNC    GLOBAL HIDDEN     1 draw
-   387: 80002714   296 FUNC    GLOBAL HIDDEN     1 cpu_run
-   388: 80001418    16 FUNC    GLOBAL HIDDEN     1 cpu_op_cld
-   389: 80002660   160 FUNC    GLOBAL HIDDEN     1 cpu_interrupt
-   390: 80001320   116 FUNC    GLOBAL HIDDEN     1 cpu_op_cpx
-   391: 8006a260    36 OBJECT  GLOBAL HIDDEN     6 ppu
-   392: 80002890    48 FUNC    GLOBAL HIDDEN     1 common_modify_bitb
-   393: 80001428    16 FUNC    GLOBAL HIDDEN     1 cpu_op_cli
-   394: 800006d4    20 FUNC    GLOBAL HIDDEN     1 cpu_op_jmp
-   395: 80002cc0  1048 FUNC    GLOBAL HIDDEN     1 ppu_draw_backgro[...]
-   396: 800030d8   788 FUNC    GLOBAL HIDDEN     1 ppu_draw_sprite_[...]
+     2: 800008b0     0 SECTION LOCAL  DEFAULT    2 .rodata
+     3: 80000980     0 SECTION LOCAL  DEFAULT    3 .data
+     4: 00000000     0 SECTION LOCAL  DEFAULT    4 .comment
+     5: 00000000     0 SECTION LOCAL  DEFAULT    5 .riscv.attributes
+     6: 00000000     0 FILE    LOCAL  DEFAULT  ABS start.o
+     7: 80000000     0 NOTYPE  LOCAL  DEFAULT    1 $x
+     8: 00000000     0 FILE    LOCAL  DEFAULT  ABS main.c
+     9: 80000010     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    10: 8000006c     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    11: 00000000     0 FILE    LOCAL  DEFAULT  ABS ioe.c
+    12: 80000154    16 FUNC    LOCAL  DEFAULT    1 __am_timer_config
+    13: 80000154     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    14: 80000164    12 FUNC    LOCAL  DEFAULT    1 __am_input_config
+    15: 80000164     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    16: 80000170     8 FUNC    LOCAL  DEFAULT    1 __am_uart_config
+    17: 80000170     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    18: 80000178     8 FUNC    LOCAL  DEFAULT    1 __am_net_config
+    19: 80000178     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    20: 80000180   104 FUNC    LOCAL  DEFAULT    1 fail
+    21: 80000180     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    22: 800001e8     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    23: 80000244     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    24: 80000260     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    25: 800eaf88   512 OBJECT  LOCAL  DEFAULT    3 lut
+    26: 00000000     0 FILE    LOCAL  DEFAULT  ABS timer.c
+    27: 8000027c     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    28: 80000280     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    29: 80000298     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    30: 00000000     0 FILE    LOCAL  DEFAULT  ABS input.c
+    31: 800002d0     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    32: 00000000     0 FILE    LOCAL  DEFAULT  ABS gpu.c
+    33: 80000304     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    34: 80000308     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    35: 80000348     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    36: 80000408     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    37: 00000000     0 FILE    LOCAL  DEFAULT  ABS audio.c
+    38: 80000414     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    39: 80000418     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    40: 80000420     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    41: 80000424     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    42: 8000042c     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    43: 00000000     0 FILE    LOCAL  DEFAULT  ABS disk.c
+    44: 80000430     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    45: 80000438     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    46: 8000043c     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    47: 00000000     0 FILE    LOCAL  DEFAULT  ABS trm.c
+    48: 80000440     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    49: 8000044c     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    50: 80000458     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    51: 80000940    64 OBJECT  LOCAL  DEFAULT    2 mainargs
+    52: 00000000     0 FILE    LOCAL  DEFAULT  ABS int64.c
+    53: 80000478     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    54: 8000079c     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    55: 800007a4     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    56: 8000083c     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    57: 80000458    32 FUNC    GLOBAL HIDDEN     1 _trm_init
+    58: 800f4000     0 NOTYPE  GLOBAL DEFAULT    3 _stack_pointer
+    59: 80000408    12 FUNC    GLOBAL HIDDEN     1 __am_gpu_status
+    60: 800008b0     0 NOTYPE  GLOBAL DEFAULT    1 _etext
+    61: 80000000     0 NOTYPE  GLOBAL DEFAULT  ABS _pmem_start
+    62: 80000424     8 FUNC    GLOBAL HIDDEN     1 __am_audio_status
+    63: 80000414     4 FUNC    GLOBAL HIDDEN     1 __am_audio_init
+    64: 80000260    28 FUNC    GLOBAL HIDDEN     1 ioe_write
+    65: 80000980     0 NOTYPE  GLOBAL DEFAULT    3 image
+    66: 800eb188     0 NOTYPE  GLOBAL DEFAULT    3 _bss_start
+    67: 800eb188     0 NOTYPE  GLOBAL DEFAULT    3 edata
+    68: 80000244    28 FUNC    GLOBAL HIDDEN     1 ioe_read
+    69: 80000478   804 FUNC    GLOBAL HIDDEN     1 __udivmoddi4
+    70: 80000308    64 FUNC    GLOBAL HIDDEN     1 __am_gpu_config
+    71: 800002d0    52 FUNC    GLOBAL HIDDEN     1 __am_input_keybrd
+    72: 8000079c     8 FUNC    GLOBAL HIDDEN     1 __udivdi3
+    73: 80000440    12 FUNC    GLOBAL HIDDEN     1 putch
+    74: 8000043c     4 FUNC    GLOBAL HIDDEN     1 __am_disk_blkio
+    75: 800f4000     0 NOTYPE  GLOBAL DEFAULT    3 _heap_start
+    76: 80000010    92 FUNC    GLOBAL HIDDEN     1 display_image
+    77: 800ec000     0 NOTYPE  GLOBAL DEFAULT    3 _stack_top
+    78: 800f4000     0 NOTYPE  GLOBAL DEFAULT    3 end
+    79: 80000348   192 FUNC    GLOBAL HIDDEN     1 __am_gpu_fbdraw
+    80: 80000298    56 FUNC    GLOBAL HIDDEN     1 __am_timer_rtc
+    81: 800007a4   152 FUNC    GLOBAL HIDDEN     1 __clzsi2
+    82: 800008b0     0 NOTYPE  GLOBAL DEFAULT    1 etext
+    83: 80000418     8 FUNC    GLOBAL HIDDEN     1 __am_audio_config
+    84: 80000000    16 FUNC    GLOBAL DEFAULT    1 _start
+    85: 80000438     4 FUNC    GLOBAL HIDDEN     1 __am_disk_status
+    86: 800eaf88     0 NOTYPE  GLOBAL DEFAULT    3 image_end
+    87: 00000000     0 NOTYPE  GLOBAL DEFAULT  ABS _entry_offset
+    88: 80000280    24 FUNC    GLOBAL HIDDEN     1 __am_timer_uptime
+    89: 80000304     4 FUNC    GLOBAL HIDDEN     1 __am_gpu_init
+    90: 8000027c     4 FUNC    GLOBAL HIDDEN     1 __am_timer_init
+    91: 80000420     4 FUNC    GLOBAL HIDDEN     1 __am_audio_ctrl
+    92: 8000006c   232 FUNC    GLOBAL HIDDEN     1 main
+    93: 800001e8    92 FUNC    GLOBAL HIDDEN     1 ioe_init
+    94: 800eb188     0 NOTYPE  GLOBAL DEFAULT    3 _data
+    95: 8000042c     4 FUNC    GLOBAL HIDDEN     1 __am_audio_play
+    96: 8000083c   116 FUNC    GLOBAL HIDDEN     1 __ctzsi2
+    97: 800f4000     0 NOTYPE  GLOBAL DEFAULT    3 _end
+    98: 8000044c    12 FUNC    GLOBAL HIDDEN     1 halt
+    99: 80000430     8 FUNC    GLOBAL HIDDEN     1 __am_disk_config
 
 No version information found in this file.
 Attribute Section: riscv
