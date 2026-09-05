@@ -1,307 +1,308 @@
-0x80000048    0x00048513    mv	a0, s1                                                                                                                                             
-0x8000004c    0x118000ef    jal	0x80000164                [CALL] PRE: main, DST: __modsi3                                                                                         
-0x80000164    0x00008293    mv	t0, ra                                                                                                                                             
-0x80000168    0x0005ca63    bltz	a1, 0x8000017c                                                                                                                                   
-0x8000016c    0x00054c63    bltz	a0, 0x80000184                                                                                                                                   
-0x80000170    0xf79ff0ef    jal	0x800000e8                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
-0x800000e8    0x00058613    mv	a2, a1                                                                                                                                             
-0x800000ec    0x00050593    mv	a1, a0                                                                                                                                             
-0x800000f0    0xfff00513    li	a0, -1                                                                                                                                             
-0x800000f4    0x02060c63    beqz	a2, 0x8000012c                                                                                                                                   
-0x800000f8    0x00100693    li	a3, 1                                                                                                                                              
-0x800000fc    0x00b67a63    bgeu	a2, a1, 0x80000110                                                                                                                               
-0x80000100    0x00c05863    blez	a2, 0x80000110                                                                                                                                   
-0x80000104    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80000108    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x8000010c    0xfeb66ae3    bltu	a2, a1, 0x80000100                                                                                                                               
-0x80000110    0x00000513    li	a0, 0                                                                                                                                              
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000118    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x8000011c    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x8000012c    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
-0x80000174    0x00058513    mv	a0, a1                                                                                                                                             
-0x80000178    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
-0x80000050    0x00140413    addi	s0, s0, 1                                                                                                                                        
-0x80000054    0x02050a63    beqz	a0, 0x80000088                                                                                                                                   
-0x80000058    0xfe9416e3    bne	s0, s1, 0x80000044                                                                                                                                
-0x80000044    0x00040593    mv	a1, s0                                                                                                                                             
-0x80000048    0x00048513    mv	a0, s1                                                                                                                                             
-0x8000004c    0x118000ef    jal	0x80000164                [CALL] PRE: main, DST: __modsi3                                                                                         
-0x80000164    0x00008293    mv	t0, ra                                                                                                                                             
-0x80000168    0x0005ca63    bltz	a1, 0x8000017c                                                                                                                                   
-0x8000016c    0x00054c63    bltz	a0, 0x80000184                                                                                                                                   
-0x80000170    0xf79ff0ef    jal	0x800000e8                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
-0x800000e8    0x00058613    mv	a2, a1                                                                                                                                             
-0x800000ec    0x00050593    mv	a1, a0                                                                                                                                             
-0x800000f0    0xfff00513    li	a0, -1                                                                                                                                             
-0x800000f4    0x02060c63    beqz	a2, 0x8000012c                                                                                                                                   
-0x800000f8    0x00100693    li	a3, 1                                                                                                                                              
-0x800000fc    0x00b67a63    bgeu	a2, a1, 0x80000110                                                                                                                               
-0x80000100    0x00c05863    blez	a2, 0x80000110                                                                                                                                   
-0x80000104    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80000108    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x8000010c    0xfeb66ae3    bltu	a2, a1, 0x80000100                                                                                                                               
-0x80000110    0x00000513    li	a0, 0                                                                                                                                              
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000118    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x8000011c    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x8000012c    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
-0x80000174    0x00058513    mv	a0, a1                                                                                                                                             
-0x80000178    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
-0x80000050    0x00140413    addi	s0, s0, 1                                                                                                                                        
-0x80000054    0x02050a63    beqz	a0, 0x80000088                                                                                                                                   
-0x80000058    0xfe9416e3    bne	s0, s1, 0x80000044                                                                                                                                
-0x80000044    0x00040593    mv	a1, s0                                                                                                                                             
-0x80000048    0x00048513    mv	a0, s1                                                                                                                                             
-0x8000004c    0x118000ef    jal	0x80000164                [CALL] PRE: main, DST: __modsi3                                                                                         
-0x80000164    0x00008293    mv	t0, ra                                                                                                                                             
-0x80000168    0x0005ca63    bltz	a1, 0x8000017c                                                                                                                                   
-0x8000016c    0x00054c63    bltz	a0, 0x80000184                                                                                                                                   
-0x80000170    0xf79ff0ef    jal	0x800000e8                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
-0x800000e8    0x00058613    mv	a2, a1                                                                                                                                             
-0x800000ec    0x00050593    mv	a1, a0                                                                                                                                             
-0x800000f0    0xfff00513    li	a0, -1                                                                                                                                             
-0x800000f4    0x02060c63    beqz	a2, 0x8000012c                                                                                                                                   
-0x800000f8    0x00100693    li	a3, 1                                                                                                                                              
-0x800000fc    0x00b67a63    bgeu	a2, a1, 0x80000110                                                                                                                               
-0x80000100    0x00c05863    blez	a2, 0x80000110                                                                                                                                   
-0x80000104    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80000108    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x8000010c    0xfeb66ae3    bltu	a2, a1, 0x80000100                                                                                                                               
-0x80000110    0x00000513    li	a0, 0                                                                                                                                              
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000118    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x8000011c    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x8000012c    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
-0x80000174    0x00058513    mv	a0, a1                                                                                                                                             
-0x80000178    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
-0x80000050    0x00140413    addi	s0, s0, 1                                                                                                                                        
-0x80000054    0x02050a63    beqz	a0, 0x80000088                                                                                                                                   
-0x80000058    0xfe9416e3    bne	s0, s1, 0x80000044                                                                                                                                
-0x80000044    0x00040593    mv	a1, s0                                                                                                                                             
-0x80000048    0x00048513    mv	a0, s1                                                                                                                                             
-0x8000004c    0x118000ef    jal	0x80000164                [CALL] PRE: main, DST: __modsi3                                                                                         
-0x80000164    0x00008293    mv	t0, ra                                                                                                                                             
-0x80000168    0x0005ca63    bltz	a1, 0x8000017c                                                                                                                                   
-0x8000016c    0x00054c63    bltz	a0, 0x80000184                                                                                                                                   
-0x80000170    0xf79ff0ef    jal	0x800000e8                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
-0x800000e8    0x00058613    mv	a2, a1                                                                                                                                             
-0x800000ec    0x00050593    mv	a1, a0                                                                                                                                             
-0x800000f0    0xfff00513    li	a0, -1                                                                                                                                             
-0x800000f4    0x02060c63    beqz	a2, 0x8000012c                                                                                                                                   
-0x800000f8    0x00100693    li	a3, 1                                                                                                                                              
-0x800000fc    0x00b67a63    bgeu	a2, a1, 0x80000110                                                                                                                               
-0x80000100    0x00c05863    blez	a2, 0x80000110                                                                                                                                   
-0x80000104    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80000108    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x8000010c    0xfeb66ae3    bltu	a2, a1, 0x80000100                                                                                                                               
-0x80000110    0x00000513    li	a0, 0                                                                                                                                              
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000118    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x8000011c    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x8000012c    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
-0x80000174    0x00058513    mv	a0, a1                                                                                                                                             
-0x80000178    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
-0x80000050    0x00140413    addi	s0, s0, 1                                                                                                                                        
-0x80000054    0x02050a63    beqz	a0, 0x80000088                                                                                                                                   
-0x80000058    0xfe9416e3    bne	s0, s1, 0x80000044                                                                                                                                
-0x80000044    0x00040593    mv	a1, s0                                                                                                                                             
-0x80000048    0x00048513    mv	a0, s1                                                                                                                                             
-0x8000004c    0x118000ef    jal	0x80000164                [CALL] PRE: main, DST: __modsi3                                                                                         
-0x80000164    0x00008293    mv	t0, ra                                                                                                                                             
-0x80000168    0x0005ca63    bltz	a1, 0x8000017c                                                                                                                                   
-0x8000016c    0x00054c63    bltz	a0, 0x80000184                                                                                                                                   
-0x80000170    0xf79ff0ef    jal	0x800000e8                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
-0x800000e8    0x00058613    mv	a2, a1                                                                                                                                             
-0x800000ec    0x00050593    mv	a1, a0                                                                                                                                             
-0x800000f0    0xfff00513    li	a0, -1                                                                                                                                             
-0x800000f4    0x02060c63    beqz	a2, 0x8000012c                                                                                                                                   
-0x800000f8    0x00100693    li	a3, 1                                                                                                                                              
-0x800000fc    0x00b67a63    bgeu	a2, a1, 0x80000110                                                                                                                               
-0x80000100    0x00c05863    blez	a2, 0x80000110                                                                                                                                   
-0x80000104    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80000108    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x8000010c    0xfeb66ae3    bltu	a2, a1, 0x80000100                                                                                                                               
-0x80000110    0x00000513    li	a0, 0                                                                                                                                              
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000118    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x8000011c    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x8000012c    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
-0x80000174    0x00058513    mv	a0, a1                                                                                                                                             
-0x80000178    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
-0x80000050    0x00140413    addi	s0, s0, 1                                                                                                                                        
-0x80000054    0x02050a63    beqz	a0, 0x80000088                                                                                                                                   
-0x80000058    0xfe9416e3    bne	s0, s1, 0x80000044                                                                                                                                
-0x80000044    0x00040593    mv	a1, s0                                                                                                                                             
-0x80000048    0x00048513    mv	a0, s1                                                                                                                                             
-0x8000004c    0x118000ef    jal	0x80000164                [CALL] PRE: main, DST: __modsi3                                                                                         
-0x80000164    0x00008293    mv	t0, ra                                                                                                                                             
-0x80000168    0x0005ca63    bltz	a1, 0x8000017c                                                                                                                                   
-0x8000016c    0x00054c63    bltz	a0, 0x80000184                                                                                                                                   
-0x80000170    0xf79ff0ef    jal	0x800000e8                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
-0x800000e8    0x00058613    mv	a2, a1                                                                                                                                             
-0x800000ec    0x00050593    mv	a1, a0                                                                                                                                             
-0x800000f0    0xfff00513    li	a0, -1                                                                                                                                             
-0x800000f4    0x02060c63    beqz	a2, 0x8000012c                                                                                                                                   
-0x800000f8    0x00100693    li	a3, 1                                                                                                                                              
-0x800000fc    0x00b67a63    bgeu	a2, a1, 0x80000110                                                                                                                               
-0x80000100    0x00c05863    blez	a2, 0x80000110                                                                                                                                   
-0x80000104    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80000108    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x8000010c    0xfeb66ae3    bltu	a2, a1, 0x80000100                                                                                                                               
-0x80000110    0x00000513    li	a0, 0                                                                                                                                              
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000118    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x8000011c    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x8000012c    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
-0x80000174    0x00058513    mv	a0, a1                                                                                                                                             
-0x80000178    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
-0x80000050    0x00140413    addi	s0, s0, 1                                                                                                                                        
-0x80000054    0x02050a63    beqz	a0, 0x80000088                                                                                                                                   
-0x80000058    0xfe9416e3    bne	s0, s1, 0x80000044                                                                                                                                
-0x80000044    0x00040593    mv	a1, s0                                                                                                                                             
-0x80000048    0x00048513    mv	a0, s1                                                                                                                                             
-0x8000004c    0x118000ef    jal	0x80000164                [CALL] PRE: main, DST: __modsi3                                                                                         
-0x80000164    0x00008293    mv	t0, ra                                                                                                                                             
-0x80000168    0x0005ca63    bltz	a1, 0x8000017c                                                                                                                                   
-0x8000016c    0x00054c63    bltz	a0, 0x80000184                                                                                                                                   
-0x80000170    0xf79ff0ef    jal	0x800000e8                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
-0x800000e8    0x00058613    mv	a2, a1                                                                                                                                             
-0x800000ec    0x00050593    mv	a1, a0                                                                                                                                             
-0x800000f0    0xfff00513    li	a0, -1                                                                                                                                             
-0x800000f4    0x02060c63    beqz	a2, 0x8000012c                                                                                                                                   
-0x800000f8    0x00100693    li	a3, 1                                                                                                                                              
-0x800000fc    0x00b67a63    bgeu	a2, a1, 0x80000110                                                                                                                               
-0x80000100    0x00c05863    blez	a2, 0x80000110                                                                                                                                   
-0x80000104    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80000108    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x8000010c    0xfeb66ae3    bltu	a2, a1, 0x80000100                                                                                                                               
-0x80000110    0x00000513    li	a0, 0                                                                                                                                              
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000118    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x8000011c    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x8000012c    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
-0x80000174    0x00058513    mv	a0, a1                                                                                                                                             
-0x80000178    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
-0x80000050    0x00140413    addi	s0, s0, 1                                                                                                                                        
-0x80000054    0x02050a63    beqz	a0, 0x80000088                                                                                                                                   
-0x80000058    0xfe9416e3    bne	s0, s1, 0x80000044                                                                                                                                
-0x80000044    0x00040593    mv	a1, s0                                                                                                                                             
-0x80000048    0x00048513    mv	a0, s1                                                                                                                                             
-0x8000004c    0x118000ef    jal	0x80000164                [CALL] PRE: main, DST: __modsi3                                                                                         
-0x80000164    0x00008293    mv	t0, ra                                                                                                                                             
-0x80000168    0x0005ca63    bltz	a1, 0x8000017c                                                                                                                                   
-0x8000016c    0x00054c63    bltz	a0, 0x80000184                                                                                                                                   
-0x80000170    0xf79ff0ef    jal	0x800000e8                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
-0x800000e8    0x00058613    mv	a2, a1                                                                                                                                             
-0x800000ec    0x00050593    mv	a1, a0                                                                                                                                             
-0x800000f0    0xfff00513    li	a0, -1                                                                                                                                             
-0x800000f4    0x02060c63    beqz	a2, 0x8000012c                                                                                                                                   
-0x800000f8    0x00100693    li	a3, 1                                                                                                                                              
-0x800000fc    0x00b67a63    bgeu	a2, a1, 0x80000110                                                                                                                               
-0x80000100    0x00c05863    blez	a2, 0x80000110                                                                                                                                   
-0x80000104    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80000108    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x8000010c    0xfeb66ae3    bltu	a2, a1, 0x80000100                                                                                                                               
-0x80000110    0x00000513    li	a0, 0                                                                                                                                              
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x80000114    0x00c5e663    bltu	a1, a2, 0x80000120                                                                                                                               
-0x80000118    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x8000011c    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80000120    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x80000124    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80000128    0xfe0696e3    bnez	a3, 0x80000114                                                                                                                                   
-0x8000012c    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
-0x80000174    0x00058513    mv	a0, a1                                                                                                                                             
-0x80000178    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
-0x80000050    0x00140413    addi	s0, s0, 1                                                                                                                                        
-0x80000054    0x02050a63    beqz	a0, 0x80000088                                                                                                                                   
-0x80000058    0xfe9416e3    bne	s0, s1, 0x80000044                                                                                                                                
-0x8000005c    0x00012783    lw	a5, 0(sp)                                                                    M_read: [ADDR]0x80008fe4, [DATA]0x00000009 (9)
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x80000104    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
+0x80000108    0x00d56533    or	a0, a0, a3                                                                                                                                         
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000118    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
+0x80000160    0x00058513    mv	a0, a1                                                                                                                                             
+0x80000164    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
+0x8000006c    0x00153793    seqz	a5, a0                                                                                                                                           
+0x80000070    0x0004a503    lw	a0, 0(s1)                                                                    M_read: [ADDR]0x800003a0, [DATA]0x00000000 (0)
                        
-0x80000060    0x00000697    auipc	a3, 0                                                                                                                                           
-0x80000064    0x17468693    addi	a3, a3, 0x174                                                                                                                                    
-0x80000068    0x00279713    slli	a4, a5, 2                                                                                                                                        
-0x8000006c    0x00e68733    add	a4, a3, a4                                                                                                                                        
-0x80000070    0x00072503    lw	a0, 0(a4)                                                                    M_read: [ADDR]0x800001f8, [DATA]0x00000095 (149)
-                     
-0x80000074    0x00178793    addi	a5, a5, 1                                                                                                                                        
-0x80000078    0x00f12023    sw	a5, 0(sp)                                                                    M_write: [ADDR]0x80008fe4, [DATA]0x0000000a (10)
-                     
-0x8000007c    0x40950533    sub	a0, a0, s1                                                                                                                                        
+0x80000074    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000078    0x00448493    addi	s1, s1, 4                                                                                                                                        
+0x8000007c    0x40f50533    sub	a0, a0, a5                                                                                                                                        
 0x80000080    0x00153513    seqz	a0, a0                                                                                                                                           
 0x80000084    0xf8dff0ef    jal	0x80000010                [CALL] PRE: main, DST: check                                                                                            
 0x80000010    0x00050463    beqz	a0, 0x80000018                                                                                                                                   
 0x80000014    0x00008067    ret                           [RET] PRE: check, DST: main                                                                                             
-0x80000088    0x00248493    addi	s1, s1, 2                                                                                                                                        
-0x8000008c    0x09700713    li	a4, 0x97                                                                                                                                           
-0x80000090    0xfae498e3    bne	s1, a4, 0x80000040                                                                                                                                
-0x80000094    0x00012783    lw	a5, 0(sp)                                                                    M_read: [ADDR]0x80008fe4, [DATA]0x0000000a (10)
-                      
-0x80000098    0xff678513    addi	a0, a5, -0xa                                                                                                                                     
-0x8000009c    0x00153513    seqz	a0, a0                                                                                                                                           
-0x800000a0    0xf71ff0ef    jal	0x80000010                [CALL] PRE: main, DST: check                                                                                            
+0x80000088    0x7df00793    li	a5, 0x7df                                                                                                                                          
+0x8000008c    0xfaf41ce3    bne	s0, a5, 0x80000044                                                                                                                                
+0x80000044    0x00347793    andi	a5, s0, 3                                                                                                                                        
+0x80000048    0x06400593    li	a1, 0x64                                                                                                                                           
+0x8000004c    0x00040513    mv	a0, s0                                                                                                                                             
+0x80000050    0x00079863    bnez	a5, 0x80000060                                                                                                                                   
+0x80000060    0x19000593    li	a1, 0x190                                                                                                                                          
+0x80000064    0x00040513    mv	a0, s0                                                                                                                                             
+0x80000068    0x0e8000ef    jal	0x80000150                [CALL] PRE: main, DST: __modsi3                                                                                         
+0x80000150    0x00008293    mv	t0, ra                                                                                                                                             
+0x80000154    0x0005ca63    bltz	a1, 0x80000168                                                                                                                                   
+0x80000158    0x00054c63    bltz	a0, 0x80000170                                                                                                                                   
+0x8000015c    0xf79ff0ef    jal	0x800000d4                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
+0x800000d4    0x00058613    mv	a2, a1                                                                                                                                             
+0x800000d8    0x00050593    mv	a1, a0                                                                                                                                             
+0x800000dc    0xfff00513    li	a0, -1                                                                                                                                             
+0x800000e0    0x02060c63    beqz	a2, 0x80000118                                                                                                                                   
+0x800000e4    0x00100693    li	a3, 1                                                                                                                                              
+0x800000e8    0x00b67a63    bgeu	a2, a1, 0x800000fc                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000fc    0x00000513    li	a0, 0                                                                                                                                              
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x80000104    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
+0x80000108    0x00d56533    or	a0, a0, a3                                                                                                                                         
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x80000104    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
+0x80000108    0x00d56533    or	a0, a0, a3                                                                                                                                         
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000118    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
+0x80000160    0x00058513    mv	a0, a1                                                                                                                                             
+0x80000164    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
+0x8000006c    0x00153793    seqz	a5, a0                                                                                                                                           
+0x80000070    0x0004a503    lw	a0, 0(s1)                                                                    M_read: [ADDR]0x800003a4, [DATA]0x00000000 (0)
+                       
+0x80000074    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000078    0x00448493    addi	s1, s1, 4                                                                                                                                        
+0x8000007c    0x40f50533    sub	a0, a0, a5                                                                                                                                        
+0x80000080    0x00153513    seqz	a0, a0                                                                                                                                           
+0x80000084    0xf8dff0ef    jal	0x80000010                [CALL] PRE: main, DST: check                                                                                            
 0x80000010    0x00050463    beqz	a0, 0x80000018                                                                                                                                   
 0x80000014    0x00008067    ret                           [RET] PRE: check, DST: main                                                                                             
-0x800000a4    0x00c12083    lw	ra, 0xc(sp)                                                                  M_read: [ADDR]0x80008ff0, [DATA]0x800000d8 (-2147483432)
+0x80000088    0x7df00793    li	a5, 0x7df                                                                                                                                          
+0x8000008c    0xfaf41ce3    bne	s0, a5, 0x80000044                                                                                                                                
+0x80000044    0x00347793    andi	a5, s0, 3                                                                                                                                        
+0x80000048    0x06400593    li	a1, 0x64                                                                                                                                           
+0x8000004c    0x00040513    mv	a0, s0                                                                                                                                             
+0x80000050    0x00079863    bnez	a5, 0x80000060                                                                                                                                   
+0x80000054    0x0fc000ef    jal	0x80000150                [CALL] PRE: main, DST: __modsi3                                                                                         
+0x80000150    0x00008293    mv	t0, ra                                                                                                                                             
+0x80000154    0x0005ca63    bltz	a1, 0x80000168                                                                                                                                   
+0x80000158    0x00054c63    bltz	a0, 0x80000170                                                                                                                                   
+0x8000015c    0xf79ff0ef    jal	0x800000d4                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
+0x800000d4    0x00058613    mv	a2, a1                                                                                                                                             
+0x800000d8    0x00050593    mv	a1, a0                                                                                                                                             
+0x800000dc    0xfff00513    li	a0, -1                                                                                                                                             
+0x800000e0    0x02060c63    beqz	a2, 0x80000118                                                                                                                                   
+0x800000e4    0x00100693    li	a3, 1                                                                                                                                              
+0x800000e8    0x00b67a63    bgeu	a2, a1, 0x800000fc                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000fc    0x00000513    li	a0, 0                                                                                                                                              
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x80000104    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
+0x80000108    0x00d56533    or	a0, a0, a3                                                                                                                                         
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x80000104    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
+0x80000108    0x00d56533    or	a0, a0, a3                                                                                                                                         
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000118    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
+0x80000160    0x00058513    mv	a0, a1                                                                                                                                             
+0x80000164    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
+0x80000058    0x00100793    li	a5, 1                                                                                                                                              
+0x8000005c    0x00051a63    bnez	a0, 0x80000070                                                                                                                                   
+0x80000070    0x0004a503    lw	a0, 0(s1)                                                                    M_read: [ADDR]0x800003a8, [DATA]0x00000001 (1)
+                       
+0x80000074    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000078    0x00448493    addi	s1, s1, 4                                                                                                                                        
+0x8000007c    0x40f50533    sub	a0, a0, a5                                                                                                                                        
+0x80000080    0x00153513    seqz	a0, a0                                                                                                                                           
+0x80000084    0xf8dff0ef    jal	0x80000010                [CALL] PRE: main, DST: check                                                                                            
+0x80000010    0x00050463    beqz	a0, 0x80000018                                                                                                                                   
+0x80000014    0x00008067    ret                           [RET] PRE: check, DST: main                                                                                             
+0x80000088    0x7df00793    li	a5, 0x7df                                                                                                                                          
+0x8000008c    0xfaf41ce3    bne	s0, a5, 0x80000044                                                                                                                                
+0x80000044    0x00347793    andi	a5, s0, 3                                                                                                                                        
+0x80000048    0x06400593    li	a1, 0x64                                                                                                                                           
+0x8000004c    0x00040513    mv	a0, s0                                                                                                                                             
+0x80000050    0x00079863    bnez	a5, 0x80000060                                                                                                                                   
+0x80000060    0x19000593    li	a1, 0x190                                                                                                                                          
+0x80000064    0x00040513    mv	a0, s0                                                                                                                                             
+0x80000068    0x0e8000ef    jal	0x80000150                [CALL] PRE: main, DST: __modsi3                                                                                         
+0x80000150    0x00008293    mv	t0, ra                                                                                                                                             
+0x80000154    0x0005ca63    bltz	a1, 0x80000168                                                                                                                                   
+0x80000158    0x00054c63    bltz	a0, 0x80000170                                                                                                                                   
+0x8000015c    0xf79ff0ef    jal	0x800000d4                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
+0x800000d4    0x00058613    mv	a2, a1                                                                                                                                             
+0x800000d8    0x00050593    mv	a1, a0                                                                                                                                             
+0x800000dc    0xfff00513    li	a0, -1                                                                                                                                             
+0x800000e0    0x02060c63    beqz	a2, 0x80000118                                                                                                                                   
+0x800000e4    0x00100693    li	a3, 1                                                                                                                                              
+0x800000e8    0x00b67a63    bgeu	a2, a1, 0x800000fc                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000fc    0x00000513    li	a0, 0                                                                                                                                              
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x80000104    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
+0x80000108    0x00d56533    or	a0, a0, a3                                                                                                                                         
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x80000104    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
+0x80000108    0x00d56533    or	a0, a0, a3                                                                                                                                         
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000118    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
+0x80000160    0x00058513    mv	a0, a1                                                                                                                                             
+0x80000164    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
+0x8000006c    0x00153793    seqz	a5, a0                                                                                                                                           
+0x80000070    0x0004a503    lw	a0, 0(s1)                                                                    M_read: [ADDR]0x800003ac, [DATA]0x00000000 (0)
+                       
+0x80000074    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000078    0x00448493    addi	s1, s1, 4                                                                                                                                        
+0x8000007c    0x40f50533    sub	a0, a0, a5                                                                                                                                        
+0x80000080    0x00153513    seqz	a0, a0                                                                                                                                           
+0x80000084    0xf8dff0ef    jal	0x80000010                [CALL] PRE: main, DST: check                                                                                            
+0x80000010    0x00050463    beqz	a0, 0x80000018                                                                                                                                   
+0x80000014    0x00008067    ret                           [RET] PRE: check, DST: main                                                                                             
+0x80000088    0x7df00793    li	a5, 0x7df                                                                                                                                          
+0x8000008c    0xfaf41ce3    bne	s0, a5, 0x80000044                                                                                                                                
+0x80000044    0x00347793    andi	a5, s0, 3                                                                                                                                        
+0x80000048    0x06400593    li	a1, 0x64                                                                                                                                           
+0x8000004c    0x00040513    mv	a0, s0                                                                                                                                             
+0x80000050    0x00079863    bnez	a5, 0x80000060                                                                                                                                   
+0x80000060    0x19000593    li	a1, 0x190                                                                                                                                          
+0x80000064    0x00040513    mv	a0, s0                                                                                                                                             
+0x80000068    0x0e8000ef    jal	0x80000150                [CALL] PRE: main, DST: __modsi3                                                                                         
+0x80000150    0x00008293    mv	t0, ra                                                                                                                                             
+0x80000154    0x0005ca63    bltz	a1, 0x80000168                                                                                                                                   
+0x80000158    0x00054c63    bltz	a0, 0x80000170                                                                                                                                   
+0x8000015c    0xf79ff0ef    jal	0x800000d4                [CALL] PRE: __modsi3, DST: __divsi3                                                                                     
+0x800000d4    0x00058613    mv	a2, a1                                                                                                                                             
+0x800000d8    0x00050593    mv	a1, a0                                                                                                                                             
+0x800000dc    0xfff00513    li	a0, -1                                                                                                                                             
+0x800000e0    0x02060c63    beqz	a2, 0x80000118                                                                                                                                   
+0x800000e4    0x00100693    li	a3, 1                                                                                                                                              
+0x800000e8    0x00b67a63    bgeu	a2, a1, 0x800000fc                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000ec    0x00c05863    blez	a2, 0x800000fc                                                                                                                                   
+0x800000f0    0x00161613    slli	a2, a2, 1                                                                                                                                        
+0x800000f4    0x00169693    slli	a3, a3, 1                                                                                                                                        
+0x800000f8    0xfeb66ae3    bltu	a2, a1, 0x800000ec                                                                                                                               
+0x800000fc    0x00000513    li	a0, 0                                                                                                                                              
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x80000104    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
+0x80000108    0x00d56533    or	a0, a0, a3                                                                                                                                         
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000100    0x00c5e663    bltu	a1, a2, 0x8000010c                                                                                                                               
+0x80000104    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
+0x80000108    0x00d56533    or	a0, a0, a3                                                                                                                                         
+0x8000010c    0x0016d693    srli	a3, a3, 1                                                                                                                                        
+0x80000110    0x00165613    srli	a2, a2, 1                                                                                                                                        
+0x80000114    0xfe0696e3    bnez	a3, 0x80000100                                                                                                                                   
+0x80000118    0x00008067    ret                           [RET] PRE: __divsi3, DST: __modsi3                                                                                      
+0x80000160    0x00058513    mv	a0, a1                                                                                                                                             
+0x80000164    0x00028067    jr	t0                         [CALL] PRE: __modsi3, DST: main                                                                                         
+0x8000006c    0x00153793    seqz	a5, a0                                                                                                                                           
+0x80000070    0x0004a503    lw	a0, 0(s1)                                                                    M_read: [ADDR]0x800003b0, [DATA]0x00000000 (0)
+                       
+0x80000074    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000078    0x00448493    addi	s1, s1, 4                                                                                                                                        
+0x8000007c    0x40f50533    sub	a0, a0, a5                                                                                                                                        
+0x80000080    0x00153513    seqz	a0, a0                                                                                                                                           
+0x80000084    0xf8dff0ef    jal	0x80000010                [CALL] PRE: main, DST: check                                                                                            
+0x80000010    0x00050463    beqz	a0, 0x80000018                                                                                                                                   
+0x80000014    0x00008067    ret                           [RET] PRE: check, DST: main                                                                                             
+0x80000088    0x7df00793    li	a5, 0x7df                                                                                                                                          
+0x8000008c    0xfaf41ce3    bne	s0, a5, 0x80000044                                                                                                                                
+0x80000090    0x00812083    lw	ra, 8(sp)                                                                    M_read: [ADDR]0x80008ff0, [DATA]0x800000c4 (-2147483452)
              
-0x800000a8    0x00812403    lw	s0, 8(sp)                                                                    M_read: [ADDR]0x80008fec, [DATA]0x00000000 (0)
+0x80000094    0x00412403    lw	s0, 4(sp)                                                                    M_read: [ADDR]0x80008fec, [DATA]0x00000000 (0)
                        
-0x800000ac    0x00412483    lw	s1, 4(sp)                                                                    M_read: [ADDR]0x80008fe8, [DATA]0x00000000 (0)
+0x80000098    0x00012483    lw	s1, 0(sp)                                                                    M_read: [ADDR]0x80008fe8, [DATA]0x00000000 (0)
                        
-0x800000b0    0x00000513    li	a0, 0                                                                                                                                              
-0x800000b4    0x01010113    addi	sp, sp, 0x10                                                                                                                                     
-0x800000b8    0x00008067    ret                           [RET] PRE: main, DST: _trm_init                                                                                         
-0x800000d8    0x00100073    ebreak                                                                                                                                                
+0x8000009c    0x00000513    li	a0, 0                                                                                                                                              
+0x800000a0    0x00c10113    addi	sp, sp, 0xc                                                                                                                                      
+0x800000a4    0x00008067    ret                           [RET] PRE: main, DST: _trm_init                                                                                         
+0x800000c4    0x00100073    ebreak                                                                                                                                                
