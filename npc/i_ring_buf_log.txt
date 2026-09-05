@@ -1,395 +1,339 @@
-0x80000530    0x00656533    or	a0, a0, t1                                                                                                                                         
-0x80000534    0x00512e23    sw	t0, 0x1c(sp)                                                                 M_write: [ADDR]0x8000a9fc, [DATA]0x770b0ffd (1997213693)
-             
-0x80000538    0x00e7c7b3    xor	a5, a5, a4                                                                                                                                        
-0x8000053c    0x00012283    lw	t0, 0(sp)                                                                    M_read: [ADDR]0x8000a9e0, [DATA]0x8e7915ff (-1904667137)
-             
-0x80000540    0x00412703    lw	a4, 4(sp)                                                                    M_read: [ADDR]0x8000a9e4, [DATA]0x813b82e2 (-2126806302)
-             
-0x80000544    0x0075e5b3    or	a1, a1, t2                                                                                                                                         
-0x80000548    0x00412383    lw	t2, 4(sp)                                                                    M_read: [ADDR]0x8000a9e4, [DATA]0x813b82e2 (-2126806302)
-             
-0x8000054c    0x00a64633    xor	a2, a2, a0                                                                                                                                        
-0x80000550    0x00f607b3    add	a5, a2, a5                                                                                                                                        
-0x80000554    0x01e49313    slli	t1, s1, 0x1e                                                                                                                                     
-0x80000558    0x0024d613    srli	a2, s1, 2                                                                                                                                        
-0x8000055c    0x00574533    xor	a0, a4, t0                                                                                                                                        
-0x80000560    0x00666333    or	t1, a2, t1                                                                                                                                         
-0x80000564    0x0053f633    and	a2, t2, t0                                                                                                                                        
-0x80000568    0x01c12283    lw	t0, 0x1c(sp)                                                                 M_read: [ADDR]0x8000a9fc, [DATA]0x770b0ffd (1997213693)
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000bd, [DATA]0x614d7463 (1632466019)
               
-0x8000056c    0x00b345b3    xor	a1, t1, a1                                                                                                                                        
-0x80000570    0x0164d713    srli	a4, s1, 0x16                                                                                                                                     
-0x80000574    0x01012303    lw	t1, 0x10(sp)                                                                 M_read: [ADDR]0x8000a9f0, [DATA]0xd7d06ff2 (-674205710)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000be, [DATA]0x63614d74 (1667321204)
               
-0x80000578    0x005787b3    add	a5, a5, t0                                                                                                                                        
-0x8000057c    0x00a49293    slli	t0, s1, 0xa                                                                                                                                      
-0x80000580    0x00e2e733    or	a4, t0, a4                                                                                                                                         
-0x80000584    0x00e5c733    xor	a4, a1, a4                                                                                                                                        
-0x80000588    0x01812583    lw	a1, 0x18(sp)                                                                 M_read: [ADDR]0x8000a9f8, [DATA]0x2de92c6f (770255983)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000bf, [DATA]0x6863614d (1751343437)
+              
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000c0, [DATA]0x69686361 (1768448865)
+              
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000c1, [DATA]0x6e696863 (1852401763)
+              
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000c2, [DATA]0x656e6968 (1701734760)
+              
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000c3, [DATA]0x21656e69 (560295529)
                
-0x8000058c    0x006787b3    add	a5, a5, t1                                                                                                                                        
-0x80000590    0x01412303    lw	t1, 0x14(sp)                                                                 M_read: [ADDR]0x8000a9f4, [DATA]0x5fcd580f (1607292943)
-              
-0x80000594    0x00957533    and	a0, a0, s1                                                                                                                                        
-0x80000598    0x00b787b3    add	a5, a5, a1                                                                                                                                        
-0x8000059c    0x00c54633    xor	a2, a0, a2                                                                                                                                        
-0x800005a0    0x00c70733    add	a4, a4, a2                                                                                                                                        
-0x800005a4    0x00440413    addi	s0, s0, 4                                                                                                                                        
-0x800005a8    0x00001597    auipc	a1, 1                                                                                                                                           
-0x800005ac    0x30858593    addi	a1, a1, 0x308                                                                                                                                    
-0x800005b0    0x00f30633    add	a2, t1, a5                                                                                                                                        
-0x800005b4    0x10000313    li	t1, 0x100                                                                                                                                          
-0x800005b8    0x008585b3    add	a1, a1, s0                                                                                                                                        
-0x800005bc    0x00f70733    add	a4, a4, a5                                                                                                                                        
-0x800005c0    0xee6418e3    bne	s0, t1, 0x800004b0                                                                                                                                
-0x800004b0    0x00812783    lw	a5, 8(sp)                                                                    M_read: [ADDR]0x8000a9e8, [DATA]0xaf96ace3 (-1349079837)
-             
-0x800004b4    0x00012503    lw	a0, 0(sp)                                                                    M_read: [ADDR]0x8000a9e0, [DATA]0x8e7915ff (-1904667137)
-             
-0x800004b8    0x00712a23    sw	t2, 0x14(sp)                                                                 M_write: [ADDR]0x8000a9f4, [DATA]0x813b82e2 (-2126806302)
-            
-0x800004bc    0x00c12383    lw	t2, 0xc(sp)                                                                  M_read: [ADDR]0x8000a9ec, [DATA]0x674c0978 (1733036408)
-              
-0x800004c0    0x00f12623    sw	a5, 0xc(sp)                                                                  M_write: [ADDR]0x8000a9ec, [DATA]0xaf96ace3 (-1349079837)
-            
-0x800004c4    0x0005a783    lw	a5, 0(a1)                                                                    M_read: [ADDR]0x80001904, [DATA]0x4a7484aa (1249150122)
-              
-0x800004c8    0x00912023    sw	s1, 0(sp)                                                                    M_write: [ADDR]0x8000a9e0, [DATA]0xe0b3b990 (-525092464)
-             
-0x800004cc    0x00d12423    sw	a3, 8(sp)                                                                    M_write: [ADDR]0x8000a9e8, [DATA]0xe8ade75c (-391256228)
-             
-0x800004d0    0x00712823    sw	t2, 0x10(sp)                                                                 M_write: [ADDR]0x8000a9f0, [DATA]0x674c0978 (1733036408)
-             
-0x800004d4    0x00a12223    sw	a0, 4(sp)                                                                    M_write: [ADDR]0x8000a9e4, [DATA]0x8e7915ff (-1904667137)
-            
-0x800004d8    0x00f12c23    sw	a5, 0x18(sp)                                                                 M_write: [ADDR]0x8000a9f8, [DATA]0x4a7484aa (1249150122)
-             
-0x800004dc    0x00070493    mv	s1, a4                                                                                                                                             
-0x800004e0    0x00060693    mv	a3, a2                                                                                                                                             
-0x800004e4    0x01a69393    slli	t2, a3, 0x1a                                                                                                                                     
-0x800004e8    0x01569713    slli	a4, a3, 0x15                                                                                                                                     
-0x800004ec    0x0066d613    srli	a2, a3, 6                                                                                                                                        
-0x800004f0    0x00b6d593    srli	a1, a3, 0xb                                                                                                                                      
-0x800004f4    0x05c10293    addi	t0, sp, 0x5c                                                                                                                                     
-0x800004f8    0x00e5e5b3    or	a1, a1, a4                                                                                                                                         
-0x800004fc    0x008282b3    add	t0, t0, s0                                                                                                                                        
-0x80000500    0x00766633    or	a2, a2, t2                                                                                                                                         
-0x80000504    0x00812703    lw	a4, 8(sp)                                                                    M_read: [ADDR]0x8000a9e8, [DATA]0xe8ade75c (-391256228)
-              
-0x80000508    0x00c12383    lw	t2, 0xc(sp)                                                                  M_read: [ADDR]0x8000a9ec, [DATA]0xaf96ace3 (-1349079837)
-             
-0x8000050c    0x0002a283    lw	t0, 0(t0)                                                                    M_read: [ADDR]0x8000aa90, [DATA]0x770b0ffd (1997213693)
-              
-0x80000510    0xfff6c793    not	a5, a3                                                                                                                                            
-0x80000514    0x0196d313    srli	t1, a3, 0x19                                                                                                                                     
-0x80000518    0x00e6f733    and	a4, a3, a4                                                                                                                                        
-0x8000051c    0x0077f7b3    and	a5, a5, t2                                                                                                                                        
-0x80000520    0x00b64633    xor	a2, a2, a1                                                                                                                                        
-0x80000524    0x01349393    slli	t2, s1, 0x13                                                                                                                                     
-0x80000528    0x00769513    slli	a0, a3, 7                                                                                                                                        
-0x8000052c    0x00d4d593    srli	a1, s1, 0xd                                                                                                                                      
-0x80000530    0x00656533    or	a0, a0, t1                                                                                                                                         
-0x80000534    0x00512e23    sw	t0, 0x1c(sp)                                                                 M_write: [ADDR]0x8000a9fc, [DATA]0x770b0ffd (1997213693)
-             
-0x80000538    0x00e7c7b3    xor	a5, a5, a4                                                                                                                                        
-0x8000053c    0x00012283    lw	t0, 0(sp)                                                                    M_read: [ADDR]0x8000a9e0, [DATA]0xe0b3b990 (-525092464)
-              
-0x80000540    0x00412703    lw	a4, 4(sp)                                                                    M_read: [ADDR]0x8000a9e4, [DATA]0x8e7915ff (-1904667137)
-             
-0x80000544    0x0075e5b3    or	a1, a1, t2                                                                                                                                         
-0x80000548    0x00412383    lw	t2, 4(sp)                                                                    M_read: [ADDR]0x8000a9e4, [DATA]0x8e7915ff (-1904667137)
-             
-0x8000054c    0x00a64633    xor	a2, a2, a0                                                                                                                                        
-0x80000550    0x00f607b3    add	a5, a2, a5                                                                                                                                        
-0x80000554    0x01e49313    slli	t1, s1, 0x1e                                                                                                                                     
-0x80000558    0x0024d613    srli	a2, s1, 2                                                                                                                                        
-0x8000055c    0x00574533    xor	a0, a4, t0                                                                                                                                        
-0x80000560    0x00666333    or	t1, a2, t1                                                                                                                                         
-0x80000564    0x0053f633    and	a2, t2, t0                                                                                                                                        
-0x80000568    0x01c12283    lw	t0, 0x1c(sp)                                                                 M_read: [ADDR]0x8000a9fc, [DATA]0x770b0ffd (1997213693)
-              
-0x8000056c    0x00b345b3    xor	a1, t1, a1                                                                                                                                        
-0x80000570    0x0164d713    srli	a4, s1, 0x16                                                                                                                                     
-0x80000574    0x01012303    lw	t1, 0x10(sp)                                                                 M_read: [ADDR]0x8000a9f0, [DATA]0x674c0978 (1733036408)
-              
-0x80000578    0x005787b3    add	a5, a5, t0                                                                                                                                        
-0x8000057c    0x00a49293    slli	t0, s1, 0xa                                                                                                                                      
-0x80000580    0x00e2e733    or	a4, t0, a4                                                                                                                                         
-0x80000584    0x00e5c733    xor	a4, a1, a4                                                                                                                                        
-0x80000588    0x01812583    lw	a1, 0x18(sp)                                                                 M_read: [ADDR]0x8000a9f8, [DATA]0x4a7484aa (1249150122)
-              
-0x8000058c    0x006787b3    add	a5, a5, t1                                                                                                                                        
-0x80000590    0x01412303    lw	t1, 0x14(sp)                                                                 M_read: [ADDR]0x8000a9f4, [DATA]0x813b82e2 (-2126806302)
-             
-0x80000594    0x00957533    and	a0, a0, s1                                                                                                                                        
-0x80000598    0x00b787b3    add	a5, a5, a1                                                                                                                                        
-0x8000059c    0x00c54633    xor	a2, a0, a2                                                                                                                                        
-0x800005a0    0x00c70733    add	a4, a4, a2                                                                                                                                        
-0x800005a4    0x00440413    addi	s0, s0, 4                                                                                                                                        
-0x800005a8    0x00001597    auipc	a1, 1                                                                                                                                           
-0x800005ac    0x30858593    addi	a1, a1, 0x308                                                                                                                                    
-0x800005b0    0x00f30633    add	a2, t1, a5                                                                                                                                        
-0x800005b4    0x10000313    li	t1, 0x100                                                                                                                                          
-0x800005b8    0x008585b3    add	a1, a1, s0                                                                                                                                        
-0x800005bc    0x00f70733    add	a4, a4, a5                                                                                                                                        
-0x800005c0    0xee6418e3    bne	s0, t1, 0x800004b0                                                                                                                                
-0x800004b0    0x00812783    lw	a5, 8(sp)                                                                    M_read: [ADDR]0x8000a9e8, [DATA]0xe8ade75c (-391256228)
-              
-0x800004b4    0x00012503    lw	a0, 0(sp)                                                                    M_read: [ADDR]0x8000a9e0, [DATA]0xe0b3b990 (-525092464)
-              
-0x800004b8    0x00712a23    sw	t2, 0x14(sp)                                                                 M_write: [ADDR]0x8000a9f4, [DATA]0x8e7915ff (-1904667137)
-            
-0x800004bc    0x00c12383    lw	t2, 0xc(sp)                                                                  M_read: [ADDR]0x8000a9ec, [DATA]0xaf96ace3 (-1349079837)
-             
-0x800004c0    0x00f12623    sw	a5, 0xc(sp)                                                                  M_write: [ADDR]0x8000a9ec, [DATA]0xe8ade75c (-391256228)
-             
-0x800004c4    0x0005a783    lw	a5, 0(a1)                                                                    M_read: [ADDR]0x80001908, [DATA]0x5cb0a9dc (1555081692)
-              
-0x800004c8    0x00912023    sw	s1, 0(sp)                                                                    M_write: [ADDR]0x8000a9e0, [DATA]0xb5de9f80 (-1243701376)
-            
-0x800004cc    0x00d12423    sw	a3, 8(sp)                                                                    M_write: [ADDR]0x8000a9e8, [DATA]0x5b22bd22 (1529003298)
-             
-0x800004d0    0x00712823    sw	t2, 0x10(sp)                                                                 M_write: [ADDR]0x8000a9f0, [DATA]0xaf96ace3 (-1349079837)
-            
-0x800004d4    0x00a12223    sw	a0, 4(sp)                                                                    M_write: [ADDR]0x8000a9e4, [DATA]0xe0b3b990 (-525092464)
-             
-0x800004d8    0x00f12c23    sw	a5, 0x18(sp)                                                                 M_write: [ADDR]0x8000a9f8, [DATA]0x5cb0a9dc (1555081692)
-             
-0x800004dc    0x00070493    mv	s1, a4                                                                                                                                             
-0x800004e0    0x00060693    mv	a3, a2                                                                                                                                             
-0x800004e4    0x01a69393    slli	t2, a3, 0x1a                                                                                                                                     
-0x800004e8    0x01569713    slli	a4, a3, 0x15                                                                                                                                     
-0x800004ec    0x0066d613    srli	a2, a3, 6                                                                                                                                        
-0x800004f0    0x00b6d593    srli	a1, a3, 0xb                                                                                                                                      
-0x800004f4    0x05c10293    addi	t0, sp, 0x5c                                                                                                                                     
-0x800004f8    0x00e5e5b3    or	a1, a1, a4                                                                                                                                         
-0x800004fc    0x008282b3    add	t0, t0, s0                                                                                                                                        
-0x80000500    0x00766633    or	a2, a2, t2                                                                                                                                         
-0x80000504    0x00812703    lw	a4, 8(sp)                                                                    M_read: [ADDR]0x8000a9e8, [DATA]0x5b22bd22 (1529003298)
-              
-0x80000508    0x00c12383    lw	t2, 0xc(sp)                                                                  M_read: [ADDR]0x8000a9ec, [DATA]0xe8ade75c (-391256228)
-              
-0x8000050c    0x0002a283    lw	t0, 0(t0)                                                                    M_read: [ADDR]0x8000aa94, [DATA]0x45c3374c (1170421580)
-              
-0x80000510    0xfff6c793    not	a5, a3                                                                                                                                            
-0x80000514    0x0196d313    srli	t1, a3, 0x19                                                                                                                                     
-0x80000518    0x00e6f733    and	a4, a3, a4                                                                                                                                        
-0x8000051c    0x0077f7b3    and	a5, a5, t2                                                                                                                                        
-0x80000520    0x00b64633    xor	a2, a2, a1                                                                                                                                        
-0x80000524    0x01349393    slli	t2, s1, 0x13                                                                                                                                     
-0x80000528    0x00769513    slli	a0, a3, 7                                                                                                                                        
-0x8000052c    0x00d4d593    srli	a1, s1, 0xd                                                                                                                                      
-0x80000530    0x00656533    or	a0, a0, t1                                                                                                                                         
-0x80000534    0x00512e23    sw	t0, 0x1c(sp)                                                                 M_write: [ADDR]0x8000a9fc, [DATA]0x45c3374c (1170421580)
-             
-0x80000538    0x00e7c7b3    xor	a5, a5, a4                                                                                                                                        
-0x8000053c    0x00012283    lw	t0, 0(sp)                                                                    M_read: [ADDR]0x8000a9e0, [DATA]0xb5de9f80 (-1243701376)
-             
-0x80000540    0x00412703    lw	a4, 4(sp)                                                                    M_read: [ADDR]0x8000a9e4, [DATA]0xe0b3b990 (-525092464)
-              
-0x80000544    0x0075e5b3    or	a1, a1, t2                                                                                                                                         
-0x80000548    0x00412383    lw	t2, 4(sp)                                                                    M_read: [ADDR]0x8000a9e4, [DATA]0xe0b3b990 (-525092464)
-              
-0x8000054c    0x00a64633    xor	a2, a2, a0                                                                                                                                        
-0x80000550    0x00f607b3    add	a5, a2, a5                                                                                                                                        
-0x80000554    0x01e49313    slli	t1, s1, 0x1e                                                                                                                                     
-0x80000558    0x0024d613    srli	a2, s1, 2                                                                                                                                        
-0x8000055c    0x00574533    xor	a0, a4, t0                                                                                                                                        
-0x80000560    0x00666333    or	t1, a2, t1                                                                                                                                         
-0x80000564    0x0053f633    and	a2, t2, t0                                                                                                                                        
-0x80000568    0x01c12283    lw	t0, 0x1c(sp)                                                                 M_read: [ADDR]0x8000a9fc, [DATA]0x45c3374c (1170421580)
-              
-0x8000056c    0x00b345b3    xor	a1, t1, a1                                                                                                                                        
-0x80000570    0x0164d713    srli	a4, s1, 0x16                                                                                                                                     
-0x80000574    0x01012303    lw	t1, 0x10(sp)                                                                 M_read: [ADDR]0x8000a9f0, [DATA]0xaf96ace3 (-1349079837)
-             
-0x80000578    0x005787b3    add	a5, a5, t0                                                                                                                                        
-0x8000057c    0x00a49293    slli	t0, s1, 0xa                                                                                                                                      
-0x80000580    0x00e2e733    or	a4, t0, a4                                                                                                                                         
-0x80000584    0x00e5c733    xor	a4, a1, a4                                                                                                                                        
-0x80000588    0x01812583    lw	a1, 0x18(sp)                                                                 M_read: [ADDR]0x8000a9f8, [DATA]0x5cb0a9dc (1555081692)
-              
-0x8000058c    0x006787b3    add	a5, a5, t1                                                                                                                                        
-0x80000590    0x01412303    lw	t1, 0x14(sp)                                                                 M_read: [ADDR]0x8000a9f4, [DATA]0x8e7915ff (-1904667137)
-             
-0x80000594    0x00957533    and	a0, a0, s1                                                                                                                                        
-0x80000598    0x00b787b3    add	a5, a5, a1                                                                                                                                        
-0x8000059c    0x00c54633    xor	a2, a0, a2                                                                                                                                        
-0x800005a0    0x00c70733    add	a4, a4, a2                                                                                                                                        
-0x800005a4    0x00440413    addi	s0, s0, 4                                                                                                                                        
-0x800005a8    0x00001597    auipc	a1, 1                                                                                                                                           
-0x800005ac    0x30858593    addi	a1, a1, 0x308                                                                                                                                    
-0x800005b0    0x00f30633    add	a2, t1, a5                                                                                                                                        
-0x800005b4    0x10000313    li	t1, 0x100                                                                                                                                          
-0x800005b8    0x008585b3    add	a1, a1, s0                                                                                                                                        
-0x800005bc    0x00f70733    add	a4, a4, a5                                                                                                                                        
-0x800005c0    0xee6418e3    bne	s0, t1, 0x800004b0                                                                                                                                
-0x800004b0    0x00812783    lw	a5, 8(sp)                                                                    M_read: [ADDR]0x8000a9e8, [DATA]0x5b22bd22 (1529003298)
-              
-0x800004b4    0x00012503    lw	a0, 0(sp)                                                                    M_read: [ADDR]0x8000a9e0, [DATA]0xb5de9f80 (-1243701376)
-             
-0x800004b8    0x00712a23    sw	t2, 0x14(sp)                                                                 M_write: [ADDR]0x8000a9f4, [DATA]0xe0b3b990 (-525092464)
-             
-0x800004bc    0x00c12383    lw	t2, 0xc(sp)                                                                  M_read: [ADDR]0x8000a9ec, [DATA]0xe8ade75c (-391256228)
-              
-0x800004c0    0x00f12623    sw	a5, 0xc(sp)                                                                  M_write: [ADDR]0x8000a9ec, [DATA]0x5b22bd22 (1529003298)
-             
-0x800004c4    0x0005a783    lw	a5, 0(a1)                                                                    M_read: [ADDR]0x8000190c, [DATA]0x76f988da (1996064986)
-              
-0x800004c8    0x00912023    sw	s1, 0(sp)                                                                    M_write: [ADDR]0x8000a9e0, [DATA]0x22016cc1 (570518721)
-              
-0x800004cc    0x00d12423    sw	a3, 8(sp)                                                                    M_write: [ADDR]0x8000a9e8, [DATA]0x53354650 (1396000336)
-             
-0x800004d0    0x00712823    sw	t2, 0x10(sp)                                                                 M_write: [ADDR]0x8000a9f0, [DATA]0xe8ade75c (-391256228)
-             
-0x800004d4    0x00a12223    sw	a0, 4(sp)                                                                    M_write: [ADDR]0x8000a9e4, [DATA]0xb5de9f80 (-1243701376)
-            
-0x800004d8    0x00f12c23    sw	a5, 0x18(sp)                                                                 M_write: [ADDR]0x8000a9f8, [DATA]0x76f988da (1996064986)
-             
-0x800004dc    0x00070493    mv	s1, a4                                                                                                                                             
-0x800004e0    0x00060693    mv	a3, a2                                                                                                                                             
-0x800004e4    0x01a69393    slli	t2, a3, 0x1a                                                                                                                                     
-0x800004e8    0x01569713    slli	a4, a3, 0x15                                                                                                                                     
-0x800004ec    0x0066d613    srli	a2, a3, 6                                                                                                                                        
-0x800004f0    0x00b6d593    srli	a1, a3, 0xb                                                                                                                                      
-0x800004f4    0x05c10293    addi	t0, sp, 0x5c                                                                                                                                     
-0x800004f8    0x00e5e5b3    or	a1, a1, a4                                                                                                                                         
-0x800004fc    0x008282b3    add	t0, t0, s0                                                                                                                                        
-0x80000500    0x00766633    or	a2, a2, t2                                                                                                                                         
-0x80000504    0x00812703    lw	a4, 8(sp)                                                                    M_read: [ADDR]0x8000a9e8, [DATA]0x53354650 (1396000336)
-              
-0x80000508    0x00c12383    lw	t2, 0xc(sp)                                                                  M_read: [ADDR]0x8000a9ec, [DATA]0x5b22bd22 (1529003298)
-              
-0x8000050c    0x0002a283    lw	t0, 0(t0)                                                                    M_read: [ADDR]0x8000aa98, [DATA]0x9270e5f8 (-1838094856)
-             
-0x80000510    0xfff6c793    not	a5, a3                                                                                                                                            
-0x80000514    0x0196d313    srli	t1, a3, 0x19                                                                                                                                     
-0x80000518    0x00e6f733    and	a4, a3, a4                                                                                                                                        
-0x8000051c    0x0077f7b3    and	a5, a5, t2                                                                                                                                        
-0x80000520    0x00b64633    xor	a2, a2, a1                                                                                                                                        
-0x80000524    0x01349393    slli	t2, s1, 0x13                                                                                                                                     
-0x80000528    0x00769513    slli	a0, a3, 7                                                                                                                                        
-0x8000052c    0x00d4d593    srli	a1, s1, 0xd                                                                                                                                      
-0x80000530    0x00656533    or	a0, a0, t1                                                                                                                                         
-0x80000534    0x00512e23    sw	t0, 0x1c(sp)                                                                 M_write: [ADDR]0x8000a9fc, [DATA]0x9270e5f8 (-1838094856)
-            
-0x80000538    0x00e7c7b3    xor	a5, a5, a4                                                                                                                                        
-0x8000053c    0x00012283    lw	t0, 0(sp)                                                                    M_read: [ADDR]0x8000a9e0, [DATA]0x22016cc1 (570518721)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000c4, [DATA]0x0a21656e (169960814)
                
-0x80000540    0x00412703    lw	a4, 4(sp)                                                                    M_read: [ADDR]0x8000a9e4, [DATA]0xb5de9f80 (-1243701376)
-             
-0x80000544    0x0075e5b3    or	a1, a1, t2                                                                                                                                         
-0x80000548    0x00412383    lw	t2, 4(sp)                                                                    M_read: [ADDR]0x8000a9e4, [DATA]0xb5de9f80 (-1243701376)
-             
-0x8000054c    0x00a64633    xor	a2, a2, a0                                                                                                                                        
-0x80000550    0x00f607b3    add	a5, a2, a5                                                                                                                                        
-0x80000554    0x01e49313    slli	t1, s1, 0x1e                                                                                                                                     
-0x80000558    0x0024d613    srli	a2, s1, 2                                                                                                                                        
-0x8000055c    0x00574533    xor	a0, a4, t0                                                                                                                                        
-0x80000560    0x00666333    or	t1, a2, t1                                                                                                                                         
-0x80000564    0x0053f633    and	a2, t2, t0                                                                                                                                        
-0x80000568    0x01c12283    lw	t0, 0x1c(sp)                                                                 M_read: [ADDR]0x8000a9fc, [DATA]0x9270e5f8 (-1838094856)
-             
-0x8000056c    0x00b345b3    xor	a1, t1, a1                                                                                                                                        
-0x80000570    0x0164d713    srli	a4, s1, 0x16                                                                                                                                     
-0x80000574    0x01012303    lw	t1, 0x10(sp)                                                                 M_read: [ADDR]0x8000a9f0, [DATA]0xe8ade75c (-391256228)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000c5, [DATA]0x6d0a2165 (1829380453)
               
-0x80000578    0x005787b3    add	a5, a5, t0                                                                                                                                        
-0x8000057c    0x00a49293    slli	t0, s1, 0xa                                                                                                                                      
-0x80000580    0x00e2e733    or	a4, t0, a4                                                                                                                                         
-0x80000584    0x00e5c733    xor	a4, a1, a4                                                                                                                                        
-0x80000588    0x01812583    lw	a1, 0x18(sp)                                                                 M_read: [ADDR]0x8000a9f8, [DATA]0x76f988da (1996064986)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000c6, [DATA]0x616d0a21 (1634535969)
               
-0x8000058c    0x006787b3    add	a5, a5, t1                                                                                                                                        
-0x80000590    0x01412303    lw	t1, 0x14(sp)                                                                 M_read: [ADDR]0x8000a9f4, [DATA]0xe0b3b990 (-525092464)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000c7, [DATA]0x69616d0a (1767992586)
               
-0x80000594    0x00957533    and	a0, a0, s1                                                                                                                                        
-0x80000598    0x00b787b3    add	a5, a5, a1                                                                                                                                        
-0x8000059c    0x00c54633    xor	a2, a0, a2                                                                                                                                        
-0x800005a0    0x00c70733    add	a4, a4, a2                                                                                                                                        
-0x800005a4    0x00440413    addi	s0, s0, 4                                                                                                                                        
-0x800005a8    0x00001597    auipc	a1, 1                                                                                                                                           
-0x800005ac    0x30858593    addi	a1, a1, 0x308                                                                                                                                    
-0x800005b0    0x00f30633    add	a2, t1, a5                                                                                                                                        
-0x800005b4    0x10000313    li	t1, 0x100                                                                                                                                          
-0x800005b8    0x008585b3    add	a1, a1, s0                                                                                                                                        
-0x800005bc    0x00f70733    add	a4, a4, a5                                                                                                                                        
-0x800005c0    0xee6418e3    bne	s0, t1, 0x800004b0                                                                                                                                
-0x800004b0    0x00812783    lw	a5, 8(sp)                                                                    M_read: [ADDR]0x8000a9e8, [DATA]0x53354650 (1396000336)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000c8, [DATA]0x6e69616d (1852399981)
               
-0x800004b4    0x00012503    lw	a0, 0(sp)                                                                    M_read: [ADDR]0x8000a9e0, [DATA]0x22016cc1 (570518721)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000c9, [DATA]0x616e6961 (1634625889)
+              
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000ca, [DATA]0x72616e69 (1918987881)
+              
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000cb, [DATA]0x6772616e (1735549294)
+              
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000cc, [DATA]0x73677261 (1936159329)
+              
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000cd, [DATA]0x20736772 (544434034)
                
-0x800004b8    0x00712a23    sw	t2, 0x14(sp)                                                                 M_write: [ADDR]0x8000a9f4, [DATA]0xb5de9f80 (-1243701376)
-            
-0x800004bc    0x00c12383    lw	t2, 0xc(sp)                                                                  M_read: [ADDR]0x8000a9ec, [DATA]0x5b22bd22 (1529003298)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000ce, [DATA]0x3d207367 (1025536871)
               
-0x800004c0    0x00f12623    sw	a5, 0xc(sp)                                                                  M_write: [ADDR]0x8000a9ec, [DATA]0x53354650 (1396000336)
-             
-0x800004c4    0x0005a783    lw	a5, 0(a1)                                                                    M_read: [ADDR]0x80001910, [DATA]0x983e5152 (-1740746414)
-             
-0x800004c8    0x00912023    sw	s1, 0(sp)                                                                    M_write: [ADDR]0x8000a9e0, [DATA]0x2b66dbe2 (728161250)
-              
-0x800004cc    0x00d12423    sw	a3, 8(sp)                                                                    M_write: [ADDR]0x8000a9e8, [DATA]0xee11e4ae (-300817234)
-             
-0x800004d0    0x00712823    sw	t2, 0x10(sp)                                                                 M_write: [ADDR]0x8000a9f0, [DATA]0x5b22bd22 (1529003298)
-             
-0x800004d4    0x00a12223    sw	a0, 4(sp)                                                                    M_write: [ADDR]0x8000a9e4, [DATA]0x22016cc1 (570518721)
-              
-0x800004d8    0x00f12c23    sw	a5, 0x18(sp)                                                                 M_write: [ADDR]0x8000a9f8, [DATA]0x983e5152 (-1740746414)
-            
-0x800004dc    0x00070493    mv	s1, a4                                                                                                                                             
-0x800004e0    0x00060693    mv	a3, a2                                                                                                                                             
-0x800004e4    0x01a69393    slli	t2, a3, 0x1a                                                                                                                                     
-0x800004e8    0x01569713    slli	a4, a3, 0x15                                                                                                                                     
-0x800004ec    0x0066d613    srli	a2, a3, 6                                                                                                                                        
-0x800004f0    0x00b6d593    srli	a1, a3, 0xb                                                                                                                                      
-0x800004f4    0x05c10293    addi	t0, sp, 0x5c                                                                                                                                     
-0x800004f8    0x00e5e5b3    or	a1, a1, a4                                                                                                                                         
-0x800004fc    0x008282b3    add	t0, t0, s0                                                                                                                                        
-0x80000500    0x00766633    or	a2, a2, t2                                                                                                                                         
-0x80000504    0x00812703    lw	a4, 8(sp)                                                                    M_read: [ADDR]0x8000a9e8, [DATA]0xee11e4ae (-300817234)
-              
-0x80000508    0x00c12383    lw	t2, 0xc(sp)                                                                  M_read: [ADDR]0x8000a9ec, [DATA]0x53354650 (1396000336)
-              
-0x8000050c    0x0002a283    lw	t0, 0(t0)                                                                    M_read: [ADDR]0x8000aa9c, [DATA]0xa9b2e8e5 (-1447892763)
-             
-0x80000510    0xfff6c793    not	a5, a3                                                                                                                                            
-0x80000514    0x0196d313    srli	t1, a3, 0x19                                                                                                                                     
-0x80000518    0x00e6f733    and	a4, a3, a4                                                                                                                                        
-0x8000051c    0x0077f7b3    and	a5, a5, t2                                                                                                                                        
-0x80000520    0x00b64633    xor	a2, a2, a1                                                                                                                                        
-0x80000524    0x01349393    slli	t2, s1, 0x13                                                                                                                                     
-0x80000528    0x00769513    slli	a0, a3, 7                                                                                                                                        
-0x8000052c    0x00d4d593    srli	a1, s1, 0xd                                                                                                                                      
-0x80000530    0x00656533    or	a0, a0, t1                                                                                                                                         
-0x80000534    0x00512e23    sw	t0, 0x1c(sp)                                                                 M_write: [ADDR]0x8000a9fc, [DATA]0xa9b2e8e5 (-1447892763)
-            
-0x80000538    0x00e7c7b3    xor	a5, a5, a4                                                                                                                                        
-0x8000053c    0x00012283    lw	t0, 0(sp)                                                                    M_read: [ADDR]0x8000a9e0, [DATA]0x2b66dbe2 (728161250)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000cf, [DATA]0x203d2073 (540876915)
                
-0x80000540    0x00412703    lw	a4, 4(sp)                                                                    M_read: [ADDR]0x8000a9e4, [DATA]0x22016cc1 (570518721)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000d0, [DATA]0x27203d20 (656424224)
                
-0x80000544    0x0075e5b3    or	a1, a1, t2                                                                                                                                         
-0x80000548    0x00412383    lw	t2, 4(sp)                                                                    M_read: [ADDR]0x8000a9e4, [DATA]0x22016cc1 (570518721)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000d1, [DATA]0x2527203d (623321149)
                
-0x8000054c    0x00a64633    xor	a2, a2, a0                                                                                                                                        
-0x80000550    0x00f607b3    add	a5, a2, a5                                                                                                                                        
-0x80000554    0x01e49313    slli	t1, s1, 0x1e                                                                                                                                     
-0x80000558    0x0024d613    srli	a2, s1, 2                                                                                                                                        
-0x8000055c    0x00574533    xor	a0, a4, t0                                                                                                                                        
-0x80000560    0x00666333    or	t1, a2, t1                                                                                                                                         
-0x80000564    0x0053f633    and	a2, t2, t0                                                                                                                                        
-0x80000568    0x01c12283    lw	t0, 0x1c(sp)                                                                 M_read: [ADDR]0x8000a9fc, [DATA]0xa9b2e8e5 (-1447892763)
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000d2, [DATA]0x27252720 (656746272)
+               
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000d3, [DATA]0x2e272527 (774317351)
+               
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000d4, [DATA]0x0a2e2725 (170796837)
+               
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x8000004c    0x00012483    lw	s1, 0(sp)                                                                    M_read: [ADDR]0x80008fe4, [DATA]0x800000dc (-2147483428)
              
-0x8000056c    0x00b345b3    xor	a1, t1, a1                                                                                                                                        
-0x80000570    0x0164d713    srli	a4, s1, 0x16                                                                                                                                     
-0x80000574    0x01012303    lw	t1, 0x10(sp)                                                                 M_read: [ADDR]0x8000a9f0, [DATA]0x5b22bd22 (1529003298)
+0x80000050    0x0004c503    lbu	a0, 0(s1)                                                                   M_read: [ADDR]0x800000dc, [DATA]0x66647361 (1717859169)
               
-0x80000578    0x005787b3    add	a5, a5, t0                                                                                                                                        
-0x8000057c    0x00a49293    slli	t0, s1, 0xa                                                                                                                                      
-0x80000580    0x00e2e733    or	a4, t0, a4                                                                                                                                         
-0x80000584    0x00e5c733    xor	a4, a1, a4                                                                                                                                        
-0x80000588    0x01812583    lw	a1, 0x18(sp)                                                                 M_read: [ADDR]0x8000a9f8, [DATA]0x983e5152 (-1740746414)
+0x80000054    0xfe0502e3    beqz	a0, 0x80000038                                                                                                                                   
+0x80000058    0x00148493    addi	s1, s1, 1                                                                                                                                        
+0x8000005c    0x02c000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000060    0x0004c503    lbu	a0, 0(s1)                                                                   M_read: [ADDR]0x800000dd, [DATA]0x61666473 (1634100339)
+              
+0x80000064    0xfe051ae3    bnez	a0, 0x80000058                                                                                                                                   
+0x80000058    0x00148493    addi	s1, s1, 1                                                                                                                                        
+0x8000005c    0x02c000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000060    0x0004c503    lbu	a0, 0(s1)                                                                   M_read: [ADDR]0x800000de, [DATA]0x73616664 (1935763044)
+              
+0x80000064    0xfe051ae3    bnez	a0, 0x80000058                                                                                                                                   
+0x80000058    0x00148493    addi	s1, s1, 1                                                                                                                                        
+0x8000005c    0x02c000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000060    0x0004c503    lbu	a0, 0(s1)                                                                   M_read: [ADDR]0x800000df, [DATA]0x00736166 (7561574)
+                 
+0x80000064    0xfe051ae3    bnez	a0, 0x80000058                                                                                                                                   
+0x80000058    0x00148493    addi	s1, s1, 1                                                                                                                                        
+0x8000005c    0x02c000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000060    0x0004c503    lbu	a0, 0(s1)                                                                   M_read: [ADDR]0x800000e0, [DATA]0x00007361 (29537)
+                   
+0x80000064    0xfe051ae3    bnez	a0, 0x80000058                                                                                                                                   
+0x80000058    0x00148493    addi	s1, s1, 1                                                                                                                                        
+0x8000005c    0x02c000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000060    0x0004c503    lbu	a0, 0(s1)                                                                   M_read: [ADDR]0x800000e1, [DATA]0x00000073 (115)
+                     
+0x80000064    0xfe051ae3    bnez	a0, 0x80000058                                                                                                                                   
+0x80000058    0x00148493    addi	s1, s1, 1                                                                                                                                        
+0x8000005c    0x02c000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000060    0x0004c503    lbu	a0, 0(s1)                                                                   M_read: [ADDR]0x800000e2, [DATA]0x00000000 (0)
+                       
+0x80000064    0xfe051ae3    bnez	a0, 0x80000058                                                                                                                                   
+0x80000068    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000d5, [DATA]0x000a2e27 (667175)
+                  
+0x8000006c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000070    0xfc051ae3    bnez	a0, 0x80000044                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000d6, [DATA]0x00000a2e (2606)
+                    
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000d7, [DATA]0x0000000a (10)
+                      
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000044    0x02500793    li	a5, 0x25                                                                                                                                           
+0x80000048    0xfef516e3    bne	a0, a5, 0x80000034                                                                                                                                
+0x80000034    0x054000ef    jal	0x80000088                [CALL] PRE: main, DST: putch                                                                                            
+0x80000088    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000008c    0x00a78023    sb	a0, 0(a5)                                                                                                                                          
+0x80000090    0x00008067    ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000038    0x00144503    lbu	a0, 1(s0)                                                                   M_read: [ADDR]0x800000d8, [DATA]0x00000000 (0)
+                       
+0x8000003c    0x00140413    addi	s0, s0, 1                                                                                                                                        
+0x80000040    0x02050a63    beqz	a0, 0x80000074                                                                                                                                   
+0x80000074    0x00c12083    lw	ra, 0xc(sp)                                                                  M_read: [ADDR]0x80008ff0, [DATA]0x800000a8 (-2147483480)
              
-0x8000058c    0x006787b3    add	a5, a5, t1                                                                                                                                        
+0x80000078    0x00812403    lw	s0, 8(sp)                                                                    M_read: [ADDR]0x80008fec, [DATA]0x00000000 (0)
+                       
+0x8000007c    0x00412483    lw	s1, 4(sp)                                                                    M_read: [ADDR]0x80008fe8, [DATA]0x00000000 (0)
+                       
+0x80000080    0x01010113    addi	sp, sp, 0x10                                                                                                                                     
+0x80000084    0x00008067    ret                           [RET] PRE: main, DST: _trm_init                                                                                         
+0x800000a8    0x00100073    ebreak                                                                                                                                                
