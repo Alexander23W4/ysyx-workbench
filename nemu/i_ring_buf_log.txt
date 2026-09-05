@@ -1,300 +1,380 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000c3, [DATA]0x00000072 (114)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000072 (114)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000c4, [DATA]0x00000061 (97)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000061 (97)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000c5, [DATA]0x00000063 (99)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000063 (99)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000c6, [DATA]0x00000074 (116)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000074 (116)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000c7, [DATA]0x0000004d (77)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x0000004d (77)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000c8, [DATA]0x00000061 (97)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000061 (97)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000c9, [DATA]0x00000063 (99)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000063 (99)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000ca, [DATA]0x00000068 (104)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000068 (104)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000cb, [DATA]0x00000069 (105)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000069 (105)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000cc, [DATA]0x0000006e (110)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x0000006e (110)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000cd, [DATA]0x00000065 (101)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000065 (101)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000ce, [DATA]0x00000021 (33)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000021 (33)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000cf, [DATA]0x0000000a (10)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x0000000a (10)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000d0, [DATA]0x0000006d (109)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x0000006d (109)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000d1, [DATA]0x00000061 (97)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000061 (97)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000d2, [DATA]0x00000069 (105)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000069 (105)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000d3, [DATA]0x0000006e (110)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x0000006e (110)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000d4, [DATA]0x00000061 (97)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000061 (97)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000d5, [DATA]0x00000072 (114)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000072 (114)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000d6, [DATA]0x00000067 (103)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000067 (103)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000d7, [DATA]0x00000073 (115)
+                     
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000073 (115)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000d8, [DATA]0x00000020 (32)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000020 (32)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000d9, [DATA]0x0000003d (61)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x0000003d (61)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000da, [DATA]0x00000020 (32)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000020 (32)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000db, [DATA]0x00000027 (39)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000027 (39)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000dc, [DATA]0x00000025 (37)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x8000006c:     00 09 c5 03     lbu	a0, 0(s3)                                                                   M_read: [ADDR]0x800000e4, [DATA]0x00000061 (97)
+                      
+0x80000070:     00 09 84 13     mv	s0, s3                                                                                                                                             
+0x80000074:     fc 05 08 e3     beqz	a0, -0x30                                                                                                                                        
+0x80000078:     00 14 04 13     addi	s0, s0, 1                                                                                                                                        
+0x8000007c:     01 00 00 ef     jal	0x10                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000061 (97)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000080:     00 04 45 03     lbu	a0, 0(s0)                                                                   M_read: [ADDR]0x800000e5, [DATA]0x00000073 (115)
+                     
+0x80000084:     fe 05 1a e3     bnez	a0, -0xc                                                                                                                                         
+0x80000078:     00 14 04 13     addi	s0, s0, 1                                                                                                                                        
+0x8000007c:     01 00 00 ef     jal	0x10                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000073 (115)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000080:     00 04 45 03     lbu	a0, 0(s0)                                                                   M_read: [ADDR]0x800000e6, [DATA]0x00000064 (100)
+                     
+0x80000084:     fe 05 1a e3     bnez	a0, -0xc                                                                                                                                         
+0x80000078:     00 14 04 13     addi	s0, s0, 1                                                                                                                                        
+0x8000007c:     01 00 00 ef     jal	0x10                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000064 (100)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000080:     00 04 45 03     lbu	a0, 0(s0)                                                                   M_read: [ADDR]0x800000e7, [DATA]0x00000066 (102)
+                     
+0x80000084:     fe 05 1a e3     bnez	a0, -0xc                                                                                                                                         
+0x80000078:     00 14 04 13     addi	s0, s0, 1                                                                                                                                        
+0x8000007c:     01 00 00 ef     jal	0x10                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000066 (102)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000080:     00 04 45 03     lbu	a0, 0(s0)                                                                   M_read: [ADDR]0x800000e8, [DATA]0x00000061 (97)
+                      
+0x80000084:     fe 05 1a e3     bnez	a0, -0xc                                                                                                                                         
+0x80000078:     00 14 04 13     addi	s0, s0, 1                                                                                                                                        
+0x8000007c:     01 00 00 ef     jal	0x10                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000061 (97)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000080:     00 04 45 03     lbu	a0, 0(s0)                                                                   M_read: [ADDR]0x800000e9, [DATA]0x00000073 (115)
+                     
+0x80000084:     fe 05 1a e3     bnez	a0, -0xc                                                                                                                                         
+0x80000078:     00 14 04 13     addi	s0, s0, 1                                                                                                                                        
+0x8000007c:     01 00 00 ef     jal	0x10                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000073 (115)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000080:     00 04 45 03     lbu	a0, 0(s0)                                                                   M_read: [ADDR]0x800000ea, [DATA]0x00000064 (100)
+                     
+0x80000084:     fe 05 1a e3     bnez	a0, -0xc                                                                                                                                         
+0x80000078:     00 14 04 13     addi	s0, s0, 1                                                                                                                                        
+0x8000007c:     01 00 00 ef     jal	0x10                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000064 (100)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000080:     00 04 45 03     lbu	a0, 0(s0)                                                                   M_read: [ADDR]0x800000eb, [DATA]0x00000066 (102)
+                     
+0x80000084:     fe 05 1a e3     bnez	a0, -0xc                                                                                                                                         
+0x80000078:     00 14 04 13     addi	s0, s0, 1                                                                                                                                        
+0x8000007c:     01 00 00 ef     jal	0x10                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000066 (102)
+                    
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000080:     00 04 45 03     lbu	a0, 0(s0)                                                                   M_read: [ADDR]0x800000ec, [DATA]0x00000000 (0)
+                       
+0x80000084:     fe 05 1a e3     bnez	a0, -0xc                                                                                                                                         
+0x80000088:     fb df f0 6f     j	-0x44                       [CALL] PRE: main, DST: _trm_init                                                                                        
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000dd, [DATA]0x00000027 (39)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x00000027 (39)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000de, [DATA]0x0000002e (46)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x0000002e (46)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000df, [DATA]0x0000000a (10)
+                      
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x8000003c:     03 25 08 63     beq	a0, s2, 0x30                                                                                                                                      
+0x80000040:     04 c0 00 ef     jal	0x4c                      [CALL] PRE: main, DST: putch                                                                                            
+0x8000008c:     a0 00 07 b7     lui	a5, 0xa0000                                                                                                                                       
+0x80000090:     3e a7 8c 23     sb	a0, 0x3f8(a5)                                                                M_write: [ADDR]0xa00003f8, [DATA]0x0000000a (10)
+                     
+0x80000094:     00 00 80 67     ret                           [RET] PRE: putch, DST: main                                                                                             
+0x80000044:     00 14 c5 03     lbu	a0, 1(s1)                                                                   M_read: [ADDR]0x800000e0, [DATA]0x00000000 (0)
+                       
+0x80000048:     00 14 84 93     addi	s1, s1, 1                                                                                                                                        
+0x8000004c:     fe 05 18 e3     bnez	a0, -0x10                                                                                                                                        
+0x80000050:     01 c1 20 83     lw	ra, 0x1c(sp)                                                                 M_read: [ADDR]0x80008fec, [DATA]0x800000ac (-2147483476)
+             
+0x80000054:     01 81 24 03     lw	s0, 0x18(sp)                                                                 M_read: [ADDR]0x80008fe8, [DATA]0x00000000 (0)
+                       
+0x80000058:     01 41 24 83     lw	s1, 0x14(sp)                                                                 M_read: [ADDR]0x80008fe4, [DATA]0x00000000 (0)
+                       
+0x8000005c:     01 01 29 03     lw	s2, 0x10(sp)                                                                 M_read: [ADDR]0x80008fe0, [DATA]0x00000000 (0)
+                       
+0x80000060:     00 c1 29 83     lw	s3, 0xc(sp)                                                                  M_read: [ADDR]0x80008fdc, [DATA]0x00000000 (0)
+                       
+0x80000064:     02 01 01 13     addi	sp, sp, 0x20                                                                                                                                     
+0x80000068:     00 00 80 67     ret                           [RET] PRE: main, DST: _trm_init                                                                                         
+0x800000ac:     00 05 05 13     mv	a0, a0                                                                                                                                             
+0x800000b0:     00 10 00 73     ebreak                                                                                                                                                
