@@ -1,333 +1,357 @@
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001448    0x00000513    li	a0, 0                                                                                                                                              
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x80001464    0x00008067    ret                           [RET] PRE: __divsi3, DST: __udivmoddi4                                                                                  
-0x80001a04    0x00000593    li	a1, 0                                                                                                                                              
-0x80001a08    0x01c12083    lw	ra, 0x1c(sp)                                                                 M_read: [ADDR]0x8009cfac, [DATA]0x80000058 (-2147483560)
-             
-0x80001a0c    0x01812403    lw	s0, 0x18(sp)                                                                 M_read: [ADDR]0x8009cfa8, [DATA]0x8009cfd0 (-2146840624)
-             
-0x80001a10    0x01412483    lw	s1, 0x14(sp)                                                                 M_read: [ADDR]0x8009cfa4, [DATA]0x00000000 (0)
+0x80000e44    0x00079e63    bnez	a5, 0x80000e60                                                                                                                                   
+0x80000e48    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e4c    0x0c878793    addi	a5, a5, 0xc8                                                                                                                                     
+0x80000e50    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f10, [DATA]0x00000001 (1)
                        
-0x80001a14    0x02010113    addi	sp, sp, 0x20                                                                                                                                     
-0x80001a18    0x00008067    ret                           [RET] PRE: __udivmoddi4, DST: rtc_test                                                                                  
-0x80000058    0xfc95eee3    bltu	a1, s1, 0x80000034                                                                                                                               
-0x8000005c    0x00b49663    bne	s1, a1, 0x80000068                                                                                                                                
-0x80000060    0x00412783    lw	a5, 4(sp)                                                                    M_read: [ADDR]0x8009cfb4, [DATA]0x00000020 (32)
-                      
-0x80000064    0xfcf568e3    bltu	a0, a5, 0x80000034                                                                                                                               
-0x80000034    0x00040593    mv	a1, s0                                                                                                                                             
-0x80000038    0x00600513    li	a0, 6                                                                                                                                              
-0x8000003c    0x160010ef    jal	0x8000119c                [CALL] PRE: rtc_test, DST: ioe_read                                                                                     
+0x80000e54    0xfe0782e3    beqz	a5, 0x80000e38                                                                                                                                   
+0x80000e58    0x0480006f    j	0x80000ea0                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000ea0    0x00800513    li	a0, 8                                                                                                                                              
+0x80000ea4    0x00010593    mv	a1, sp                                                                                                                                             
+0x80000ea8    0x2f4000ef    jal	0x8000119c                [CALL] PRE: keyboard_test, DST: ioe_read                                                                                
 0x8000119c    0x00251513    slli	a0, a0, 2                                                                                                                                        
 0x800011a0    0x00010797    auipc	a5, 0x10                                                                                                                                        
 0x800011a4    0x93478793    addi	a5, a5, -0x6cc                                                                                                                                   
 0x800011a8    0x00a787b3    add	a5, a5, a0                                                                                                                                        
-0x800011ac    0x0007a783    lw	a5, 0(a5)                                                                    M_read: [ADDR]0x80010aec, [DATA]0x800011d8 (-2147479080)
+0x800011ac    0x0007a783    lw	a5, 0(a5)                                                                    M_read: [ADDR]0x80010af4, [DATA]0x80001228 (-2147479000)
              
 0x800011b0    0x00058513    mv	a0, a1                                                                                                                                             
-0x800011b4    0x00078067    jr	a5                         [CALL] PRE: ioe_read, DST: __am_timer_uptime                                                                            
-0x800011d8    0x100007b7    lui	a5, 0x10000                                                                                                                                       
-0x800011dc    0x0547a703    lw	a4, 0x54(a5)                                                                                                                                       
-0x800011e0    0x0587a783    lw	a5, 0x58(a5)                                                                                                                                       
-0x800011e4    0x00e52023    sw	a4, 0(a0)                                                                    M_write: [ADDR]0x8009cfd0, [DATA]0x01dfc5cb (31442379)
-               
-0x800011e8    0x00f52223    sw	a5, 4(a0)                                                                    M_write: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+0x800011b4    0x00078067    jr	a5                         [CALL] PRE: ioe_read, DST: __am_input_keybrd                                                                            
+0x80001228    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000122c    0x0607a783    lw	a5, 0x60(a5)                                                                                                                                       
+0x80001230    0x00008737    lui	a4, 8                                                                                                                                             
+0x80001234    0x00e7f6b3    and	a3, a5, a4                                                                                                                                        
+0x80001238    0x00068c63    beqz	a3, 0x80001250                                                                                                                                   
+0x80001250    0x00050023    sb	zero, 0(a0)                                                                  M_write: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
                       
-0x800011ec    0x00008067    ret                           [RET] PRE: __am_timer_uptime, DST: rtc_test                                                                             
-0x80000040    0x00042503    lw	a0, 0(s0)                                                                    M_read: [ADDR]0x8009cfd0, [DATA]0x01dfc5cb (31442379)
-                
-0x80000044    0x00442583    lw	a1, 4(s0)                                                                    M_read: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+0x80001254    0x00f52223    sw	a5, 4(a0)                                                                    M_write: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                      
+0x80001258    0x00008067    ret                           [RET] PRE: __am_input_keybrd, DST: keyboard_test                                                                        
+0x80000eac    0x00412603    lw	a2, 4(sp)                                                                    M_read: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
                        
-0x80000048    0x000f4637    lui	a2, 0xf4                                                                                                                                          
-0x8000004c    0x24060613    addi	a2, a2, 0x240                                                                                                                                    
-0x80000050    0x00000693    li	a3, 0                                                                                                                                              
-0x80000054    0x569010ef    jal	0x80001dbc                [CALL] PRE: rtc_test, DST: __udivdi3                                                                                    
-0x80001dbc    0x00000713    li	a4, 0                                                                                                                                              
-0x80001dc0    0xbf5ff06f    j	0x800019b4                  [CALL] PRE: __udivdi3, DST: __udivmoddi4                                                                                
-0x800019b4    0xfe010113    addi	sp, sp, -0x20                                                                                                                                    
-0x800019b8    0x00912a23    sw	s1, 0x14(sp)                                                                 M_write: [ADDR]0x8009cfa4, [DATA]0x00000000 (0)
-                      
-0x800019bc    0x00112e23    sw	ra, 0x1c(sp)                                                                 M_write: [ADDR]0x8009cfac, [DATA]0x80000058 (-2147483560)
-            
-0x800019c0    0x00812c23    sw	s0, 0x18(sp)                                                                 M_write: [ADDR]0x8009cfa8, [DATA]0x8009cfd0 (-2146840624)
-            
-0x800019c4    0x00e12223    sw	a4, 4(sp)                                                                    M_write: [ADDR]0x8009cf94, [DATA]0x00000000 (0)
-                      
-0x800019c8    0x00050313    mv	t1, a0                                                                                                                                             
-0x800019cc    0x00060493    mv	s1, a2                                                                                                                                             
-0x800019d0    0x04059663    bnez	a1, 0x80001a1c                                                                                                                                   
-0x800019d4    0x20069463    bnez	a3, 0x80001bdc                                                                                                                                   
-0x800019d8    0x00070413    mv	s0, a4                                                                                                                                             
-0x800019dc    0x00070e63    beqz	a4, 0x800019f8                                                                                                                                   
-0x800019f8    0x00048593    mv	a1, s1                                                                                                                                             
-0x800019fc    0x00030513    mv	a0, t1                                                                                                                                             
-0x80001a00    0xa21ff0ef    jal	0x80001420                [CALL] PRE: __udivmoddi4, DST: __divsi3                                                                                 
-0x80001420    0x00058613    mv	a2, a1                                                                                                                                             
-0x80001424    0x00050593    mv	a1, a0                                                                                                                                             
-0x80001428    0xfff00513    li	a0, -1                                                                                                                                             
-0x8000142c    0x02060c63    beqz	a2, 0x80001464                                                                                                                                   
-0x80001430    0x00100693    li	a3, 1                                                                                                                                              
-0x80001434    0x00b67a63    bgeu	a2, a1, 0x80001448                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001448    0x00000513    li	a0, 0                                                                                                                                              
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x80001464    0x00008067    ret                           [RET] PRE: __divsi3, DST: __udivmoddi4                                                                                  
-0x80001a04    0x00000593    li	a1, 0                                                                                                                                              
-0x80001a08    0x01c12083    lw	ra, 0x1c(sp)                                                                 M_read: [ADDR]0x8009cfac, [DATA]0x80000058 (-2147483560)
-             
-0x80001a0c    0x01812403    lw	s0, 0x18(sp)                                                                 M_read: [ADDR]0x8009cfa8, [DATA]0x8009cfd0 (-2146840624)
-             
-0x80001a10    0x01412483    lw	s1, 0x14(sp)                                                                 M_read: [ADDR]0x8009cfa4, [DATA]0x00000000 (0)
+0x80000eb0    0x00014703    lbu	a4, 0(sp)                                                                   M_read: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
                        
-0x80001a14    0x02010113    addi	sp, sp, 0x20                                                                                                                                     
-0x80001a18    0x00008067    ret                           [RET] PRE: __udivmoddi4, DST: rtc_test                                                                                  
-0x80000058    0xfc95eee3    bltu	a1, s1, 0x80000034                                                                                                                               
-0x8000005c    0x00b49663    bne	s1, a1, 0x80000068                                                                                                                                
-0x80000060    0x00412783    lw	a5, 4(sp)                                                                    M_read: [ADDR]0x8009cfb4, [DATA]0x00000020 (32)
-                      
-0x80000064    0xfcf568e3    bltu	a0, a5, 0x80000034                                                                                                                               
-0x80000034    0x00040593    mv	a1, s0                                                                                                                                             
-0x80000038    0x00600513    li	a0, 6                                                                                                                                              
-0x8000003c    0x160010ef    jal	0x8000119c                [CALL] PRE: rtc_test, DST: ioe_read                                                                                     
+0x80000eb4    0x00001517    auipc	a0, 1                                                                                                                                           
+0x80000eb8    0x49c50513    addi	a0, a0, 0x49c                                                                                                                                    
+0x80000ebc    0x00261793    slli	a5, a2, 2                                                                                                                                        
+0x80000ec0    0x00f487b3    add	a5, s1, a5                                                                                                                                        
+0x80000ec4    0xfc0610e3    bnez	a2, 0x80000e84                                                                                                                                   
+0x80000ec8    0xf6dff06f    j	0x80000e34                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000e34    0x0ff00413    li	s0, 0xff                                                                                                                                           
+0x80000e38    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e3c    0x0d978793    addi	a5, a5, 0xd9                                                                                                                                     
+0x80000e40    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f11, [DATA]0xd8000000 (-671088640)
+              
+0x80000e44    0x00079e63    bnez	a5, 0x80000e60                                                                                                                                   
+0x80000e48    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e4c    0x0c878793    addi	a5, a5, 0xc8                                                                                                                                     
+0x80000e50    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f10, [DATA]0x00000001 (1)
+                       
+0x80000e54    0xfe0782e3    beqz	a5, 0x80000e38                                                                                                                                   
+0x80000e58    0x0480006f    j	0x80000ea0                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000ea0    0x00800513    li	a0, 8                                                                                                                                              
+0x80000ea4    0x00010593    mv	a1, sp                                                                                                                                             
+0x80000ea8    0x2f4000ef    jal	0x8000119c                [CALL] PRE: keyboard_test, DST: ioe_read                                                                                
 0x8000119c    0x00251513    slli	a0, a0, 2                                                                                                                                        
 0x800011a0    0x00010797    auipc	a5, 0x10                                                                                                                                        
 0x800011a4    0x93478793    addi	a5, a5, -0x6cc                                                                                                                                   
 0x800011a8    0x00a787b3    add	a5, a5, a0                                                                                                                                        
-0x800011ac    0x0007a783    lw	a5, 0(a5)                                                                    M_read: [ADDR]0x80010aec, [DATA]0x800011d8 (-2147479080)
+0x800011ac    0x0007a783    lw	a5, 0(a5)                                                                    M_read: [ADDR]0x80010af4, [DATA]0x80001228 (-2147479000)
              
 0x800011b0    0x00058513    mv	a0, a1                                                                                                                                             
-0x800011b4    0x00078067    jr	a5                         [CALL] PRE: ioe_read, DST: __am_timer_uptime                                                                            
-0x800011d8    0x100007b7    lui	a5, 0x10000                                                                                                                                       
-0x800011dc    0x0547a703    lw	a4, 0x54(a5)                                                                                                                                       
-0x800011e0    0x0587a783    lw	a5, 0x58(a5)                                                                                                                                       
-0x800011e4    0x00e52023    sw	a4, 0(a0)                                                                    M_write: [ADDR]0x8009cfd0, [DATA]0x01dfc641 (31442497)
-               
-0x800011e8    0x00f52223    sw	a5, 4(a0)                                                                    M_write: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+0x800011b4    0x00078067    jr	a5                         [CALL] PRE: ioe_read, DST: __am_input_keybrd                                                                            
+0x80001228    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000122c    0x0607a783    lw	a5, 0x60(a5)                                                                                                                                       
+0x80001230    0x00008737    lui	a4, 8                                                                                                                                             
+0x80001234    0x00e7f6b3    and	a3, a5, a4                                                                                                                                        
+0x80001238    0x00068c63    beqz	a3, 0x80001250                                                                                                                                   
+0x80001250    0x00050023    sb	zero, 0(a0)                                                                  M_write: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
                       
-0x800011ec    0x00008067    ret                           [RET] PRE: __am_timer_uptime, DST: rtc_test                                                                             
-0x80000040    0x00042503    lw	a0, 0(s0)                                                                    M_read: [ADDR]0x8009cfd0, [DATA]0x01dfc641 (31442497)
-                
-0x80000044    0x00442583    lw	a1, 4(s0)                                                                    M_read: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+0x80001254    0x00f52223    sw	a5, 4(a0)                                                                    M_write: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                      
+0x80001258    0x00008067    ret                           [RET] PRE: __am_input_keybrd, DST: keyboard_test                                                                        
+0x80000eac    0x00412603    lw	a2, 4(sp)                                                                    M_read: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
                        
-0x80000048    0x000f4637    lui	a2, 0xf4                                                                                                                                          
-0x8000004c    0x24060613    addi	a2, a2, 0x240                                                                                                                                    
-0x80000050    0x00000693    li	a3, 0                                                                                                                                              
-0x80000054    0x569010ef    jal	0x80001dbc                [CALL] PRE: rtc_test, DST: __udivdi3                                                                                    
-0x80001dbc    0x00000713    li	a4, 0                                                                                                                                              
-0x80001dc0    0xbf5ff06f    j	0x800019b4                  [CALL] PRE: __udivdi3, DST: __udivmoddi4                                                                                
-0x800019b4    0xfe010113    addi	sp, sp, -0x20                                                                                                                                    
-0x800019b8    0x00912a23    sw	s1, 0x14(sp)                                                                 M_write: [ADDR]0x8009cfa4, [DATA]0x00000000 (0)
-                      
-0x800019bc    0x00112e23    sw	ra, 0x1c(sp)                                                                 M_write: [ADDR]0x8009cfac, [DATA]0x80000058 (-2147483560)
-            
-0x800019c0    0x00812c23    sw	s0, 0x18(sp)                                                                 M_write: [ADDR]0x8009cfa8, [DATA]0x8009cfd0 (-2146840624)
-            
-0x800019c4    0x00e12223    sw	a4, 4(sp)                                                                    M_write: [ADDR]0x8009cf94, [DATA]0x00000000 (0)
-                      
-0x800019c8    0x00050313    mv	t1, a0                                                                                                                                             
-0x800019cc    0x00060493    mv	s1, a2                                                                                                                                             
-0x800019d0    0x04059663    bnez	a1, 0x80001a1c                                                                                                                                   
-0x800019d4    0x20069463    bnez	a3, 0x80001bdc                                                                                                                                   
-0x800019d8    0x00070413    mv	s0, a4                                                                                                                                             
-0x800019dc    0x00070e63    beqz	a4, 0x800019f8                                                                                                                                   
-0x800019f8    0x00048593    mv	a1, s1                                                                                                                                             
-0x800019fc    0x00030513    mv	a0, t1                                                                                                                                             
-0x80001a00    0xa21ff0ef    jal	0x80001420                [CALL] PRE: __udivmoddi4, DST: __divsi3                                                                                 
-0x80001420    0x00058613    mv	a2, a1                                                                                                                                             
-0x80001424    0x00050593    mv	a1, a0                                                                                                                                             
-0x80001428    0xfff00513    li	a0, -1                                                                                                                                             
-0x8000142c    0x02060c63    beqz	a2, 0x80001464                                                                                                                                   
-0x80001430    0x00100693    li	a3, 1                                                                                                                                              
-0x80001434    0x00b67a63    bgeu	a2, a1, 0x80001448                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001438    0x00c05863    blez	a2, 0x80001448                                                                                                                                   
-0x8000143c    0x00161613    slli	a2, a2, 1                                                                                                                                        
-0x80001440    0x00169693    slli	a3, a3, 1                                                                                                                                        
-0x80001444    0xfeb66ae3    bltu	a2, a1, 0x80001438                                                                                                                               
-0x80001448    0x00000513    li	a0, 0                                                                                                                                              
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x8000144c    0x00c5e663    bltu	a1, a2, 0x80001458                                                                                                                               
-0x80001450    0x40c585b3    sub	a1, a1, a2                                                                                                                                        
-0x80001454    0x00d56533    or	a0, a0, a3                                                                                                                                         
-0x80001458    0x0016d693    srli	a3, a3, 1                                                                                                                                        
-0x8000145c    0x00165613    srli	a2, a2, 1                                                                                                                                        
-0x80001460    0xfe0696e3    bnez	a3, 0x8000144c                                                                                                                                   
-0x80001464    0x00008067    ret                           [RET] PRE: __divsi3, DST: __udivmoddi4                                                                                  
-0x80001a04    0x00000593    li	a1, 0                                                                                                                                              
-0x80001a08    0x01c12083    lw	ra, 0x1c(sp)                                                                 M_read: [ADDR]0x8009cfac, [DATA]0x80000058 (-2147483560)
-             
-0x80001a0c    0x01812403    lw	s0, 0x18(sp)                                                                 M_read: [ADDR]0x8009cfa8, [DATA]0x8009cfd0 (-2146840624)
-             
-0x80001a10    0x01412483    lw	s1, 0x14(sp)                                                                 M_read: [ADDR]0x8009cfa4, [DATA]0x00000000 (0)
+0x80000eb0    0x00014703    lbu	a4, 0(sp)                                                                   M_read: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
                        
-0x80001a14    0x02010113    addi	sp, sp, 0x20                                                                                                                                     
-0x80001a18    0x00008067    ret                           [RET] PRE: __udivmoddi4, DST: rtc_test                                                                                  
-0x80000058    0xfc95eee3    bltu	a1, s1, 0x80000034                                                                                                                               
-0x8000005c    0x00b49663    bne	s1, a1, 0x80000068                                                                                                                                
-0x80000060    0x00412783    lw	a5, 4(sp)                                                                    M_read: [ADDR]0x8009cfb4, [DATA]0x00000020 (32)
-                      
-0x80000064    0xfcf568e3    bltu	a0, a5, 0x80000034                                                                                                                               
-0x80000034    0x00040593    mv	a1, s0                                                                                                                                             
-0x80000038    0x00600513    li	a0, 6                                                                                                                                              
-0x8000003c    0x160010ef    jal	0x8000119c                [CALL] PRE: rtc_test, DST: ioe_read                                                                                     
+0x80000eb4    0x00001517    auipc	a0, 1                                                                                                                                           
+0x80000eb8    0x49c50513    addi	a0, a0, 0x49c                                                                                                                                    
+0x80000ebc    0x00261793    slli	a5, a2, 2                                                                                                                                        
+0x80000ec0    0x00f487b3    add	a5, s1, a5                                                                                                                                        
+0x80000ec4    0xfc0610e3    bnez	a2, 0x80000e84                                                                                                                                   
+0x80000ec8    0xf6dff06f    j	0x80000e34                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000e34    0x0ff00413    li	s0, 0xff                                                                                                                                           
+0x80000e38    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e3c    0x0d978793    addi	a5, a5, 0xd9                                                                                                                                     
+0x80000e40    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f11, [DATA]0xd8000000 (-671088640)
+              
+0x80000e44    0x00079e63    bnez	a5, 0x80000e60                                                                                                                                   
+0x80000e48    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e4c    0x0c878793    addi	a5, a5, 0xc8                                                                                                                                     
+0x80000e50    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f10, [DATA]0x00000001 (1)
+                       
+0x80000e54    0xfe0782e3    beqz	a5, 0x80000e38                                                                                                                                   
+0x80000e58    0x0480006f    j	0x80000ea0                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000ea0    0x00800513    li	a0, 8                                                                                                                                              
+0x80000ea4    0x00010593    mv	a1, sp                                                                                                                                             
+0x80000ea8    0x2f4000ef    jal	0x8000119c                [CALL] PRE: keyboard_test, DST: ioe_read                                                                                
 0x8000119c    0x00251513    slli	a0, a0, 2                                                                                                                                        
 0x800011a0    0x00010797    auipc	a5, 0x10                                                                                                                                        
 0x800011a4    0x93478793    addi	a5, a5, -0x6cc                                                                                                                                   
 0x800011a8    0x00a787b3    add	a5, a5, a0                                                                                                                                        
-0x800011ac    0x0007a783    lw	a5, 0(a5)                                                                    M_read: [ADDR]0x80010aec, [DATA]0x800011d8 (-2147479080)
+0x800011ac    0x0007a783    lw	a5, 0(a5)                                                                    M_read: [ADDR]0x80010af4, [DATA]0x80001228 (-2147479000)
              
 0x800011b0    0x00058513    mv	a0, a1                                                                                                                                             
-0x800011b4    0x00078067    jr	a5                         [CALL] PRE: ioe_read, DST: __am_timer_uptime                                                                            
-0x800011d8    0x100007b7    lui	a5, 0x10000                                                                                                                                       
-0x800011dc    0x0547a703    lw	a4, 0x54(a5)                                                                                                                                       
-0x800011e0    0x0587a783    lw	a5, 0x58(a5)                                                                                                                                       
-0x800011e4    0x00e52023    sw	a4, 0(a0)                                                                    M_write: [ADDR]0x8009cfd0, [DATA]0x01dfc6b9 (31442617)
-               
-0x800011e8    0x00f52223    sw	a5, 4(a0)                                                                    M_write: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+0x800011b4    0x00078067    jr	a5                         [CALL] PRE: ioe_read, DST: __am_input_keybrd                                                                            
+0x80001228    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000122c    0x0607a783    lw	a5, 0x60(a5)                                                                                                                                       
+0x80001230    0x00008737    lui	a4, 8                                                                                                                                             
+0x80001234    0x00e7f6b3    and	a3, a5, a4                                                                                                                                        
+0x80001238    0x00068c63    beqz	a3, 0x80001250                                                                                                                                   
+0x80001250    0x00050023    sb	zero, 0(a0)                                                                  M_write: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
                       
-0x800011ec    0x00008067    ret                           [RET] PRE: __am_timer_uptime, DST: rtc_test                                                                             
+0x80001254    0x00f52223    sw	a5, 4(a0)                                                                    M_write: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                      
+0x80001258    0x00008067    ret                           [RET] PRE: __am_input_keybrd, DST: keyboard_test                                                                        
+0x80000eac    0x00412603    lw	a2, 4(sp)                                                                    M_read: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                       
+0x80000eb0    0x00014703    lbu	a4, 0(sp)                                                                   M_read: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+                       
+0x80000eb4    0x00001517    auipc	a0, 1                                                                                                                                           
+0x80000eb8    0x49c50513    addi	a0, a0, 0x49c                                                                                                                                    
+0x80000ebc    0x00261793    slli	a5, a2, 2                                                                                                                                        
+0x80000ec0    0x00f487b3    add	a5, s1, a5                                                                                                                                        
+0x80000ec4    0xfc0610e3    bnez	a2, 0x80000e84                                                                                                                                   
+0x80000ec8    0xf6dff06f    j	0x80000e34                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000e34    0x0ff00413    li	s0, 0xff                                                                                                                                           
+0x80000e38    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e3c    0x0d978793    addi	a5, a5, 0xd9                                                                                                                                     
+0x80000e40    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f11, [DATA]0xd8000000 (-671088640)
+              
+0x80000e44    0x00079e63    bnez	a5, 0x80000e60                                                                                                                                   
+0x80000e48    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e4c    0x0c878793    addi	a5, a5, 0xc8                                                                                                                                     
+0x80000e50    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f10, [DATA]0x00000001 (1)
+                       
+0x80000e54    0xfe0782e3    beqz	a5, 0x80000e38                                                                                                                                   
+0x80000e58    0x0480006f    j	0x80000ea0                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000ea0    0x00800513    li	a0, 8                                                                                                                                              
+0x80000ea4    0x00010593    mv	a1, sp                                                                                                                                             
+0x80000ea8    0x2f4000ef    jal	0x8000119c                [CALL] PRE: keyboard_test, DST: ioe_read                                                                                
+0x8000119c    0x00251513    slli	a0, a0, 2                                                                                                                                        
+0x800011a0    0x00010797    auipc	a5, 0x10                                                                                                                                        
+0x800011a4    0x93478793    addi	a5, a5, -0x6cc                                                                                                                                   
+0x800011a8    0x00a787b3    add	a5, a5, a0                                                                                                                                        
+0x800011ac    0x0007a783    lw	a5, 0(a5)                                                                    M_read: [ADDR]0x80010af4, [DATA]0x80001228 (-2147479000)
+             
+0x800011b0    0x00058513    mv	a0, a1                                                                                                                                             
+0x800011b4    0x00078067    jr	a5                         [CALL] PRE: ioe_read, DST: __am_input_keybrd                                                                            
+0x80001228    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000122c    0x0607a783    lw	a5, 0x60(a5)                                                                                                                                       
+0x80001230    0x00008737    lui	a4, 8                                                                                                                                             
+0x80001234    0x00e7f6b3    and	a3, a5, a4                                                                                                                                        
+0x80001238    0x00068c63    beqz	a3, 0x80001250                                                                                                                                   
+0x80001250    0x00050023    sb	zero, 0(a0)                                                                  M_write: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+                      
+0x80001254    0x00f52223    sw	a5, 4(a0)                                                                    M_write: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                      
+0x80001258    0x00008067    ret                           [RET] PRE: __am_input_keybrd, DST: keyboard_test                                                                        
+0x80000eac    0x00412603    lw	a2, 4(sp)                                                                    M_read: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                       
+0x80000eb0    0x00014703    lbu	a4, 0(sp)                                                                   M_read: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+                       
+0x80000eb4    0x00001517    auipc	a0, 1                                                                                                                                           
+0x80000eb8    0x49c50513    addi	a0, a0, 0x49c                                                                                                                                    
+0x80000ebc    0x00261793    slli	a5, a2, 2                                                                                                                                        
+0x80000ec0    0x00f487b3    add	a5, s1, a5                                                                                                                                        
+0x80000ec4    0xfc0610e3    bnez	a2, 0x80000e84                                                                                                                                   
+0x80000ec8    0xf6dff06f    j	0x80000e34                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000e34    0x0ff00413    li	s0, 0xff                                                                                                                                           
+0x80000e38    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e3c    0x0d978793    addi	a5, a5, 0xd9                                                                                                                                     
+0x80000e40    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f11, [DATA]0xd8000000 (-671088640)
+              
+0x80000e44    0x00079e63    bnez	a5, 0x80000e60                                                                                                                                   
+0x80000e48    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e4c    0x0c878793    addi	a5, a5, 0xc8                                                                                                                                     
+0x80000e50    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f10, [DATA]0x00000001 (1)
+                       
+0x80000e54    0xfe0782e3    beqz	a5, 0x80000e38                                                                                                                                   
+0x80000e58    0x0480006f    j	0x80000ea0                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000ea0    0x00800513    li	a0, 8                                                                                                                                              
+0x80000ea4    0x00010593    mv	a1, sp                                                                                                                                             
+0x80000ea8    0x2f4000ef    jal	0x8000119c                [CALL] PRE: keyboard_test, DST: ioe_read                                                                                
+0x8000119c    0x00251513    slli	a0, a0, 2                                                                                                                                        
+0x800011a0    0x00010797    auipc	a5, 0x10                                                                                                                                        
+0x800011a4    0x93478793    addi	a5, a5, -0x6cc                                                                                                                                   
+0x800011a8    0x00a787b3    add	a5, a5, a0                                                                                                                                        
+0x800011ac    0x0007a783    lw	a5, 0(a5)                                                                    M_read: [ADDR]0x80010af4, [DATA]0x80001228 (-2147479000)
+             
+0x800011b0    0x00058513    mv	a0, a1                                                                                                                                             
+0x800011b4    0x00078067    jr	a5                         [CALL] PRE: ioe_read, DST: __am_input_keybrd                                                                            
+0x80001228    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000122c    0x0607a783    lw	a5, 0x60(a5)                                                                                                                                       
+0x80001230    0x00008737    lui	a4, 8                                                                                                                                             
+0x80001234    0x00e7f6b3    and	a3, a5, a4                                                                                                                                        
+0x80001238    0x00068c63    beqz	a3, 0x80001250                                                                                                                                   
+0x80001250    0x00050023    sb	zero, 0(a0)                                                                  M_write: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+                      
+0x80001254    0x00f52223    sw	a5, 4(a0)                                                                    M_write: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                      
+0x80001258    0x00008067    ret                           [RET] PRE: __am_input_keybrd, DST: keyboard_test                                                                        
+0x80000eac    0x00412603    lw	a2, 4(sp)                                                                    M_read: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                       
+0x80000eb0    0x00014703    lbu	a4, 0(sp)                                                                   M_read: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+                       
+0x80000eb4    0x00001517    auipc	a0, 1                                                                                                                                           
+0x80000eb8    0x49c50513    addi	a0, a0, 0x49c                                                                                                                                    
+0x80000ebc    0x00261793    slli	a5, a2, 2                                                                                                                                        
+0x80000ec0    0x00f487b3    add	a5, s1, a5                                                                                                                                        
+0x80000ec4    0xfc0610e3    bnez	a2, 0x80000e84                                                                                                                                   
+0x80000ec8    0xf6dff06f    j	0x80000e34                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000e34    0x0ff00413    li	s0, 0xff                                                                                                                                           
+0x80000e38    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e3c    0x0d978793    addi	a5, a5, 0xd9                                                                                                                                     
+0x80000e40    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f11, [DATA]0xd8000000 (-671088640)
+              
+0x80000e44    0x00079e63    bnez	a5, 0x80000e60                                                                                                                                   
+0x80000e48    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e4c    0x0c878793    addi	a5, a5, 0xc8                                                                                                                                     
+0x80000e50    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f10, [DATA]0x00000001 (1)
+                       
+0x80000e54    0xfe0782e3    beqz	a5, 0x80000e38                                                                                                                                   
+0x80000e58    0x0480006f    j	0x80000ea0                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000ea0    0x00800513    li	a0, 8                                                                                                                                              
+0x80000ea4    0x00010593    mv	a1, sp                                                                                                                                             
+0x80000ea8    0x2f4000ef    jal	0x8000119c                [CALL] PRE: keyboard_test, DST: ioe_read                                                                                
+0x8000119c    0x00251513    slli	a0, a0, 2                                                                                                                                        
+0x800011a0    0x00010797    auipc	a5, 0x10                                                                                                                                        
+0x800011a4    0x93478793    addi	a5, a5, -0x6cc                                                                                                                                   
+0x800011a8    0x00a787b3    add	a5, a5, a0                                                                                                                                        
+0x800011ac    0x0007a783    lw	a5, 0(a5)                                                                    M_read: [ADDR]0x80010af4, [DATA]0x80001228 (-2147479000)
+             
+0x800011b0    0x00058513    mv	a0, a1                                                                                                                                             
+0x800011b4    0x00078067    jr	a5                         [CALL] PRE: ioe_read, DST: __am_input_keybrd                                                                            
+0x80001228    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000122c    0x0607a783    lw	a5, 0x60(a5)                                                                                                                                       
+0x80001230    0x00008737    lui	a4, 8                                                                                                                                             
+0x80001234    0x00e7f6b3    and	a3, a5, a4                                                                                                                                        
+0x80001238    0x00068c63    beqz	a3, 0x80001250                                                                                                                                   
+0x80001250    0x00050023    sb	zero, 0(a0)                                                                  M_write: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+                      
+0x80001254    0x00f52223    sw	a5, 4(a0)                                                                    M_write: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                      
+0x80001258    0x00008067    ret                           [RET] PRE: __am_input_keybrd, DST: keyboard_test                                                                        
+0x80000eac    0x00412603    lw	a2, 4(sp)                                                                    M_read: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                       
+0x80000eb0    0x00014703    lbu	a4, 0(sp)                                                                   M_read: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+                       
+0x80000eb4    0x00001517    auipc	a0, 1                                                                                                                                           
+0x80000eb8    0x49c50513    addi	a0, a0, 0x49c                                                                                                                                    
+0x80000ebc    0x00261793    slli	a5, a2, 2                                                                                                                                        
+0x80000ec0    0x00f487b3    add	a5, s1, a5                                                                                                                                        
+0x80000ec4    0xfc0610e3    bnez	a2, 0x80000e84                                                                                                                                   
+0x80000ec8    0xf6dff06f    j	0x80000e34                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000e34    0x0ff00413    li	s0, 0xff                                                                                                                                           
+0x80000e38    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e3c    0x0d978793    addi	a5, a5, 0xd9                                                                                                                                     
+0x80000e40    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f11, [DATA]0xd8000000 (-671088640)
+              
+0x80000e44    0x00079e63    bnez	a5, 0x80000e60                                                                                                                                   
+0x80000e48    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e4c    0x0c878793    addi	a5, a5, 0xc8                                                                                                                                     
+0x80000e50    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f10, [DATA]0x00000001 (1)
+                       
+0x80000e54    0xfe0782e3    beqz	a5, 0x80000e38                                                                                                                                   
+0x80000e58    0x0480006f    j	0x80000ea0                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000ea0    0x00800513    li	a0, 8                                                                                                                                              
+0x80000ea4    0x00010593    mv	a1, sp                                                                                                                                             
+0x80000ea8    0x2f4000ef    jal	0x8000119c                [CALL] PRE: keyboard_test, DST: ioe_read                                                                                
+0x8000119c    0x00251513    slli	a0, a0, 2                                                                                                                                        
+0x800011a0    0x00010797    auipc	a5, 0x10                                                                                                                                        
+0x800011a4    0x93478793    addi	a5, a5, -0x6cc                                                                                                                                   
+0x800011a8    0x00a787b3    add	a5, a5, a0                                                                                                                                        
+0x800011ac    0x0007a783    lw	a5, 0(a5)                                                                    M_read: [ADDR]0x80010af4, [DATA]0x80001228 (-2147479000)
+             
+0x800011b0    0x00058513    mv	a0, a1                                                                                                                                             
+0x800011b4    0x00078067    jr	a5                         [CALL] PRE: ioe_read, DST: __am_input_keybrd                                                                            
+0x80001228    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000122c    0x0607a783    lw	a5, 0x60(a5)                                                                                                                                       
+0x80001230    0x00008737    lui	a4, 8                                                                                                                                             
+0x80001234    0x00e7f6b3    and	a3, a5, a4                                                                                                                                        
+0x80001238    0x00068c63    beqz	a3, 0x80001250                                                                                                                                   
+0x80001250    0x00050023    sb	zero, 0(a0)                                                                  M_write: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+                      
+0x80001254    0x00f52223    sw	a5, 4(a0)                                                                    M_write: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                      
+0x80001258    0x00008067    ret                           [RET] PRE: __am_input_keybrd, DST: keyboard_test                                                                        
+0x80000eac    0x00412603    lw	a2, 4(sp)                                                                    M_read: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                       
+0x80000eb0    0x00014703    lbu	a4, 0(sp)                                                                   M_read: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+                       
+0x80000eb4    0x00001517    auipc	a0, 1                                                                                                                                           
+0x80000eb8    0x49c50513    addi	a0, a0, 0x49c                                                                                                                                    
+0x80000ebc    0x00261793    slli	a5, a2, 2                                                                                                                                        
+0x80000ec0    0x00f487b3    add	a5, s1, a5                                                                                                                                        
+0x80000ec4    0xfc0610e3    bnez	a2, 0x80000e84                                                                                                                                   
+0x80000ec8    0xf6dff06f    j	0x80000e34                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000e34    0x0ff00413    li	s0, 0xff                                                                                                                                           
+0x80000e38    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e3c    0x0d978793    addi	a5, a5, 0xd9                                                                                                                                     
+0x80000e40    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f11, [DATA]0xd8000000 (-671088640)
+              
+0x80000e44    0x00079e63    bnez	a5, 0x80000e60                                                                                                                                   
+0x80000e48    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e4c    0x0c878793    addi	a5, a5, 0xc8                                                                                                                                     
+0x80000e50    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f10, [DATA]0x00000001 (1)
+                       
+0x80000e54    0xfe0782e3    beqz	a5, 0x80000e38                                                                                                                                   
+0x80000e58    0x0480006f    j	0x80000ea0                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000ea0    0x00800513    li	a0, 8                                                                                                                                              
+0x80000ea4    0x00010593    mv	a1, sp                                                                                                                                             
+0x80000ea8    0x2f4000ef    jal	0x8000119c                [CALL] PRE: keyboard_test, DST: ioe_read                                                                                
+0x8000119c    0x00251513    slli	a0, a0, 2                                                                                                                                        
+0x800011a0    0x00010797    auipc	a5, 0x10                                                                                                                                        
+0x800011a4    0x93478793    addi	a5, a5, -0x6cc                                                                                                                                   
+0x800011a8    0x00a787b3    add	a5, a5, a0                                                                                                                                        
+0x800011ac    0x0007a783    lw	a5, 0(a5)                                                                    M_read: [ADDR]0x80010af4, [DATA]0x80001228 (-2147479000)
+             
+0x800011b0    0x00058513    mv	a0, a1                                                                                                                                             
+0x800011b4    0x00078067    jr	a5                         [CALL] PRE: ioe_read, DST: __am_input_keybrd                                                                            
+0x80001228    0x100007b7    lui	a5, 0x10000                                                                                                                                       
+0x8000122c    0x0607a783    lw	a5, 0x60(a5)                                                                                                                                       
+0x80001230    0x00008737    lui	a4, 8                                                                                                                                             
+0x80001234    0x00e7f6b3    and	a3, a5, a4                                                                                                                                        
+0x80001238    0x00068c63    beqz	a3, 0x80001250                                                                                                                                   
+0x80001250    0x00050023    sb	zero, 0(a0)                                                                  M_write: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+                      
+0x80001254    0x00f52223    sw	a5, 4(a0)                                                                    M_write: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                      
+0x80001258    0x00008067    ret                           [RET] PRE: __am_input_keybrd, DST: keyboard_test                                                                        
+0x80000eac    0x00412603    lw	a2, 4(sp)                                                                    M_read: [ADDR]0x8009cfd8, [DATA]0x00000000 (0)
+                       
+0x80000eb0    0x00014703    lbu	a4, 0(sp)                                                                   M_read: [ADDR]0x8009cfd4, [DATA]0x00000000 (0)
+                       
+0x80000eb4    0x00001517    auipc	a0, 1                                                                                                                                           
+0x80000eb8    0x49c50513    addi	a0, a0, 0x49c                                                                                                                                    
+0x80000ebc    0x00261793    slli	a5, a2, 2                                                                                                                                        
+0x80000ec0    0x00f487b3    add	a5, s1, a5                                                                                                                                        
+0x80000ec4    0xfc0610e3    bnez	a2, 0x80000e84                                                                                                                                   
+0x80000ec8    0xf6dff06f    j	0x80000e34                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000e34    0x0ff00413    li	s0, 0xff                                                                                                                                           
+0x80000e38    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e3c    0x0d978793    addi	a5, a5, 0xd9                                                                                                                                     
+0x80000e40    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f11, [DATA]0xd8000000 (-671088640)
+              
+0x80000e44    0x00079e63    bnez	a5, 0x80000e60                                                                                                                                   
+0x80000e48    0x00094797    auipc	a5, 0x94                                                                                                                                        
+0x80000e4c    0x0c878793    addi	a5, a5, 0xc8                                                                                                                                     
+0x80000e50    0x0007c783    lbu	a5, 0(a5)                                                                   M_read: [ADDR]0x80094f10, [DATA]0x00000001 (1)
+                       
+0x80000e54    0xfe0782e3    beqz	a5, 0x80000e38                                                                                                                                   
+0x80000e58    0x0480006f    j	0x80000ea0                  [CALL] PRE: keyboard_test, DST: __am_timer_config                                                                       
+0x80000ea0    0x00800513    li	a0, 8                                                                                                                                              
+0x80000ea4    0x00010593    mv	a1, sp                                                                                                                                             
+0x80000ea8    0x2f4000ef    jal	0x8000119c                [CALL] PRE: keyboard_test, DST: ioe_read                                                                                
+0x8000119c    0x00251513    slli	a0, a0, 2                                                                                                                                        
+0x800011a0    0x00010797    auipc	a5, 0x10                                                                                                                                        
+0x800011a4    0x93478793    addi	a5, a5, -0x6cc                                                                                                                                   
