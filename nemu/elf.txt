@@ -10,7 +10,7 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x80000000
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          13496 (bytes into file)
+  Start of section headers:          7520 (bytes into file)
   Flags:                             0x0
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
@@ -22,16 +22,16 @@ ELF Header:
 Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
-  [ 1] .text             PROGBITS        80000000 001000 001214 00  AX  0   0  4
-  [ 2] .rodata           PROGBITS        80001214 002214 0001dd 00   A  0   0  4
-  [ 3] .data             PROGBITS        800013f4 0023f4 0004b0 00  WA  0   0  4
-  [ 4] .sdata.next       PROGBITS        800018a4 0028a4 000004 00  WA  0   0  4
-  [ 5] .bss              NOBITS          800018a8 0028a8 00ac18 00  WA  0   0  4
-  [ 6] .comment          PROGBITS        00000000 0028a8 00002b 01  MS  0   0  1
-  [ 7] .riscv.attributes RISCV_ATTRIBUTE 00000000 0028d3 00001f 00      0   0  1
-  [ 8] .symtab           SYMTAB          00000000 0028f4 000840 10      9  74  4
-  [ 9] .strtab           STRTAB          00000000 003134 000329 00      0   0  1
-  [10] .shstrtab         STRTAB          00000000 00345d 00005b 00      0   0  1
+  [ 1] .text             PROGBITS        80000000 001000 00064c 00  AX  0   0  8
+  [ 2] .rodata           PROGBITS        8000064c 00164c 000151 00   A  0   0  4
+  [ 3] .data             PROGBITS        800007a0 0017a0 000010 00  WA  0   0  4
+  [ 4] .sdata.current    PROGBITS        800007b0 0017b0 000004 00  WA  0   0  4
+  [ 5] .bss              NOBITS          800007b4 0017b4 018004 00  WA  0   0  4
+  [ 6] .comment          PROGBITS        00000000 0017b4 00002b 01  MS  0   0  1
+  [ 7] .riscv.attributes RISCV_ATTRIBUTE 00000000 0017df 000023 00      0   0  1
+  [ 8] .symtab           SYMTAB          00000000 001804 0003c0 10      9  36  4
+  [ 9] .strtab           STRTAB          00000000 001bc4 00013b 00      0   0  1
+  [10] .shstrtab         STRTAB          00000000 001cff 00005e 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -42,15 +42,15 @@ There are no section groups in this file.
 
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  RISCV_ATTRIBUT 0x0028d3 0x00000000 0x00000000 0x0001f 0x00000 R   0x1
-  LOAD           0x001000 0x80000000 0x80000000 0x013f1 0x013f1 R E 0x1000
-  LOAD           0x0023f4 0x800013f4 0x800013f4 0x004b4 0x0b0cc RW  0x1000
+  RISCV_ATTRIBUT 0x0017df 0x00000000 0x00000000 0x00023 0x00000 R   0x1
+  LOAD           0x001000 0x80000000 0x80000000 0x0079d 0x0079d R E 0x1000
+  LOAD           0x0017a0 0x800007a0 0x800007a0 0x00014 0x18018 RW  0x1000
 
  Section to Segment mapping:
   Segment Sections...
    00     .riscv.attributes 
    01     .text .rodata 
-   02     .data .sdata.next .bss 
+   02     .data .sdata.current .bss 
 
 There is no dynamic section in this file.
 
@@ -58,142 +58,72 @@ There are no relocations in this file.
 
 The decoding of unwind sections for machine type RISC-V is not currently supported.
 
-Symbol table '.symtab' contains 132 entries:
+Symbol table '.symtab' contains 60 entries:
    Num:    Value  Size Type    Bind   Vis      Ndx Name
      0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND 
      1: 80000000     0 SECTION LOCAL  DEFAULT    1 .text
-     2: 80001214     0 SECTION LOCAL  DEFAULT    2 .rodata
-     3: 800013f4     0 SECTION LOCAL  DEFAULT    3 .data
-     4: 800018a4     0 SECTION LOCAL  DEFAULT    4 .sdata.next
-     5: 800018a8     0 SECTION LOCAL  DEFAULT    5 .bss
+     2: 8000064c     0 SECTION LOCAL  DEFAULT    2 .rodata
+     3: 800007a0     0 SECTION LOCAL  DEFAULT    3 .data
+     4: 800007b0     0 SECTION LOCAL  DEFAULT    4 .sdata.current
+     5: 800007b4     0 SECTION LOCAL  DEFAULT    5 .bss
      6: 00000000     0 SECTION LOCAL  DEFAULT    6 .comment
      7: 00000000     0 SECTION LOCAL  DEFAULT    7 .riscv.attributes
      8: 00000000     0 FILE    LOCAL  DEFAULT  ABS start.o
      9: 80000000     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    10: 00000000     0 FILE    LOCAL  DEFAULT  ABS game.c
-    11: 80000010     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    12: 800000dc     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    13: 800001a8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    14: 800003a0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    15: 80000470     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    16: 8000067c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    17: 8000c0a8   512 OBJECT  LOCAL  DEFAULT    5 x.2
-    18: 8000c2a8   512 OBJECT  LOCAL  DEFAULT    5 y.1
-    19: 8000c4b0     4 OBJECT  LOCAL  DEFAULT    5 n.0
-    20: 00000000     0 FILE    LOCAL  DEFAULT  ABS trm.c
-    21: 80000860     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    22: 8000086c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    23: 80000878     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    24: 80001330    64 OBJECT  LOCAL  DEFAULT    2 mainargs
-    25: 00000000     0 FILE    LOCAL  DEFAULT  ABS ioe.c
-    26: 80000898    16 FUNC    LOCAL  DEFAULT    1 __am_timer_config
-    27: 80000898     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    28: 800008a8    12 FUNC    LOCAL  DEFAULT    1 __am_input_config
-    29: 800008a8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    30: 800008b4     8 FUNC    LOCAL  DEFAULT    1 __am_uart_config
-    31: 800008b4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    32: 800008bc     8 FUNC    LOCAL  DEFAULT    1 __am_net_config
-    33: 800008bc     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    34: 800008c4   104 FUNC    LOCAL  DEFAULT    1 fail
-    35: 800008c4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    36: 8000092c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    37: 80000988     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    38: 800009a4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    39: 80001694   512 OBJECT  LOCAL  DEFAULT    3 lut
-    40: 00000000     0 FILE    LOCAL  DEFAULT  ABS timer.c
-    41: 800009c0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    42: 800009c4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    43: 800009dc     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    44: 00000000     0 FILE    LOCAL  DEFAULT  ABS input.c
-    45: 80000a14     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    46: 00000000     0 FILE    LOCAL  DEFAULT  ABS gpu.c
-    47: 80000a48     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    48: 80000a4c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    49: 80000a8c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    50: 80000b4c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    51: 00000000     0 FILE    LOCAL  DEFAULT  ABS audio.c
-    52: 80000b58     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    53: 80000b5c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    54: 80000b64     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    55: 80000b68     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    56: 80000b70     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    57: 00000000     0 FILE    LOCAL  DEFAULT  ABS disk.c
-    58: 80000b74     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    59: 80000b7c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    60: 80000b80     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    61: 00000000     0 FILE    LOCAL  DEFAULT  ABS stdio.c
-    62: 80000b84   116 FUNC    LOCAL  DEFAULT    1 number_to_str.part.0
-    63: 80000b84     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    64: 80000bf8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    65: 00000000     0 FILE    LOCAL  DEFAULT  ABS int64.c
-    66: 80000da8     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    67: 800010cc     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    68: 800010d4     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    69: 8000116c     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    70: 00000000     0 FILE    LOCAL  DEFAULT  ABS stdlib.c
-    71: 800011e0     0 NOTYPE  LOCAL  DEFAULT    1 $x
-    72: 800018a4     4 OBJECT  LOCAL  DEFAULT    4 next
-    73: 00000000     0 FILE    LOCAL  DEFAULT  ABS font.c
-    74: 800018a8   512 OBJECT  GLOBAL HIDDEN     5 blank
-    75: 80000bf8   432 FUNC    GLOBAL HIDDEN     1 printf
-    76: 80000878    32 FUNC    GLOBAL HIDDEN     1 _trm_init
-    77: 80015000     0 NOTYPE  GLOBAL DEFAULT    5 _stack_pointer
-    78: 80000b4c    12 FUNC    GLOBAL HIDDEN     1 __am_gpu_status
-    79: 80001214     0 NOTYPE  GLOBAL DEFAULT    1 _etext
-    80: 800014f4   416 OBJECT  GLOBAL HIDDEN     3 font
-    81: 80000000     0 NOTYPE  GLOBAL DEFAULT  ABS _pmem_start
-    82: 80000b68     8 FUNC    GLOBAL HIDDEN     1 __am_audio_status
-    83: 80000b58     4 FUNC    GLOBAL HIDDEN     1 __am_audio_init
-    84: 800009a4    28 FUNC    GLOBAL HIDDEN     1 ioe_write
-    85: 800018a8     0 NOTYPE  GLOBAL DEFAULT    5 _bss_start
-    86: 800018a4     0 NOTYPE  GLOBAL DEFAULT    3 edata
-    87: 80000988    28 FUNC    GLOBAL HIDDEN     1 ioe_read
-    88: 8000c4b4     4 OBJECT  GLOBAL HIDDEN     5 screen_h
-    89: 80000da8   804 FUNC    GLOBAL HIDDEN     1 __udivmoddi4
-    90: 80000a4c    64 FUNC    GLOBAL HIDDEN     1 __am_gpu_config
-    91: 80001894    16 OBJECT  GLOBAL HIDDEN     3 types
-    92: 80000a14    52 FUNC    GLOBAL HIDDEN     1 __am_input_keybrd
-    93: 800010cc     8 FUNC    GLOBAL HIDDEN     1 __udivdi3
-    94: 800024a8 39936 OBJECT  GLOBAL HIDDEN     5 texture
-    95: 80000860    12 FUNC    GLOBAL HIDDEN     1 putch
-    96: 80000b80     4 FUNC    GLOBAL HIDDEN     1 __am_disk_blkio
-    97: 80015000     0 NOTYPE  GLOBAL DEFAULT    5 _heap_start
-    98: 8000d000     0 NOTYPE  GLOBAL DEFAULT    5 _stack_top
-    99: 8000c4ac     4 OBJECT  GLOBAL HIDDEN     5 miss
-   100: 80015000     0 NOTYPE  GLOBAL DEFAULT    5 end
-   101: 80000a8c   192 FUNC    GLOBAL HIDDEN     1 __am_gpu_fbdraw
-   102: 800009dc    56 FUNC    GLOBAL HIDDEN     1 __am_timer_rtc
-   103: 8000c4bc     4 OBJECT  GLOBAL HIDDEN     5 wrong
-   104: 800010d4   152 FUNC    GLOBAL HIDDEN     1 __clzsi2
-   105: 80001214     0 NOTYPE  GLOBAL DEFAULT    1 etext
-   106: 80000b5c     8 FUNC    GLOBAL HIDDEN     1 __am_audio_config
-   107: 80000000    16 FUNC    GLOBAL DEFAULT    1 _start
-   108: 80000b7c     4 FUNC    GLOBAL HIDDEN     1 __am_disk_status
-   109: 800011e0    52 FUNC    GLOBAL HIDDEN     1 rand
-   110: 00000000     0 NOTYPE  GLOBAL DEFAULT  ABS _entry_offset
-   111: 80001aa8  2560 OBJECT  GLOBAL HIDDEN     5 chars
-   112: 800009c4    24 FUNC    GLOBAL HIDDEN     1 __am_timer_uptime
-   113: 800001a8   504 FUNC    GLOBAL HIDDEN     1 render
-   114: 80000a48     4 FUNC    GLOBAL HIDDEN     1 __am_gpu_init
-   115: 800009c0     4 FUNC    GLOBAL HIDDEN     1 __am_timer_init
-   116: 80000b64     4 FUNC    GLOBAL HIDDEN     1 __am_audio_ctrl
-   117: 8000067c   484 FUNC    GLOBAL HIDDEN     1 main
-   118: 800000dc   204 FUNC    GLOBAL HIDDEN     1 game_logic_update
-   119: 8000c4a8     4 OBJECT  GLOBAL HIDDEN     5 hit
-   120: 8000092c    92 FUNC    GLOBAL HIDDEN     1 ioe_init
-   121: 800013f4   256 OBJECT  GLOBAL HIDDEN     3 lut
-   122: 800018a4     0 NOTYPE  GLOBAL DEFAULT    3 _data
-   123: 80000b70     4 FUNC    GLOBAL HIDDEN     1 __am_audio_play
-   124: 8000116c   116 FUNC    GLOBAL HIDDEN     1 __ctzsi2
-   125: 8000c4b8     4 OBJECT  GLOBAL HIDDEN     5 screen_w
-   126: 800003a0   208 FUNC    GLOBAL HIDDEN     1 check_hit
-   127: 80015000     0 NOTYPE  GLOBAL DEFAULT    5 _end
-   128: 8000086c    12 FUNC    GLOBAL HIDDEN     1 halt
-   129: 80000b74     8 FUNC    GLOBAL HIDDEN     1 __am_disk_config
-   130: 80000010   204 FUNC    GLOBAL HIDDEN     1 new_char
-   131: 80000470   524 FUNC    GLOBAL HIDDEN     1 video_init
+    10: 00000000     0 FILE    LOCAL  DEFAULT  ABS yield-os.c
+    11: 80000010    52 FUNC    LOCAL  DEFAULT    1 schedule
+    12: 80000010     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    13: 800007b4 65536 OBJECT  LOCAL  DEFAULT    5 pcb
+    14: 80000044   104 FUNC    LOCAL  DEFAULT    1 f
+    15: 80000044     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    16: 800000ac     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    17: 800107b4 32768 OBJECT  LOCAL  DEFAULT    5 pcb_boot
+    18: 800007b0     4 OBJECT  LOCAL  DEFAULT    4 current
+    19: 00000000     0 FILE    LOCAL  DEFAULT  ABS trm.c
+    20: 8000019c     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    21: 800001a8     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    22: 800001b4     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    23: 800006ec    64 OBJECT  LOCAL  DEFAULT    2 mainargs
+    24: 00000000     0 FILE    LOCAL  DEFAULT  ABS cte.c
+    25: 800001d4     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    26: 80000280     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    27: 800002a0     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    28: 800002dc     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    29: 800187b4     4 OBJECT  LOCAL  DEFAULT    5 user_handler
+    30: 00000000     0 FILE    LOCAL  DEFAULT  ABS trap.o
+    31: 800002e8     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    32: 00000000     0 FILE    LOCAL  DEFAULT  ABS stdio.c
+    33: 80000428   116 FUNC    LOCAL  DEFAULT    1 number_to_str.part.0
+    34: 80000428     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    35: 8000049c     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    36: 800002dc    12 FUNC    GLOBAL HIDDEN     1 yield
+    37: 8000049c   432 FUNC    GLOBAL HIDDEN     1 printf
+    38: 800001b4    32 FUNC    GLOBAL HIDDEN     1 _trm_init
+    39: 80021000     0 NOTYPE  GLOBAL DEFAULT    5 _stack_pointer
+    40: 8000064c     0 NOTYPE  GLOBAL DEFAULT    1 _etext
+    41: 80000000     0 NOTYPE  GLOBAL DEFAULT  ABS _pmem_start
+    42: 800007b4     0 NOTYPE  GLOBAL DEFAULT    5 _bss_start
+    43: 800007b0     0 NOTYPE  GLOBAL DEFAULT    3 edata
+    44: 800007a0    16 OBJECT  GLOBAL HIDDEN     3 types
+    45: 8000019c    12 FUNC    GLOBAL HIDDEN     1 putch
+    46: 80021000     0 NOTYPE  GLOBAL DEFAULT    5 _heap_start
+    47: 80019000     0 NOTYPE  GLOBAL DEFAULT    5 _stack_top
+    48: 80021000     0 NOTYPE  GLOBAL DEFAULT    5 end
+    49: 8000064c     0 NOTYPE  GLOBAL DEFAULT    1 etext
+    50: 80000000    16 FUNC    GLOBAL DEFAULT    1 _start
+    51: 00000000     0 NOTYPE  GLOBAL DEFAULT  ABS _entry_offset
+    52: 80000280    32 FUNC    GLOBAL HIDDEN     1 cte_init
+    53: 800000ac   240 FUNC    GLOBAL HIDDEN     1 main
+    54: 800002e8     0 NOTYPE  GLOBAL DEFAULT    1 __am_asm_trap
+    55: 800007b0     0 NOTYPE  GLOBAL DEFAULT    3 _data
+    56: 80021000     0 NOTYPE  GLOBAL DEFAULT    5 _end
+    57: 800001a8    12 FUNC    GLOBAL HIDDEN     1 halt
+    58: 800002a0    60 FUNC    GLOBAL HIDDEN     1 kcontext
+    59: 800001d4   172 FUNC    GLOBAL HIDDEN     1 __am_irq_handle
 
 No version information found in this file.
 Attribute Section: riscv
 File Attributes
   Tag_RISCV_arch: "rv32i2p0_m2p0"
+  Tag_RISCV_priv_spec: 1
+  Tag_RISCV_priv_spec_minor: 11
