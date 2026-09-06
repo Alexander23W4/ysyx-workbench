@@ -16,15 +16,15 @@ void final_check(){
         i_ring_buf_logout(&ring);
     #endif
     if(Status == NPC_QUIT){
-        printf("%s", ANSI_FMT("[QUIT]\n", ANSI_FG_YELLOW));
+        printf("%s", ANSI_FMT("\n[QUIT]\n", ANSI_FG_YELLOW));
     }
     else if(top->dbg_reg[10] != 0 || Status == NPC_CRASH){   
-        printf("%s", ANSI_FMT("[HIT BAD TRAP]\n", ANSI_FG_RED));
+        printf("%s", ANSI_FMT("\n[HIT BAD TRAP]\n", ANSI_FG_RED));
 
         prt_gprs();
     }
     else{
-        printf("%s", ANSI_FMT("[HIT GOOD TRAP]\n", ANSI_FG_GREEN));
+        printf("%s", ANSI_FMT("\n[HIT GOOD TRAP]\n", ANSI_FG_GREEN));
     }
 }
 
@@ -66,6 +66,8 @@ uint32_t ram_read(uint32_t addr, int amount) {
             ram_read_last_data = result;
             return result;
             #endif
+            printf("[ram_read]: The addr 0x%08x is out of bound, which might caused by DEVICE DISABLE setting. Please Check Out!\n", addr);
+            Status = NPC_CRASH;
             ram_read_last_data = 0;
             return 0;
         }
