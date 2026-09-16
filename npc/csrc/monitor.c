@@ -1,28 +1,27 @@
 #include "/home/wang/InternalDependent_ysyx-workbench/npc/include/_All.h"
 
+// 命令行里的 .bin 路径(见 parse_args 的 case 1), 装载 MROM 时要用
+static char *image_path = NULL;
+
 void _init(int argc, char** argv){
 
-    parse_args(argc, argv);
-    
-    // malloc ram
-    init_ram();
+    // 仿真环境启动:
+    parse_args(argc, argv);  // @brief
 
-    // rst
-    reset();
+    // load_mrom(image_path);   
+    load_flash(image_path); 
 
-    // load code
-    load_memory(argv[1], ram, &img_size);
+    reset();    // 按理来说这里reset pc到 MROM, 启动 bootloader, 后续跟随状态机运行就可以了 
 
+
+    // features启动:
     init_sdb();
 
     #if TRACE_ENABLE
     init_disasm();
-    ftrace_init(argv[1]);
+    ftrace_init(image_path);
     #endif
 
-    #if DEVICE_ENABLE
-    init_device();
-    #endif
 }
 
 
@@ -52,47 +51,37 @@ void parse_args(int argc, char *argv[]) {
                 break;
             case 'b':
                 batch_mode = true;
+                break;
+            case 1:                          // ⭐ 非选项参数: AM 生成的 .bin 路径
+                image_path = optarg;         // (getopt 用了前导 '-', 非选项会以 o==1 返回)
+                break;
         }
     }
-}
+}    
 
-void init_ram(){
-    ram = (uint32_t*)malloc(sizeof(uint32_t) * RAM_SIZE);
-    assert(ram); 
-}
 
 void reset(){
-    top->rst = 1;  
-    tick();
-    top->rst = 0; 
+    // ⭐ ysyxSoC 里 CPU 的 reset 不是直接接顶层 reset, 而是:
+    //      cpu.module.reset := SynchronizerShiftReg(reset, 10) || reset
+    //    (见 ysyxSoC/src/SoC.scala, 生成出 _cpu_reset_chain_io_q | reset)
+    //    它本意是"复位释放后再多压 10 拍", 但只有 reset 是被保持的【电平】时才成立:
+    //    如果这里只拉高一个 tick, 那 10 拍后延迟链会再吐出一个单周期复位脉冲,
+    //    CPU 就会在运行途中被复位一次 —— pc 回退到 0x20000000、instr 被清 0,
+    //    之后 pc 与取回的指令彻底错位, 所有 pc 相关的值(auipc/jal 链接/跳转目标)全错。
+    //    因此复位必须保持 >= 10 拍, 让延迟链吃满, 释放时两者一起落下。
+    top->reset = 1;
+    for (int i = 0; i < 20; i++) {
+        tick();
+    }
+    top->reset = 0;
     printf("Reset Released. Starting execution...\n");
 }
 
-void load_memory(char* filename, uint32_t* M, size_t *img_size) {
-    FILE *fp = fopen(filename, "rb");
-    assert(fp);
-
-    fseek(fp, 0, SEEK_END);   
-    size_t size = ftell(fp);   
-    printf("image size: %zu\n", size); 
-    fseek(fp, 0, SEEK_SET);      
-
-    if (img_size != NULL) {
-        *img_size = size;
-    }
-    assert(*img_size <= RAM_SIZE);
-
-    size_t loaded_instr = fread(M, sizeof(uint32_t), RAM_SIZE, fp);
-    fclose(fp);
-
-    printf("--LOAD %zu INSTR (%zu BYTES) TO M[]\n", loaded_instr, size);
-}
 
 
 void end_process(){
     final_check();
 
     top->final();
-    free(ram);
     delete top;
 }

@@ -16,16 +16,20 @@ extern "C" {
 
 
     // DPI EXPORTS
-    // DPI export at vsrc/top.v:443:10
-    extern void check_ram_op(int* ram_op);
-    // DPI export at vsrc/top.v:436:10
+    // DPI export at vsrc/dpi-f.sv:54:15
+    extern void check_end(int* period_end);
+    // DPI export at vsrc/dpi-f.sv:40:15
+    extern void check_error(int* ifu_error, int* lsu_error, int* master_validation_error);
+    // DPI export at vsrc/dpi-f.sv:14:15
+    extern void debug_read_all(int* dbg_regs, int* pc, int* mstatus, int* mepc, int* mcause, int* mtvec, long long* mcycle, int* instr);
+    // DPI export at vsrc/dpi-f.sv:6:6
     extern void halt(int* endprog);
 
     // DPI IMPORTS
-    // DPI import at vsrc/top.v:458:42
-    extern unsigned int ram_read(unsigned int addr, int amount);
-    // DPI import at vsrc/top.v:463:34
-    extern void ram_write(unsigned int addr, unsigned int data, int amount);
+    // DPI import at ../ysyxSoC/perip/flash/flash.v:84:30
+    extern void flash_read(int addr, int* data);
+    // DPI import at ../ysyxSoC/build/ysyxSoCFull.v:5403:30
+    extern void mrom_read(int raddr, int* rdata);
 
 #ifdef __cplusplus
 }

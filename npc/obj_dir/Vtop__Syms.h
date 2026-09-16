@@ -15,9 +15,13 @@
 
 // INCLUDE MODULE CLASSES
 #include "Vtop___024root.h"
+#include "Vtop___024unit.h"
+#include "Vtop_ysyx_26040135_AXI4.h"
 
 // DPI TYPES for DPI Export callbacks (Internal use)
-using Vtop__Vcb_check_ram_op_t = void (*) (Vtop__Syms* __restrict vlSymsp, IData/*31:0*/ &ram_op);
+using Vtop__Vcb_check_end_t = void (*) (Vtop__Syms* __restrict vlSymsp, IData/*31:0*/ &period_end);
+using Vtop__Vcb_check_error_t = void (*) (Vtop__Syms* __restrict vlSymsp, IData/*31:0*/ &ifu_error, IData/*31:0*/ &lsu_error, IData/*31:0*/ &master_validation_error);
+using Vtop__Vcb_debug_read_all_t = void (*) (Vtop__Syms* __restrict vlSymsp, VlUnpacked<IData/*31:0*/, 32> &dbg_regs, IData/*31:0*/ &pc, IData/*31:0*/ &mstatus, IData/*31:0*/ &mepc, IData/*31:0*/ &mcause, IData/*31:0*/ &mtvec, QData/*63:0*/ &mcycle, IData/*31:0*/ &instr);
 using Vtop__Vcb_halt_t = void (*) (Vtop__Syms* __restrict vlSymsp, IData/*31:0*/ &endprog);
 
 // SYMS CLASS (contains all model state)
@@ -30,9 +34,21 @@ class Vtop__Syms final : public VerilatedSyms {
 
     // MODULE INSTANCE STATE
     Vtop___024root                 TOP;
+    Vtop___024unit                 TOP____024unit;
+    Vtop_ysyx_26040135_AXI4        TOP__ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__bus_ifu;
+    Vtop_ysyx_26040135_AXI4        TOP__ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__bus_lsu;
+    Vtop_ysyx_26040135_AXI4        TOP__ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__bus_master;
 
     // SCOPE NAMES
-    VerilatedScope __Vscope_top;
+    VerilatedScope __Vscope_ysyxSoCFull__asic__axi42apb;
+    VerilatedScope __Vscope_ysyxSoCFull__asic__axi4frag;
+    VerilatedScope __Vscope_ysyxSoCFull__asic__axi4xbar_1;
+    VerilatedScope __Vscope_ysyxSoCFull__asic__axi4yank;
+    VerilatedScope __Vscope_ysyxSoCFull__asic__axi4yank__unnamedblk1;
+    VerilatedScope __Vscope_ysyxSoCFull__asic__cpu__cpu;
+    VerilatedScope __Vscope_ysyxSoCFull__asic__lmrom;
+    VerilatedScope __Vscope_ysyxSoCFull__flash;
+    VerilatedScope __Vscope_ysyxSoCFull__flash__flash_cmd_i;
 
     // CONSTRUCTORS
     Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* modelp);

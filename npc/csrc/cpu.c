@@ -3,28 +3,28 @@
 NPC_status Status = NPC_NORM;
 
 void exec_once(){
-    // fetch
-    uint32_t pc_idx = (top->_pc - RAM_BASE) >> 2; 
-    // printf("pc: 0x%8x  ", top->_pc);
-    // printf("pc_idx: %u\n", pc_idx);
-
-    if (pc_idx >= RAM_SIZE || pc_idx < 0){
-        printf("%s", ANSI_FMT("Fetch Fault, INVALID PC.\n", ANSI_FG_RED));
-        Status = NPC_CRASH;
-    }
-
-    top->instr = ram[pc_idx];
-    if((top->instr & 0x7f) != 3){
-        ram_read_last_pc = 0;
-    }
-    // printf("Current instr: 0x%08x \n", ram[pc_idx]);
     
+    pc = cpu.pc;   // 存下这个周期的pc;
 
-    pc = top->_pc;   // 存下这个周期的pc;
-    // operation a period  
+    // 先运行到UDPC, 停下, 这样不会一开始reset之后就被卡住, 然后再运行一个周期停到FETCH, 获得新的pc值 (此时仍未旧的 instr)
+    while(!period_end){
+        tick();
+        top->check_end(&period_end);
+        top->check_error(&ifu_error, &lsu_error, &master_validation_error);
+        if(ifu_error || lsu_error || master_validation_error){
+            error_handler();
+            return;
+        }
+    }
+    if(period_end) period_end = 0;
     tick();
 
-    rep_cpu();
+    // 读取cpu的状态
+    // 注: DPI 导出函数 debug_read_all 的形参是 int*/long long*, 而 CPU_state 里存的是
+    //     uint32_t/uint64_t, C++ 下不能隐式转换, 所以统一转一下指针类型
+    top->debug_read_all((int *)cpu.gpr, (int *)&cpu.pc, (int *)&cpu.mstatus, (int *)&cpu.mepc,
+                        (int *)&cpu.mcause, (int *)&cpu.mtvec, (long long *)&cpu.mcycle, &instr);
+
 
 #if TRACE_ENABLE
     trace();
@@ -43,10 +43,6 @@ void exec_once(){
 
 #if WATCHPOINT_ENABLE
     check_wp(pc);
-#endif
-
-#if DEVICE_ENABLE
-    device_update();
 #endif
 
 
