@@ -325,3 +325,150 @@ PSRAM适中
 
     也就是说, 分两段填psram, 第一段fetch 初始 pc 在 flash, 执行 fsbl, 把ssbl 放到 psram, 跳到 psram
     psram 执行 ssbl, 把剩下的程序放到 psram.
+
+
+⭐: SDRAM
+
+如果想要进一步提升访问DRAM颗粒的效率, 就要考虑将控制器和颗粒之间的串行总线改成并行总线了. 
+例如, 型号为MT48LC16M16A2的DRAM颗粒内部结构如下图所示. 该颗粒的引脚有39位, 分别包括:
+
+CLK, CKE - 时钟信号和时钟使能信号
+CS#, WE#, CAS#, #RAS - 命令信号
+BA[1:0] - 存储体地址
+A[12:0] - 地址
+DQ[15:0] - 数据
+DQM[1:0] - 数据掩码, 下图中的命名采用DQML和DQMH
+
+与SPI协议中采用分频输出的SCK不同, 这里的时钟信号CLK通常由DRAM控制器的时钟直接驱动, 
+这类DRAM称为同步DRAM, 即SDRAM(Synchronous Dynamic Random Access Memory).
+
+
+SDR SDRAM(Single Date Rate SDRAM)
+DDR SDRAM(Double Data Rate SDRAM)  它可以分别在时钟的上升沿和下降沿传输数据 此后依次出现了DDR2, DDR3, DDR4, DDR5, 它们均通过不同技术进一步提升数据传输带宽
+
+
+矩阵(存储体)  行地址  列地址  矩阵元素  存储单元
+读出放大器(sence amplifier)(行缓冲)
+
+sence amplifier 是在选中一行之后, 读取微小的电压差, 然后放大到VDD 和 0, 然后外部再读取 sence amplifier
+读完, precharge, 把sence amplifier 的电平恢复到 VDD/2
+
+
+CS#	RAS#	CAS#	WE#	    命令名称	               命令含义
+1	X	    X	    X	    COMMAND INHIBIT	           无命令
+0	1	    1	    1	    NO OPERATION	           NOP
+0	0	    1	    1	    ACTIVE	                激活目标存储体的一行
+0	1	    0	    1	    READ	                读出目标存储体的一列
+0	1	    0	    0	    WRITE	                写入目标存储体的一列
+0	1	    1	    0	    BURST TERMINATE	        停止当前的突发传输
+0	0	    1	    0	    PRECHARGE	关          闭存储体中已激活的行(预充电)
+0	0	    0	    1	    AUTO REFRESH	        刷新
+0	0	    0	    0	    LOAD MODE REGISTER	    设置Mode寄存器
+
+
+从DRAM颗粒接收到READ命令, 到读出存储阵列中的数据并传送到DQ总线上, 一般需要花费若干周期, 这个延迟称为CAS latency(有的教材翻译成CAS潜伏期). 
+
+    ⭐: 突发传输  burst transfer      transaction   beat
+使用突发传输, 只需要发送一个READ指令, 就可以多个2n个字节
+// normal
+  1   1   1   1   1   1   1   1   1   1   1   1
+|---|---|---|---|---|---|---|---|---|---|---|---|
+  ^       |   ^       |   ^       |   ^       |
+  |       v   |       v   |       v   |       v
+ READ   data READ   data READ   data READ   data
+
+// burst 
+  1   1   1   1   1   1
+|---|---|---|---|---|---|
+  ^       |   |   |   |
+  |       v   v   v   v
+ READ    1st 2nd 3rd 4th
+
+ WRITE命令也支持突发传输, 也即, 若要写入8字节, 可以在发出WRITE命令后紧接着的3个周期内连续传输需要写入的数据. 
+ 至于一次突发传输的事务包含多少个节拍, 可以通过Mode寄存器来设置. Mode寄存器还可以设置CAS latency等参数.
+
+
+⭐: 加上SDRAM之后的存储:
+程序烧录到flash
+fsbl fetch flash (load ssbl to SDRAM)
+ssbl fetch SDRAM (load rest of the text rodata data bss.. to SDRAM)
+run-time fetch SDRAM 
+cache use SRAM
+
+⭐⭐: RTFSC
+一般来说, 对于实现协议的代码, RTFSC的时候, 应当先理解 外部控制信号和反馈信号, 内部控制信号 的意义
+然后看这些信号(主要是内部控制信号)的控制逻辑
+最后再去看状态机
+
+还有一种思路是直接看状态机, 画出状态机, 遇到一个控制信号, 再去看他的控制逻辑
+
+
+⭐: SDRAM的扩展 (位扩展(word) 和 字扩展(addr))
+
+一个维度是让一个地址存储更多位的信息, 称为位扩展; 另一个维度是增加地址的范围, 称为字扩展.
+如果颗粒的字长(即DQ信号的位宽)小于总线的数据位宽, 位扩展能够明显提升数据传输的效率. 
+例如, 对于64位的CPU, 总线的数据位宽通常不低于64位, 用4个字长是16位的MT48LC16M16A2颗粒, 可以在一个CAS latency之后就读出64位, 效率比突发传输还高
+
+⭐: GPIO
+对GPIO控制器来说, 这些设备寄存器的功能非常简单, 只需要用电路上的寄存器来存放相应引脚的状态即可.
+
+$$ 完成GPIO控制器
+
+GPIO	              0x1000_2000~0x1000_200f
+
+地址	  作用
+0x0	    16位数据, 分别驱动16个LED灯          0-1
+0x4	    16位数据, 分别获得16个拨码开关的状态   4-5
+0x8	    32位数据, 其中每4位驱动1个7段数码管    8-b
+0xc	     保留                              
+
+⭐: UART
+
+之前串口的发送端仅仅是通过UART16550控制器代码中的$write系统任务来输出, 并没有涉及将字符进行编码并通过线缆串行传输到接收端的过程. 
+NVBoard集成了一个串口终端, 有了NVBoard, 我们就可以来体会这个过程了
+
+[NVBoard 串口终端]
+串口传输:
+只支持8N1的串口传输配置. 
+
+波特率:
+用除数的方式来描述, 也即, 传输数据时一个比特需要维持多少个周期.
+
+在nvboard/src/uart.cpp的UART构造函数中进行修改, 具体有两种方式:  修改divisor成员的初值   调用set_divisor()函数来设置
+
+
+串口的一些细节:
+UART 是低位先发送（LSB first）
+
+二进制表示：
+D7 D6 D5 D4 D3 D2 D1 D0
+ 0  1  0  0  0  0  0  1
+
+实际发送：
+D0 D1 D2 D3 D4 D5 D6 D7
+ 1  0  0  0  0  0  1  0
+
+1  0  1 0 0 0 0 0 1 0 1  1
+↑  ↑  └──────┬──────┘ ↑  ↑
+空闲 起始   8 bit数据  停止 空闲
+
+串口控制器已经接入ysyxSoC了
+
+baud = f_clk / (16 × dl)   16是 uart16550 定义的, nvboard 里面的 divisor = 16 * dl  
+divisor 表示多少个时钟周期读取一个bit 
+
+ysyxsoc 中 将串口输出即通过 $(write)发送到CML, 也发送到顶层的 TX 引脚上
+
+⭐: ChipLink (片间总线    外层协议, 内层协议)
+
+如果对端芯片是个FPGA, 我们还能获得灵活的扩展能力: 只需要将设备控制器烧录到FPGA中, 芯片就可以通过片间总线协议访问这些设备.
+
+如果想通过更少的引脚将AXI请求发送到片外, 就只能对引脚进行分时复用了
+例如, 如果只用32个引脚, 那么我们可以约定, 在T0时刻先传输32位的写地址, 在T1时刻传输32位的写数据, 在T2时刻传输其他控制信号. 
+
+我们将片间的总线协议称为外层协议, 将被分解传输的总线协议称为内层协议. 例如, 上述场景中AXI就是片间传输过程中的内层协议.
+
+
+
+
+
