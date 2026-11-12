@@ -76,6 +76,7 @@ void reset(){
 
 void main_loop(){   // 如果碰到 NPC_END或者NPC_CRASH都要自觉return出去
     do{
+        printf("tick!!\n");
         tick();
         top->check_halt(&endprog);
         // 取EXU的
