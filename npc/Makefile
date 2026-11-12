@@ -99,7 +99,7 @@ CROSS_COMPILE ?= riscv64-linux-gnu-
 
 WAVE_FILE  ?= wave.vcd
 WAVE_START ?= 0
-WAVE_END   ?= 10000
+WAVE_END   ?= 30000
 WAVE_HALF_PERIOD ?= 1
 
 GTKW_FILE  ?= wave.gtkw
@@ -111,7 +111,7 @@ IMAGE ?= ../am-kernels/kernels/hello/build/hello-riscv32e-ysyxsoc
 
 # Features
 # 选择用多周期cpu还是架构cpu
-USE_M=0
+USE_M=1
 
 # config macro generation
 -include $(NPC_HOME)/scripts/config.mk 
