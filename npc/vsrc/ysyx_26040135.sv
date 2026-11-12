@@ -232,7 +232,7 @@ module ysyx_26040135(
     wire _wbu_pc;
 
     assign _wen = wen;
-    assign _wen_pc = wbu_pc_out;
+    assign _wbu_pc = wbu_pc_out;
 
 // 流水线级间连接
 
