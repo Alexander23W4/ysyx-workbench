@@ -1,53 +1,6 @@
 /* verilator lint_off UNUSEDSIGNAL */
 
 /*
-The CSR register address space in RISC-V is 12 bits, i.e., 4096 registers, but RISC-V has only defined over 300 CSRs; 
-if we exclude performance counters and PMP (Physical Memory Protection) related CSRs, there are only 78 left; 
-if we further only count M-mode CSRs, there are only 28; 
-if we only consider the few CSRs necessary for running RT-Thread that were implemented in NEMU, there are less than 5 left. 
-Therefore, there is no need for us to instantiate hundreds or even 4096 CSRs. 
-Although this would only take up some memory for NEMU, it would result in significant area overhead for NPC. 
-Specifically, we only need to instantiate the CSRs we need, then read and write them according to their addresses.
-
-
-The CSRs that need to be implemented currently do not have any special side effects. Although the RISC-V manual describes various functions for mstatus, we don't need to use them at present. We just need to initialize them correctly to pass DiffTest.
-Only a few CSR instructions will be used currently, but unlike general instructions, CSR instructions atomically read and write the same CSR register. Additionally, we can ignore the read and write attributes of each field in the CSRs for now (if you haven't heard of them, you need to carefully RTFM), including WPRI, WLRL, and WARL, which define the behavior when illegal values are written to CSR fields. The programs we are running currently do not depend on these behaviors, so we can temporarily skip implementing these read and write attributes.
-Both ecall and mret will cause NPC to jump, which can be easily implemented by reusing the data path of the next address logic.
-Currently, we only need to implement the ecall exception, which is a trap exception that NPC must respond to unconditionally. We just need to set mcause and mepc simultaneously, then jump to the exception entry stored in mtvec.
-*/
-
-/*
-implement 5 CSRs     mstatus  mepc  mtvec  mcause mcycle
-
-*/
-
-/*
-  INSTPAT("??????? ????? ????? 001 ????? 11100 11", csrrw  , CSR, R(rd) = (rd == 0) ? R(rd) : isa_csr_read(imm), isa_csr_write(imm, src1));
-  INSTPAT("??????? ????? ????? 010 ????? 11100 11", csrrs  , CSR, R(rd) = isa_csr_read(imm), isa_csr_write_rs(imm, isa_csr_read(imm) | src1, rs1));
-  INSTPAT("??????? ????? ????? 011 ????? 11100 11", csrrc  , CSR, R(rd) = isa_csr_read(imm), isa_csr_write_rs(imm, isa_csr_read(imm) & ~(src1), rs1));
-
-  INSTPAT("0011000 00010 00000 000 00000 11100 11", mret   , N, s->dnpc = cpu.mepc);   // mstatus to go 
-
-  INSTPAT("0000000 00000 00000 000 00000 11100 11", ecall  , N, s->dnpc = isa_raise_intr(0xb, s->pc)); 
-*/
-
-
-/*
-
-实现后, 尝试通过内联汇编多次读出mcycle寄存器, 检查其值是否自动递增. 在内联汇编中可以使用伪指令csrr, 其对应的真实指令即为csrrs.
-
-为了标识不同同学的NPC, 我们可以利用CSR中的标识寄存器. 具体地, RISC-V中定义了mvendorid和marchid这两个CSR, 我们可以利用它们存放一些标识信息. 
-之后, 程序在运行时刻可以通过CSR指令将这些标识信息读到通用寄存器中, 并进一步打印这些信息.
-
-
-
-mvendorid - 从中读出ysyx的ASCII码, 即0x79737978
-marchid - 从中读出学号数字部分的十进制表示, 假设你的学号为ysyx_22068888, 若将读出的信息解释为整数, 则应为22068888, 即0x150be98
-
-实现后, 可在TRM进入main()函数前, 通过内联汇编读出上述两个CSR的值, 然后通过printf()输出它们.
-*/
-
-/*
 写verilog / SV之前, 要画好硬件框图: 组合逻辑块  寄存器  IP核  连线
 
 硬件描述部分: 变量定义(wire reg logic)   连线   时序逻辑块  组合逻辑和组合逻辑块
@@ -71,36 +24,96 @@ SDRAM	              0xa000_0000~0xbfff_ffff
 
 GPIO	              0x1000_2000~0x1000_200f
 
-⭐
 CLINT	              0x0200_0000~0x0200_ffff
+
 PS2	                  0x1001_1000~0x1001_1007
 VGA	                  0x2100_0000~0x211f_ffff
 ChipLink MMIO	      0x4000_0000~0x7fff_ffff
 ChipLink MEM	      0xc000_0000~0xffff_ffff
 
 
-⭐: 
-可以用来自由计算的内存区间 - 堆区
-堆区需要分配在可写的内存区间, 因此可以分配在SRAM中
 
-程序 "入口" - main(const char *args)
-main()函数由AM上的程序提供, 但我们需要考虑整个运行时环境的入口, 即需要将程序链接到MROM的地址空间, 并保证TRM的第一条指令与NPC复位后的PC值一致
 
-"退出"程序的方式 - halt()
-ysyxSoC不支持"关机"等功能, 为方便起见, 可借助ebreak指令让仿真环境结束仿真
+⭐: 实现流水线处理器
 
-打印字符 - putch()
-可通过ysyxSoC中的UART16550进行输出
+先把npc拆成5级流水, 中间加握手信号     IF | ID | EX | LS | (EX2)WB
 
-由于NPC复位后从MROM开始执行, 而MROM不支持写入操作, 因此我们需要额外注意:
-程序中不能包含对全局变量的写入操作
-栈区需要分配在可写的SRAM中为ysyxSoC添加AM运行时环境
+流水线存在以下三种冒险, 为了避免冒险, 就会造成阻塞, 降低流水线的效率
 
-添加一个riscv32e-ysyxsoc的新AM, 并按照上述方式提供TRM的API. 
-添加后, 将cpu-tests中的dummy测试编译到riscv32e-ysyxsoc, 并尝试在ysyxSoC的仿真环境中运行它.
+结构冒险: 寄存器读只有 EX 用, 寄存器写只有 WB 用, 不会冲突
+        存储器, IF 和 LS 的同时访问读通道会有结构冒险, Xbar采用LSU优先 (至于更复杂的调度策略先留着)
 
-Hint: 为了完成这个任务, 你需要一些链接的知识. 如果你不熟悉, 可以参考"一生一芯"相关的视频和课件.
+数据冒险: RAW 
+    寄存器RAW[WB]: 存下还没写的寄存器, 每次读寄存器都遍历, 如果有还没写完(发生RAW)就阻塞  (只要把 in.ready 和 out.valid 置为无效即可)
 
+    存储器RAW: 现在只有EX会写, 而且暂时不考虑自修改代码, 先默认 IF 不会 fetch 的指令是不会被修改的, 不存在存储器 RAW
+
+控制冒险:
+    选择最简单的分支预测
+
+    冲刷操作:
+    -> 清理控制信号                例如, 通过将valid置为无效, 可以将大部分部件正在执行的指令直接冲刷掉.
+    -> 等待并消除影响控制信号的因素
+    -> 确认推测正确后再更新状态量        寄存器堆, 更新CSR, 写内存, 访问外设
+
+
+⭐:
+流水线的目的就是为了降低P
+为了降低C, 必须要拆分长组合路径, 在中间加reg
+
+流水线的性能瓶颈就是在于  两种指令: 访存 和 跳转 
+    io前后依赖带来的强制串行 & ram的有限带宽和处理速度慢    
+    访存问题带来的阻塞, 具体表现为IFU & LSU 阻塞其他级, 使得其他级空闲, 没有充分工作来降低P
+
+    跳转的问题就是分支预测带来的flush时间
+
+我能想到的解决方案有:
+-> 优化分支预测算法
+静态分支预测     dsa核可以根据应用场景的统计规律设置统计上最优的分支预测算法
+动态分支预测
+
+-> 减少访存时间:
+减少访存  
+分散访存(不要连续访存)[编译器]   
+使用cache
+
+-> 不要让访存阻塞其他级
+旁路bypass     现在已经实现
+乱序多发射      如果一个指令因为各种原因被阻塞(io依赖, 访存..), 那么先进行后面的指令   (乱序可以尝试下, 多发射需要多个功能部件, 面积不允许)
+尽可能把存在io依赖的多个指令放得最开[编译器]
+
+
+设置性能计数器: 
+每一级的工作时长占比  被阻塞因素占比(EXU的 gpr依赖阻塞, 被LSU阻塞, 被WBU阻塞)
+每种指令的产生比例
+CPI(P)
+*/
+
+/*
+先明确流片的面积和时序要求    23000(25000)um2   
+    [yzh的参考设计在添加icache后面积为22730, 同时频率可以达到1081MHz, 运行microbench显示的Total time为4.49s.]
+
+改WBW, 完成初始版本的形式化验证
+做出来npc的可留片版本, 看懂面积, 时序, 最长路径(C)
+
+优化:
+
+⭐ pipeline: 
+lsu支持 sw 并行 (SS)
+将内存读口x2, 支持lsu和ifu同时读取 (SS)
+解决WBW, 将wbu算法改成简单阻塞, 不要列可能性. 或者尝试开发 register renaming  (DHS)
+分支预测算法 (CS)
+尝试乱序(DHS)
+
+⭐ Cache:
+cache的优化, 替换算法, block, set-associative, 大小
+
+⭐ C:
+最后优化时钟周期
+
+⭐ 错误处理, 比如bresp != 2'b00, 怎么处理    (纯硬件)
+
+优化RTL的写法, verilog的省A & PW的方法
 */
 
 module ysyx_26040135(
@@ -181,74 +194,271 @@ module ysyx_26040135(
 
 );
 
-    logic [32*32-1:0] dbg_reg;   // ⭐⭐ 引出C
-    logic [31:0] _mstatus, _mepc, _mcause, _mtvec, _mcycle, _mcycleh, _mvendorid, _marchid, _pc; // ⭐⭐ 引出C
+/*
+让流水线寄存器先跑起来, verilator先跑起来
 
-    // logic [1:0] __ifu_error, __lsu_error,
-    // logic __ifu_master_validation_error,
+通过形式化验证后, 我们的重点应该放在通过仿真和综合获取关键数据: 性能计数器(I,P), 面积, C(关键组合路径), 功耗
 
-    reg [31:0] pc;   // reg
-    assign _pc = pc;   // ⭐⭐ 引出C
+跑通所有tb, 并且弄好verilator仿真环境所有debug-infra + 波形debug醇熟
 
-    reg [31:0] mstatus, mepc, mcause, mtvec, mcycle, mcycleh, mvendorid, marchid;
-    assign {_mstatus, _mepc, _mcause, _mtvec, _mcycle, _mcycleh, _mvendorid, _marchid} = {mstatus, mepc, mcause, mtvec, mcycle, mcycleh, mvendorid, marchid};
+把rtl弄成可综合的, 然后看关键组合路径, 消减时钟频率
 
+研究节省PAP的rtl写法
+
+研究rocketchip的设计框图和rtl
+
+阅读计算的本质, 重新精度ysyx代码和riscv开放架构设计之道, 重点注意gcc-flag, 每个flag对IPC的作用
+
+形式化验证
+
+读CAAQ
+*/
+
+
+// 引出到verilator顶层的信号写在这里
+    wire [32*32-1:0] dbg_reg;   
+    wire [31:0] _mstatus, _mepc, _mcause, _mtvec, _mcycle, _mcycleh, _mvendorid, _marchid; 
+    wire [31:0] _pc;
+    wire [31:0] _instr;
     
-    // from decode
-    logic addi, slti, sltiu, xori, ori, andi, slli, srli, srai;
-    logic add, sub, sll, slt, sltu, xor_inst, srl, sra, or_inst, and_inst;
-    logic lb, lh, lw, lbu, lhu, sb, sh, sw;
-    logic beq, bne, blt, bge, bltu, bgeu;
-    logic jal, jalr, lui, auipc;
-    logic ebreak, ecall, mret, csrrw, csrrs, csrrc;
+    wire _new_instr;
 
-    logic [4:0] rd, rs1, rs2;
-    logic [31:0] immI, immU, immS, immB, immJ, immCSR;
+    wire [1:0]  __ifu_error;     
+    wire        __ifu_master_validation_error;    
+    wire [1:0]  __lsu_error;   
 
-    // from alu
-    logic [31:0] add_rst;     
-    logic [31:0] csrw_rst;    
-    logic [31:0] wdata, rdata1, rdata2;
-    logic wen;
+    wire __ebreak_end;
+    wire _wen;   // 用于确定difftest时机
+    wire _wbu_pc;
 
-    logic [31:0] pc_next_dft;
-    assign pc_next_dft = pc + 32'd4;
+    assign _wen = wen;
+    assign _wen_pc = wbu_pc_out;
 
-    // ⭐ 跳转/分支目标必须在 GPR 写回**生效之前**锁存下来.
-    //    原因: jalr 的 add_rst = rs1 + imm, 而 rs1 可能就是 rd(典型的是 `jalr ra, off(ra)`,
-    //    也就是距离太远、链接器没法松弛成 jal 的 `call`)。GPR 的写回在 UDGPR 那拍就生效了,
-    //    等到 UDPC 再算 add_rst, rdata1 已经是写回后的新值 -> 跳转目标整体偏掉。
-    logic [31:0] jump_target;
+// 流水线级间连接
+
+    wire sw_avail;
+    wire [31:0] sw_addr;   
+
+    ysyx_26040135_AXI_ICACHE icache (
+        .bus                            (bus_ifu.slave),
+        .mbus                           (bus_icache.master),
+        .clock                          (clock),
+        .reset                          (reset),
+
+        .sw_addr                        (sw_addr),
+        .sw_avail                       (sw_avail)
+    );
+
+    ysyx_26040135_AXI_IFU ifu (
+        .bus(bus_ifu.master),
+        .clock(clock),
+        .reset(reset),
+        .__error(__ifu_error),
+        .__master_validation_error(__ifu_master_validation_error),
+        .out_instr(instr),
+        .out_valid(valid_fd),
+        .out_ready(ready_rd),
+        .out_pc(pc),
+        .flush(flush),
+        .pc_flush(pc_flush),
+        .ifu_work_cyc(ifu_work_cyc),
+        .ifu_block_cyc(ifu_block_cyc)
+    ); 
+
+    wire [63:0] ifu_work_cyc, ifu_block_cyc;
+
+    wire        flush;  
+    wire [31:0] pc_flush;
+    wire [31:0] pc;
+    wire [31:0] instr;
+    wire valid_fd;
+    wire ready_rd;
+
+    ysyx_26040135_IDU idu (
+        .in_pc(pc), .in_instr(instr), .in_valid(valid_fd), .in_ready(ready_rd),
+        .out_valid(valid_de), .out_ready(ready_de), .out_pc(pc_d),
+        .addi(addi), .slti(slti), .sltiu(sltiu), .xori(xori), .ori(ori), .andi(andi), .slli(slli), .srli(srli), .srai(srai),
+        .add(add), .sub(sub), .sll(sll), .slt(slt), .sltu(sltu), .xor_inst(xor_inst), .srl(srl), .sra(sra), .or_inst(or_inst), .and_inst(and_inst),
+        .lb(lb), .lh(lh), .lw(lw), .lbu(lbu), .lhu(lhu), .sb(sb), .sh(sh), .sw(sw),
+        .beq(beq), .bne(bne), .blt(blt), .bge(bge), .bltu(bltu), .bgeu(bgeu),
+        .jal(jal), .jalr(jalr),
+        .lui(lui), .auipc(auipc),
+        .ebreak(ebreak), .ecall(ecall),
+        .csrrw(csrrw), .csrrs(csrrs), .csrrc(csrrc), .mret(mret),
+        .fence_i(fence_i),
+        .rd(rd), .rs1(rs1), .rs2(rs2), .imm(imm),
+        .out_instr(instr_de)
+    );
+
+    wire valid_de, ready_de;
+    wire [31:0] pc_d;
+    wire addi, slti, sltiu, xori, ori, andi, slli, srli, srai;
+    wire add, sub, sll, slt, sltu, xor_inst, srl, sra, or_inst, and_inst;
+    wire lb, lh, lw, lbu, lhu, sb, sh, sw;
+    wire beq, bne, blt, bge, bltu, bgeu;
+    wire jal, jalr;
+    wire lui, auipc;
+    wire ebreak, ecall, csrrw, csrrs, csrrc, mret, fence_i;
+    wire [4:0] rd, rs1, rs2;
+    wire [31:0] imm;
+    wire [31:0] instr_de;
 
 
-    ysyx_26040135_decode Decode(.*);
+ysyx_26040135_EXU exu (
+    .clock(clock), .reset(reset), .pc(pc_d), .instr(instr_de),
+    .rdata1(rdata1), .rdata2(rdata2), .imm(imm),
+    .add(add), .addi(addi), .sub(sub), .lui(lui), .auipc(auipc),
+    .and_inst(and_inst), .or_inst(or_inst), .xor_inst(xor_inst),
+    .andi(andi), .ori(ori), .xori(xori),
+    .sll(sll), .srl(srl), .sra(sra), .slli(slli), .srli(srli), .srai(srai),
+    .slt(slt), .sltu(sltu), .slti(slti), .sltiu(sltiu),
+    .jal(jal), .jalr(jalr),
+    .lb(lb), .lh(lh), .lw(lw), .lbu(lbu), .lhu(lhu),
+    .sb(sb), .sh(sh), .sw(sw),
+    .beq(beq), .bne(bne), .blt(blt), .bge(bge), .bltu(bltu), .bgeu(bgeu),
+    .ebreak(ebreak), .ecall(ecall), .mret(mret), .fence_i(fence_i),
+    .csrrw(csrrw), .csrrs(csrrs), .csrrc(csrrc),
 
-    logic __GPR_wvalid;  // ⭐
+    .rd(rd), .rs1(rs1), .rs2(rs2),
+
+    .lsu_blockf(lsu_blockf), .wbu_blockf(wbu_blockf),
+    .wen(wen), .rd_wb(rd_wbu),
+
+    ._mstatus(_mstatus), ._mtvec(_mtvec), ._mepc(_mepc), ._mcause(_mcause),
+    ._mcycle(_mcycle), ._mcycleh(_mcycleh),
+    ._mvendorid(_mvendorid), ._marchid(_marchid),
+    ._pc(_pc), ._instr(_instr), ._new_instr(_new_instr),
+
+    .in_valid(valid_de), .in_ready(ready_de),
+    .out_valid(valid_el),
+    .out_ready(ready_el),
+
+    .is_ls(is_ls),
+    .io(io), .io_type(io_type), .read_is_u(read_is_u),
+    .rd_out(rd_out), .lsu_wdata(lsu_wdata), .lsu_addr(lsu_addr),
+    .ic_wb_wdata(ic_wb_wdata), .rs1_out(rs1_out), .rs2_out(rs2_out),
+    .flush(flush), .pc_flush(pc_flush),
+
+    .exu_blockf_cyc(exu_blockf_cyc),
+    .exu_blcokbl_cyc(exu_blcokbl_cyc),
+    .exu_work_cyc(exu_work_cyc), .ebreak_end(__ebreak_end),
+
+    .bypass_wdata_lsu(wdata_lw), .bypass_rd_lsu(rd_lsu), .lsu_bypass_data_valid(lsu_bypass_data_valid),
+    .bypass_wdata_wbu(wdata_wbu), .bypass_rd_wbu(rd_wbu), .wbu_bypass_data_valid(wen)
+);
+    wire [63:0] exu_blockf_cyc, exu_blcokbl_cyc, exu_work_cyc;
+    wire is_ls;
+    wire lsu_bypass_data_valid;
+
 
     ysyx_26040135_dbg_register #(5, 32) GPR (
         .clock(clock),
-        .wen(wen),
-        .raddr1(rs1),
-        .raddr2(rs2),
-        .waddr(rd),
-        .wdata(wdata),
-        .rdata1(rdata1),
-        .rdata2(rdata2),
-        .dbg_regs(dbg_reg),
-        .__GPR_wvalid(__GPR_wvalid)
+        .reset(reset),
+        .wen(wen), // WB
+        .raddr1(rs1_out),  // EX
+        .raddr2(rs2_out), // EX
+        .waddr(rd_wbu), // WB
+        .wdata(wdata_wbu), // WB
+
+        .rdata1(rdata1),  // EX
+        .rdata2(rdata2),  // EX
+        .dbg_regs(dbg_reg)
     );
 
-    ysyx_26040135_ALU alu_inst (.*);
+    wire valid_el;
+    wire ready_el;
+    wire io;
+    wire [1:0] io_type;
+    wire read_is_u;
+    wire [4:0] rd_out, rs1_out, rs2_out;
+    wire [31:0] lsu_wdata, lsu_addr, ic_wb_wdata;
+    wire is_exu_rd, is_lsu_rd;
+    wire [4:0] rd_exu;
+    wire [31:0] rdata1, rdata2;
+    wire [63:0] lsu_blockf_cyc, lsu_blcokb_cyc, lsu_work_cyc;
+    wire lsu_blockf;
+
+
+    ysyx_26040135_AXI_LSU lsu (
+        .bus(bus_lsu.master),
+        .clock(clock),
+        .reset(reset),
+
+        .is_ls(is_ls),
+        .io(io),
+        .io_type(io_type),
+        .read_is_u(read_is_u),
+        .rd(rd_out),
+        .lsu_wdata(lsu_wdata),
+        .lsu_addr(lsu_addr),
+        .ic_wb_wdata(ic_wb_wdata),
+        .pc_in(_pc),
+
+        .in_valid(valid_el),
+        .in_ready(ready_el),
+        .out_valid(valid_lw),
+        .out_ready(ready_lw),
+
+        .__error(__lsu_error),
+        .wdata(wdata_lw),
+        .rd_out(rd_lsu),
+        .lsu_bypass_data_valid(lsu_bypass_data_valid),
+        .pc_out(lsu_pc_out),
+
+        .lsu_blockf_cyc(lsu_blockf_cyc),
+        .lsu_blcokb_cyc(lsu_blcokb_cyc),
+        .lsu_work_cyc(lsu_work_cyc),
+        .lsu_blockf(lsu_blockf),
+
+        .sw_addr(sw_addr),
+        .sw_avail(sw_avail)
+    );
+
+    wire valid_lw, ready_lw;
+    wire [31:0] wdata_lw;
+    wire [4:0] rd_lsu;
+    wire [63:0] wbu_blockf_cyc, wbu_work_cyc;
+    wire wbu_blockf;
+    wire lsu_flush;
+    wire [31:0] lsu_pc_out;
+
+
+    ysyx_26040135_WBU wbu (
+        .clock(clock),
+        .reset(reset),
+
+        .in_valid(valid_lw),
+        .in_ready(ready_lw),
+        .rd(rd_lsu),
+        .wdata(wdata_lw),
+        .pc_in(lsu_pc_out),
+
+        .wbu_blockf_cyc(wbu_blockf_cyc),
+        .wbu_work_cyc(wbu_work_cyc),
+        .wbu_blockf(wbu_blockf),
+
+        .wen(wen),
+        .rd_wb(rd_wbu),
+        .wdata_wb(wdata_wbu),
+        .pc_out(wbu_pc_out)
+    );
+
+    wire [4:0] rd_release;
+    wire wen;
+    wire [4:0] rd_wbu;
+    wire [31:0] wdata_wbu;
+    wire [31:0] wbu_pc_out;
 
 /*------------------------------------------------------------------------------------------------------------
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 -------------------------------------------------------------------------------------------------------------*/
 
 // ⭐: BUS 总线相关
-
     ysyx_26040135_AXI4 bus_ifu ();
     ysyx_26040135_AXI4 bus_lsu ();
-    ysyx_26040135_AXI4 bus_master ();
+    ysyx_26040135_AXI4 bus_master();
+    ysyx_26040135_AXI4 bus_clint ();     // Xbar <-> CLINT (0x0200_0000~0x0200_ffff)
+    ysyx_26040135_AXI4 bus_icache();  
 
     assign io_master_awvalid = bus_master.awvalid;
     assign io_master_awid    = bus_master.awid;
@@ -287,78 +497,21 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
     assign io_master_rready = bus_master.rready;
 
 
-    logic [31:0] __instr;
-    logic [31:0] instr;
-    assign instr = __instr;
-
-    logic        __ifu_instr_valid;
-    logic [1:0]  __ifu_error;      // ⭐⭐ 引出C
-    logic        __ifu_master_validation_error;    // ⭐⭐ 引出C
-    logic        __pc_is_updated;    // ⭐⭐ 引出C, 代表一个周期结束  // 和pc被update的上升沿的下一个周期同一个周期, 将此拉高一个周期
-
-    ysyx_26040135_AXI_IFU ifu (
-        .bus                            (bus_ifu.master),              // AXI4_Lite.master 接口
-        .clock                          (clock),
-        .reset                          (reset),
-        .__pc_is_updated                (__pc_is_updated),   
-        .pc                             (pc),
-        .rdata                          (__instr),
-        .__instr_valid                  (__ifu_instr_valid),   // @@-->
-        .__error                        (__ifu_error),
-        .__master_validation_error      (__ifu_master_validation_error)
-    );
-
-
-
-
-    logic [1:0]  __lsu_error;   // ⭐⭐ 引出C
-    logic        __lsu_read_complete;   // cpu读到这个, 需要立刻拿走数据启动GPR操作
-    logic        __lsu_write_complete;   // cpu读到这个, 需要立刻启动更新pc操作
-    logic [31:0] lsu_rdata;
-
-    logic __addr_ready;  // ⭐  // 这两个信号只持续一个周期 (在__ifu_instr_valid出来的瞬时拉高一个周期)
-    logic __data_ready;  // ⭐
-
-    // ⭐ 注意: 这里必须用 assign 连续赋值. 写成 "logic __read = lb | ...;" 只是变量初值,
-    //    只会在 t=0 求值一次(那时 lb..lhu 全为 0), 之后永远是 0 -> LSU 永远不会发起访存,
-    //    所有 load/store 都会静默地拿到 0 / 什么也不做.
-    logic __read, __write;
-    assign __read  = lb | lh | lw | lbu | lhu;
-    assign __write = sb | sh | sw;
-
-    ysyx_26040135_AXI_LSU lsu (
-        .bus                 (bus_lsu.master),              
-        .clock               (clock),
-        .reset               (reset),
-        .__read              (__read),
-        .__write             (__write),
-        .__sw                (sw),
-        .__sh                (sh),
-        .__sb                (sb),
-        .__lw                (lw),
-        .__lb                (lb),
-        .__lbu               (lbu),
-        .__lhu               (lhu),
-        .__lh                (lh),
-        .__addr_ready        (__addr_ready),   
-
-        .__data_ready        (__data_ready),   
-        .addr                (add_rst),
-        .wdata               (rdata2),
-        .rdata               (lsu_rdata),
-        .__error             (__lsu_error),
-        .__read_complete     (__lsu_read_complete),   // @@-->
-        .__write_complete    (__lsu_write_complete)   // @@-->
-    );
-
-
 
 ysyx_26040135_AXI4_Xbar u_xbar (
-    .clock  (clock),
-    .reset  (reset),
-    .ifu_s  (bus_ifu.slave),
-    .lsu_s  (bus_lsu.slave),
-    .m_m    (bus_master.master)
+    .clock   (clock),
+    .reset   (reset),
+    .ifu_s   (bus_icache.slave),
+    .lsu_s   (bus_lsu.slave),
+    .m_m     (bus_master.master),
+    .clint_m (bus_clint.master)
+);
+
+
+ysyx_26040135_AXI_CLINT u_clint (
+    .bus   (bus_clint.slave),
+    .clock (clock),
+    .reset (reset)
 );
 
     assign io_slave_awready = 1'b0;
@@ -374,200 +527,10 @@ ysyx_26040135_AXI4_Xbar u_xbar (
     assign io_slave_rlast   = 1'b0;
 
 
-/*------------------------------------------------------------------------------------------------------------
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
--------------------------------------------------------------------------------------------------------------*/
-
-
-    logic [31:0] lw_rst, lbu_rst, lhu_rst, lb_rst, lh_rst;
-
-    // ⭐ 两个 slave 都是按"对齐字"返回数据的(MROM 的 DPI helper 读的是对齐字, SoC 里的
-    //    SRAM/AXI4RAM 也是直接返回 Memory[addr[12:2]]), 不会按 addr[1:0] 把字节挪到对应
-    //    通道上. 所以窄读的字节抽取必须由 CPU 自己做: 先按 addr[1:0] 右移再取低位.
-    logic [31:0] lsu_rdata_shifted;
-    assign lsu_rdata_shifted = lsu_rdata >> {add_rst[1:0], 3'b000};
-
-    assign lw_rst  = lsu_rdata;
-    assign lbu_rst = {24'b0, lsu_rdata_shifted[7:0]};
-    assign lhu_rst = {16'b0, lsu_rdata_shifted[15:0]};
-    assign lb_rst  = {{24{lsu_rdata_shifted[7]}}, lsu_rdata_shifted[7:0]};
-    assign lh_rst  = {{16{lsu_rdata_shifted[15]}}, lsu_rdata_shifted[15:0]};
-
-
-
-
-    typedef enum [1:0]{ 
-        FETCH, IO, UDGPR, UDPC
-    } state_t;
-    state_t state, next;
-
-    logic io;
-    assign io = __read | __write;
-
-    always_comb begin : State_Machine
-        next = state;
-        case(state)
-            FETCH: begin
-                if(__ifu_instr_valid) begin
-                    next = IO;
-                end
-            end
-            IO: begin
-                if(io) begin
-                    if(__lsu_read_complete) begin
-                        next = UDGPR;
-                    end
-                    else if(__lsu_write_complete) begin
-                        next = UDPC;
-                    end
-                end
-                else begin
-                    next = UDGPR;
-                end
-            end
-            UDGPR: begin    // 固定一周期
-                next = UDPC;
-            end
-            UDPC: begin   // 固定一周期
-                next = FETCH;
-            end
-        endcase 
-    end
-
-
-    logic __period_end;
-
-    // 主状态机时序逻辑
-    always_ff @(posedge clock or posedge reset) begin
-        if(reset) begin
-            pc <= 32'h30000000;   // FLASH 
-            mstatus <= 32'h00001800;   
-            mcause <= 0;
-            mepc <= 0;
-            mtvec <= 0;
-            mcycle <= 0;
-            mcycleh <= 0;
-            mvendorid <= 32'h79737978;
-            marchid <= 32'h18d6687;   // id: ysyx_26040135
-
-            __pc_is_updated <= 1'b1;
-            __GPR_wvalid <= 1'b0;
-            __addr_ready <= 1'b0;
-            __data_ready <= 1'b0;
-
-            __period_end <= 1'b0;
-
-            state <= FETCH;
-        end
-        else begin
-            state <= next;
-
-            if(state == FETCH) begin
-                __pc_is_updated <= 1'b0;
-                if(__ifu_instr_valid) begin
-                    __addr_ready <= 1'b1;
-                    __data_ready <= 1'b1;
-                end
-            end
-
-            if(state == IO) begin
-                __addr_ready <= 1'b0;
-                __data_ready <= 1'b0;
-                if(__lsu_read_complete || !io) begin
-                    __GPR_wvalid <= 1'b1;
-                end
-            end
-
-            if(state == UDGPR) begin
-                __GPR_wvalid <= 1'b0;
-                __period_end <= 1'b1;
-                jump_target  <= add_rst;   // ⭐ 赶在 GPR 写回生效之前锁存
-            end
-
-
-            if(state == UDPC) begin
-                __pc_is_updated <= 1'b1;
-                __period_end <= 1'b0;
-                {mcycleh, mcycle} <= {mcycleh, mcycle} + 64'd1;
-                // pc update
-                if(jalr) begin
-                    pc <= jump_target & ~32'h1;
-                end
-                else if(jal) begin
-                    pc <= jump_target;
-                end
-                else if(blt) begin
-                    pc <= ($signed(rdata1) < $signed(rdata2)) ? jump_target : pc_next_dft;
-                end
-                else if(beq) begin
-                    pc <= (rdata1 == rdata2) ? jump_target : pc_next_dft;
-                end
-                else if(bne) begin
-                    pc <= (rdata1 != rdata2) ? jump_target : pc_next_dft;
-                end
-                else if(bge) begin
-                    pc <= ($signed(rdata1) >= $signed(rdata2)) ? jump_target : pc_next_dft;
-                end
-                else if(bltu) begin
-                    pc <= (rdata1 < rdata2) ? jump_target : pc_next_dft;
-                end
-                else if(bgeu) begin
-                    pc <= (rdata1 >= rdata2) ? jump_target : pc_next_dft;
-                end
-
-                // system
-                else if(ecall) begin    //
-                    mepc <= pc;
-                    mcause <= 32'h0000000b;
-                    pc <= mtvec;
-                end
-                else if(mret) begin     //
-                    pc <= mepc;
-                end
-                else begin
-                    pc <= pc_next_dft;
-                end
-            end
-        end
-    end
-    
-    // 仅用来更新 CSR
-    always_ff @(posedge clock or posedge reset) begin
-        if((!reset) && state == UDPC) begin
-            // privilege
-            if(csrrw) begin
-                case(immCSR)  // case CSR addr
-                    32'h00000300: mstatus <= rdata1;
-                    32'h00000305: mtvec <= rdata1;
-                    32'h00000341: mepc <= rdata1;
-                    32'h00000342: mcause <= rdata1;
-                endcase
-            end
-            else if (|{{5{csrrs}} & rs1}) begin
-                case(immCSR) 
-                    32'h00000300: mstatus <= rdata1 | csrw_rst;
-                    32'h00000305: mtvec <= rdata1 | csrw_rst;
-                    32'h00000341: mepc <= rdata1 | csrw_rst;
-                    32'h00000342: mcause <= rdata1 | csrw_rst;
-                endcase
-            end
-            else if (|{{5{csrrc}} & rs1}) begin
-                case(immCSR) 
-                    32'h00000300: mstatus <= csrw_rst & (~rdata1);
-                    32'h00000305: mtvec <= csrw_rst & (~rdata1);
-                    32'h00000341: mepc <= csrw_rst & (~rdata1);
-                    32'h00000342: mcause <= csrw_rst & (~rdata1);
-                endcase
-            end
-        end
-    end
-
-
-
-
     `include "vsrc/dpi-f.sv"
 
 endmodule
+
 /* verilator lint_off UNUSEDSIGNAL */
 
 

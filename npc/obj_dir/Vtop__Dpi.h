@@ -16,19 +16,27 @@ extern "C" {
 
 
     // DPI EXPORTS
-    // DPI export at vsrc/dpi-f.sv:54:15
-    extern void check_end(int* period_end);
-    // DPI export at vsrc/dpi-f.sv:40:15
+    // DPI export at vsrc/dpi-f.sv:41:15
     extern void check_error(int* ifu_error, int* lsu_error, int* master_validation_error);
-    // DPI export at vsrc/dpi-f.sv:14:15
+    // DPI export at vsrc/dpi-f.sv:7:6
+    extern void check_halt(int* endprog);
+    // DPI export at vsrc/dpi-f.sv:55:6
+    extern void check_new_instr(int* new_instr);
+    // DPI export at vsrc/dpi-f.sv:62:6
+    extern void check_wen(int* wen);
+    // DPI export at vsrc/dpi-f.sv:15:15
     extern void debug_read_all(int* dbg_regs, int* pc, int* mstatus, int* mepc, int* mcause, int* mtvec, long long* mcycle, int* instr);
-    // DPI export at vsrc/dpi-f.sv:6:6
-    extern void halt(int* endprog);
+    // DPI export at vsrc/dpi-f.sv:70:6
+    extern void difftest_read_gpr(int* gprs, int* pc);
 
     // DPI IMPORTS
-    // DPI import at ../ysyxSoC/perip/flash/flash.v:84:30
+    // DPI import at ../ysyxSoC/perip/flash/flash.v:85:30
     extern void flash_read(int addr, int* data);
-    // DPI import at ../ysyxSoC/build/ysyxSoCFull.v:5422:30
+    // DPI import at vsrc/ref/ref_top.sv:13:30
+    extern int mem_read(int addr);
+    // DPI import at vsrc/ref/ref_top.sv:14:30
+    extern void mem_write(int addr, int data, int write_type);
+    // DPI import at ../ysyxSoC/build/ysyxSoCFull.v:6730:30
     extern void mrom_read(int raddr, int* rdata);
 
 #ifdef __cplusplus

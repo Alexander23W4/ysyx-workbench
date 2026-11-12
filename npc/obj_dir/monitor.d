@@ -6,7 +6,5 @@ monitor.o: ../csrc/monitor.c \
  /usr/local/share/verilator/include/verilated_types.h \
  /usr/local/share/verilator/include/verilated_funcs.h \
  /usr/local/share/verilator/include/vltstd/svdpi.h Vtop.h Vtop__Dpi.h \
- /home/wang/InternalDependent_ysyx-workbench/npc/include/dbg.h \
  /home/wang/InternalDependent_ysyx-workbench/npc/include/config.h \
- /home/wang/InternalDependent_ysyx-workbench/npc/include/trace/trace.h \
  /home/wang/InternalDependent_ysyx-workbench/npc/include/log.h

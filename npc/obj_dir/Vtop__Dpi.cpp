@@ -14,35 +14,51 @@
 #include "Vtop__Dpi.h"
 #include "Vtop.h"
 
-#ifndef VL_DPIDECL_check_end_
-#define VL_DPIDECL_check_end_
-void check_end(int* period_end) {
-    // DPI export at vsrc/dpi-f.sv:54:15
-    return Vtop::check_end(period_end);
-}
-#endif
-
 #ifndef VL_DPIDECL_check_error_
 #define VL_DPIDECL_check_error_
 void check_error(int* ifu_error, int* lsu_error, int* master_validation_error) {
-    // DPI export at vsrc/dpi-f.sv:40:15
+    // DPI export at vsrc/dpi-f.sv:41:15
     return Vtop::check_error(ifu_error, lsu_error, master_validation_error);
+}
+#endif
+
+#ifndef VL_DPIDECL_check_halt_
+#define VL_DPIDECL_check_halt_
+void check_halt(int* endprog) {
+    // DPI export at vsrc/dpi-f.sv:7:6
+    return Vtop::check_halt(endprog);
+}
+#endif
+
+#ifndef VL_DPIDECL_check_new_instr_
+#define VL_DPIDECL_check_new_instr_
+void check_new_instr(int* new_instr) {
+    // DPI export at vsrc/dpi-f.sv:55:6
+    return Vtop::check_new_instr(new_instr);
+}
+#endif
+
+#ifndef VL_DPIDECL_check_wen_
+#define VL_DPIDECL_check_wen_
+void check_wen(int* wen) {
+    // DPI export at vsrc/dpi-f.sv:62:6
+    return Vtop::check_wen(wen);
 }
 #endif
 
 #ifndef VL_DPIDECL_debug_read_all_
 #define VL_DPIDECL_debug_read_all_
 void debug_read_all(int* dbg_regs, int* pc, int* mstatus, int* mepc, int* mcause, int* mtvec, long long* mcycle, int* instr) {
-    // DPI export at vsrc/dpi-f.sv:14:15
+    // DPI export at vsrc/dpi-f.sv:15:15
     return Vtop::debug_read_all(dbg_regs, pc, mstatus, mepc, mcause, mtvec, mcycle, instr);
 }
 #endif
 
-#ifndef VL_DPIDECL_halt_
-#define VL_DPIDECL_halt_
-void halt(int* endprog) {
-    // DPI export at vsrc/dpi-f.sv:6:6
-    return Vtop::halt(endprog);
+#ifndef VL_DPIDECL_difftest_read_gpr_
+#define VL_DPIDECL_difftest_read_gpr_
+void difftest_read_gpr(int* gprs, int* pc) {
+    // DPI export at vsrc/dpi-f.sv:70:6
+    return Vtop::difftest_read_gpr(gprs, pc);
 }
 #endif
 
