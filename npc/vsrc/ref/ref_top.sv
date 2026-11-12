@@ -34,11 +34,12 @@ import "DPI-C" function void mem_write(input int addr, input int data, input int
     assign _marchid = marchid;
 
 // fetch:
-    always @(*) begin
-        if(!rst) begin
-            instr = mem_read(pc);
-        end
-    end
+    // always @(*) begin
+    //     if(!rst) begin
+    //         instr = mem_read(pc);
+    //     end
+    // end
+    assign instr = mem_read(pc);
     
 
 // decode:
