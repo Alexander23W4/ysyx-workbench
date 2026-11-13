@@ -164,9 +164,9 @@ module ysyx_26040135_AXI_IFU (
                     pc <= pc_flush;
                 end else begin
                     if(bus.rresp == 2'b00) begin
-                        out_instr  <= bus.rdata;
+                        out_instr <= bus.rdata;
                         out_pc <= pc;
-                        out_valid  <= 1'b1;
+                        out_valid <= 1'b1;
                         error_save <= 2'b00;
                         pc <= pc + 32'd4;   // 默认分支预测
                     end else begin
@@ -238,7 +238,6 @@ module ysyx_26040135_AXI_IFU (
 
 // assert +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
 
-`ifndef SYNTHESIS
     property p_write_channels_zero;
         @(posedge clock) 
         (bus.awaddr == 32'b0) &&
@@ -249,7 +248,6 @@ module ysyx_26040135_AXI_IFU (
         (bus.bready == 1'b0);
     endproperty
     assert property (p_write_channels_zero) else $error("IFU: Write channel signals must be 0");
-`endif
 
 // assert +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
 

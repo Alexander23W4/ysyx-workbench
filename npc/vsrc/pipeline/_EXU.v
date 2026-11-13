@@ -123,7 +123,8 @@ module ysyx_26040135_EXU (
     reg [31:0] csrw_rst;
 
 
-    always @(*) begin
+
+    always @(*) begin   // 这个在没in握手的时候就完成, 握手时用csr_rst_save锁存
         case(imm)
             32'h00000300: csrw_rst = mstatus;
             32'h00000305: csrw_rst = mtvec;
@@ -139,7 +140,7 @@ module ysyx_26040135_EXU (
 
 
     localparam IDLE = 0, BLOCK = 1, WAIT_END = 2, EX = 3;
-    reg [1:0] state, next;
+    reg [2:0] state, next, last;
 
     always @(posedge clock or posedge reset) begin
         if(reset) begin
@@ -167,9 +168,11 @@ module ysyx_26040135_EXU (
             exu_work_cyc <= 0;
 
             state <= IDLE;
+            last <= IDLE;
 
         end else begin
             state <= next;
+            last <= state;
             {mcycleh, mcycle} <= {mcycleh, mcycle} + 64'd1;
 
             if(state == IDLE && in_valid && in_ready) begin
@@ -269,7 +272,7 @@ module ysyx_26040135_EXU (
             if(state == EX) begin
                 // 需要wb的instr  
                 if(!is_nlwb && !write && (|rd_save)) begin  // 不是0
-                    if(rd_list[rd_save]) begin // 已经有没有完成的同一个rd了
+                    if(rd_list[rd_save]) begin          // 已经有没有完成的同一个rd了
                         rd_amt[rd_save] <= 1'b1;
                     end else begin
                         rd_list[rd_save] <= 1'b1;
@@ -352,6 +355,10 @@ module ysyx_26040135_EXU (
         
         case (state)
             IDLE: begin
+                if((last == EX) && (new_pc != pc_next_dft)) begin
+                    flush = 1'b1;
+                end
+
                 if(in_valid && in_ready) begin
                     _new_instr = 1'b1;
                     if(ebreak) begin
@@ -392,12 +399,10 @@ module ysyx_26040135_EXU (
                 end
             end
 
-            EX: begin   // 这时候取到的读取值才是正确的, 在这个周期进行正常的EX操作
-                if(new_pc != pc_next_dft) begin
-                    flush = 1'b1;
-                end
+            EX: begin   // 现在就是把EX固定成两个周期, 还是只有跳转部分弄成2个周期(控制分野)
                 next = IDLE;
             end
+
         endcase
     end 
 
@@ -423,16 +428,17 @@ module ysyx_26040135_EXU (
 
     // ------------------------ EX阶段的组合计算逻辑(EX)
 
-    wire [31:0] rdata1_ul = bypass_active ? bypass_data : rdata1;
+    wire [31:0] rdata1_ul = bypass_active ? bypass_data : rdata1;   // EX阶段稳定
 
     reg [31:0] new_pc;
     reg [31:0] pc_next_dft;
+    reg [31:0] add_rst_w_save;
 
     wire [4:0] shamt_r = rdata2[4:0];
     wire [4:0] shamt_i = imm_save[4:0];
     wire [31:0] add1 = (auipc_save | jal_save | blt_save | bltu_save | bge_save | bgeu_save | bne_save | beq_save) ? pc_save : rdata1_ul;
     wire [31:0] add2 = add_save ? rdata2 : imm_save;  
-    wire [31:0] add_rst_w = add1 + add2;
+    wire [31:0] add_rst_w = add1 + add2;      // ⭐
     wire [31:0] sub_rst  = rdata1_ul - rdata2;
     wire [31:0] xor_rst  = rdata1_ul ^ rdata2;
     wire [31:0] xori_rst = rdata1_ul ^ imm_save;
@@ -454,6 +460,19 @@ module ysyx_26040135_EXU (
     wire [31:0] sra_rst   = $signed(rdata1_ul) >>> shamt_r;
     wire [31:0] srai_rst  = $signed(rdata1_ul) >>> shamt_i;
     
+
+    always @(posedge clock or posedge reset) begin
+        if(reset) begin
+            add_rst_w_save <= 32'b0;
+            pc_next_dft <= 32'b0;
+        end else begin
+            if(state == EX) begin
+                add_rst_w_save <= add_rst_w;
+                pc_next_dft <= pc_save + 32'd4;
+            end
+        end
+    end
+
     always @(*) begin
         if (lw_save || sw_save) begin
             io_type = 2'b10;
@@ -509,32 +528,34 @@ module ysyx_26040135_EXU (
                 ({32{sltiu_save}} & sltiu_rst) |
                 ({32{csrrw_save | csrrs_save | csrrc_save}} & csr_rst_save);
 
+    end
 
-        pc_next_dft = pc_save + 32'd4;
+// ⭐: pc_flush带来一个关键长路径, 以 add_rst_w_save 和 pc_next_dft为寄存器边界, 分成两段
+    always @(*) begin
 
         if(jalr_save) begin
-            new_pc = add_rst_w & ~32'h1;
+            new_pc = add_rst_w_save & ~32'h1;
         end
         else if(jal_save) begin
-            new_pc = add_rst_w;
+            new_pc = add_rst_w_save;
         end
         else if(blt_save) begin
-            new_pc = ($signed(rdata1_ul) < $signed(rdata2)) ? add_rst_w : pc_next_dft;
+            new_pc = ($signed(rdata1_ul) < $signed(rdata2)) ? add_rst_w_save : pc_next_dft;
         end
         else if(beq_save) begin
-            new_pc = (rdata1_ul == rdata2) ? add_rst_w : pc_next_dft;
+            new_pc = (rdata1_ul == rdata2) ? add_rst_w_save : pc_next_dft;
         end
         else if(bne_save) begin
-            new_pc = (rdata1_ul != rdata2) ? add_rst_w : pc_next_dft;
+            new_pc = (rdata1_ul != rdata2) ? add_rst_w_save : pc_next_dft;
         end
         else if(bge_save) begin
-            new_pc = ($signed(rdata1_ul) >= $signed(rdata2)) ? add_rst_w : pc_next_dft;
+            new_pc = ($signed(rdata1_ul) >= $signed(rdata2)) ? add_rst_w_save : pc_next_dft;
         end
         else if(bltu_save) begin
-            new_pc = (rdata1_ul < rdata2) ? add_rst_w : pc_next_dft;
+            new_pc = (rdata1_ul < rdata2) ? add_rst_w_save : pc_next_dft;
         end
         else if(bgeu_save) begin
-            new_pc = (rdata1_ul >= rdata2) ? add_rst_w : pc_next_dft;
+            new_pc = (rdata1_ul >= rdata2) ? add_rst_w_save : pc_next_dft;
         end
 
         // system
@@ -550,7 +571,6 @@ module ysyx_26040135_EXU (
 
         pc_flush = new_pc;
     end
-
 
 
 endmodule
