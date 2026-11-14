@@ -15,13 +15,64 @@ int master_validation_error = 0;
 int endprog = 0; 
 int instr = 0;
 
+int ifu_out_valid = 0;
+int exu_in_ready = 0;
+int exu_out_valid = 0;
+int lsu_in_ready = 0;
+int lsu_out_valid = 0;
+int wbu_in_ready = 0;
+
+uint32_t ifu_stall = 0;
+uint32_t exu_stall = 0;
+uint32_t lsu_stall = 0;
+uint32_t wbu_stall = 0;
+
 void _init(int argc, char** argv){
     parse_args(argc, argv);  
-
     load_flash(image_path); 
-
     reset();   
+}
 
+void main_loop(){   // 如果碰到 NPC_END或者NPC_CRASH都要自觉return出去
+    do{
+        tick();
+        top->check_pipeline_bottleneck(&ifu_out_valid, &exu_in_ready, &exu_out_valid, &lsu_in_ready, &lsu_out_valid, &wbu_in_ready);
+        check_stall();
+        
+        top->check_halt(&endprog);
+        // 取EXU的
+        top->debug_read_all((int *)cpu.gpr, (int *)&cpu.pc, (int *)&cpu.mstatus, (int *)&cpu.mepc,
+                        (int *)&cpu.mcause, (int *)&cpu.mtvec, (long long *)&cpu.mcycle, &instr);    // 这里的p取的是exu的pc, 所以这里截取的流水线是exu接收到新instr时
+        top->check_error(&ifu_error, &lsu_error, &master_validation_error);
+        // EXU新收一个instr, 算作一个新instr
+        top->check_new_instr(&new_instr);
+        top->check_wen(&wen);
+
+        if(new_instr){
+            // printf("PC: [0x%08x]\n", cpu.pc); 
+            // prt_gprs();    // 截取exu, 能够输出每一个instr对应的instr, pc, 但是gpr不一定是该instr对应的
+            instr_amt++;   // 截取exu的意义, 统计instr数.  
+        }
+        if(ifu_error || lsu_error || master_validation_error){
+            error_handler();
+            return;  // 这里直接return出去, 结束仿真
+        }
+        if(endprog){
+            Status = NPC_END;
+            printf("%s", ANSI_FMT("Hit ebreak instr, program end.\n", ANSI_FG_YELLOW));
+        }
+
+    #if DIFFTEST
+
+        if(wen){   // 这里进行difftest
+            tick();  // 再下一个周期, 才能够写回
+            top->difftest_read_gpr((int *)d_status.gpr, (int *)&d_status.pc);   // DPI 的签名是 int* / int*, pc 要取地址
+            pipeline_difftest_step();  // 驱动ref行进到位并且进行status的比较.  这里的ref不用nemu, 用单周期cpu
+        }
+
+    #endif
+
+    } while(!endprog);
 }
 
 
@@ -55,9 +106,6 @@ void parse_args(int argc, char *argv[]) {
     }
 }    
 
-
-
-
 void reset(){
     top->reset = 1;
     top->ref_rst = 1;
@@ -73,47 +121,6 @@ void reset(){
 
     printf("Reset Released. Starting execution...\n");
 }
-
-void main_loop(){   // 如果碰到 NPC_END或者NPC_CRASH都要自觉return出去
-    do{
-        tick();
-        top->check_halt(&endprog);
-        // 取EXU的
-        top->debug_read_all((int *)cpu.gpr, (int *)&cpu.pc, (int *)&cpu.mstatus, (int *)&cpu.mepc,
-                        (int *)&cpu.mcause, (int *)&cpu.mtvec, (long long *)&cpu.mcycle, &instr);    // 这里的p取的是exu的pc, 所以这里截取的流水线是exu接收到新instr时
-        top->check_error(&ifu_error, &lsu_error, &master_validation_error);
-        // EXU新收一个instr, 算作一个新instr
-        top->check_new_instr(&new_instr);
-        top->check_wen(&wen);
-
-        if(new_instr){
-            printf("PC: [0x%08x]\n", cpu.pc); 
-            // prt_gprs();    // 截取exu, 能够输出每一个instr对应的instr, pc, 但是gpr不一定是该instr对应的
-            instr_amt++;   // 截取exu的意义, 统计instr数.  
-        }
-        if(ifu_error || lsu_error || master_validation_error){
-            error_handler();
-            return;  // 这里直接return出去, 结束仿真
-        }
-        if(endprog){
-            Status = NPC_END;
-            printf("%s", ANSI_FMT("Hit ebreak instr, program end.\n", ANSI_FG_YELLOW));
-        }
-
-    #if DIFFTEST
-
-        if(wen){   // 这里进行difftest
-            tick();  // 再下一个周期, 才能够写回
-            top->difftest_read_gpr((int *)d_status.gpr, (int *)&d_status.pc);   // DPI 的签名是 int* / int*, pc 要取地址
-            pipeline_difftest_step();  // 驱动ref行进到位并且进行status的比较.  这里的ref不用nemu, 用单周期cpu
-        }
-
-    #endif
-
-
-    } while(!endprog);
-}
-
 
 void end_process(){
     final_check();
