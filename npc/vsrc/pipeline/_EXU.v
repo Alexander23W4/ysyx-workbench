@@ -83,7 +83,9 @@ module ysyx_26040135_EXU (
 
     input [31:0] bypass_wdata_wbu,
     input [4:0] bypass_rd_wbu,
-    input wbu_bypass_data_valid
+    input wbu_bypass_data_valid,
+
+    output reg ren   // 使能读
 );
 
     // RAW
@@ -173,7 +175,7 @@ module ysyx_26040135_EXU (
             state <= next;
             {mcycleh, mcycle} <= {mcycleh, mcycle} + 64'd1;
 
-            if(state == IDLE && in_valid && in_ready) begin
+            if(in_valid && in_ready) begin
                 in_ready <= 1'b0;
 
                 pc_save    <= pc;
@@ -293,36 +295,39 @@ module ysyx_26040135_EXU (
                 end
             end
 
+            if(state == EX) begin
+                if(csrrw_save) begin
+                    case(imm_save)  // case CSR addr
+                        32'h00000300: mstatus <= rdata1_ul;
+                        32'h00000305: mtvec <= rdata1_ul;
+                        32'h00000341: mepc <= rdata1_ul;
+                        32'h00000342: mcause <= rdata1_ul;
+                    endcase
+                end
+                else if (|{{5{csrrs_save}} & rs1_save}) begin
+                    case(imm_save) 
+                        32'h00000300: mstatus <= rdata1_ul | csr_rst_save;
+                        32'h00000305: mtvec <= rdata1_ul | csr_rst_save;
+                        32'h00000341: mepc <= rdata1_ul | csr_rst_save;
+                        32'h00000342: mcause <= rdata1_ul | csr_rst_save;
+                    endcase
+                end
+                else if (|{{5{csrrc_save}} & rs1_save}) begin
+                    case(imm_save) 
+                        32'h00000300: mstatus <= csr_rst_save & (~rdata1_ul);
+                        32'h00000305: mtvec <= csr_rst_save & (~rdata1_ul);
+                        32'h00000341: mepc <= csr_rst_save & (~rdata1_ul);
+                        32'h00000342: mcause <= csr_rst_save & (~rdata1_ul);
+                    endcase
+                end
 
-            if(csrrw_save && state == EX) begin
-                case(imm_save)  // case CSR addr
-                    32'h00000300: mstatus <= rdata1_ul;
-                    32'h00000305: mtvec <= rdata1_ul;
-                    32'h00000341: mepc <= rdata1_ul;
-                    32'h00000342: mcause <= rdata1_ul;
-                endcase
-            end
-            else if (|{{5{csrrs_save}} & rs1_save} && state == EX) begin
-                case(imm_save) 
-                    32'h00000300: mstatus <= rdata1_ul | csr_rst_save;
-                    32'h00000305: mtvec <= rdata1_ul | csr_rst_save;
-                    32'h00000341: mepc <= rdata1_ul | csr_rst_save;
-                    32'h00000342: mcause <= rdata1_ul | csr_rst_save;
-                endcase
-            end
-            else if (|{{5{csrrc_save}} & rs1_save} && state == EX) begin
-                case(imm_save) 
-                    32'h00000300: mstatus <= csr_rst_save & (~rdata1_ul);
-                    32'h00000305: mtvec <= csr_rst_save & (~rdata1_ul);
-                    32'h00000341: mepc <= csr_rst_save & (~rdata1_ul);
-                    32'h00000342: mcause <= csr_rst_save & (~rdata1_ul);
-                endcase
+                if(ecall_save) begin
+                    mepc <= pc_save;
+                    mcause <= 32'h0000000b;
+                end
             end
 
-            if(ecall_save && state == EX) begin
-                mepc <= pc_save;
-                mcause <= 32'h0000000b;
-            end
+
 
             if(state == BLOCK && single_rs && !gpr_read_valid) begin
                 if(rd_amt[rs1_save]) begin  // 两个的情况, 选最年轻的发
@@ -349,6 +354,7 @@ module ysyx_26040135_EXU (
         ebreak_end = 1'b0;
         flush = 1'b0;
         _new_instr = 1'b0;
+        ren = 1'b0;
         
         case (state)
             IDLE: begin
@@ -369,7 +375,6 @@ module ysyx_26040135_EXU (
                     ebreak_end = 1'b1;
                 end
             end
-
 
             BLOCK: begin   
                 if(gpr_read_valid) begin  // 没有RAW
@@ -403,8 +408,11 @@ module ysyx_26040135_EXU (
                 end
                 next = IDLE;
             end
-
         endcase
+
+        if(next == EX) begin
+            ren = 1'b1;
+        end
     end 
 
     // ------------------------ 控制RAW阻塞的相关信号  
@@ -427,13 +435,9 @@ module ysyx_26040135_EXU (
 
 
 
-    // ------------------------ EX阶段的组合计算逻辑(EX)
+    // ------------------------ EX阶段的组合计算逻辑(EX)    ⭐: 这里用来计算的信号已经全部是寄存器信号了, 所以不会有向前的组合路径延伸
 
     wire [31:0] rdata1_ul = bypass_active ? bypass_data : rdata1;   // EX阶段稳定
-
-    reg [31:0] new_pc;
-    reg [31:0] pc_next_dft;
-    reg [31:0] add_rst_w_save;
 
     wire [4:0] shamt_r = rdata2[4:0];
     wire [4:0] shamt_i = imm_save[4:0];
@@ -448,8 +452,8 @@ module ysyx_26040135_EXU (
     wire [31:0] and_rst  = rdata1_ul & rdata2;
     wire [31:0] andi_rst = rdata1_ul & imm_save;
 
-    wire [31:0] slt_rst   = {31'b0, ($signed(rdata1_ul) < $signed(rdata2))};
-    wire [31:0] sltu_rst  = {31'b0, (rdata1_ul < rdata2)};
+    wire [31:0] slt_rst   = {31'b0, cmp_lt};
+    wire [31:0] sltu_rst  = {31'b0, cmp_ltu};
     wire [31:0] slti_rst  = {31'b0, ($signed(rdata1_ul) < $signed(imm_save))};
     wire [31:0] sltiu_rst = {31'b0, (rdata1_ul < imm_save)};
 
@@ -461,18 +465,6 @@ module ysyx_26040135_EXU (
     wire [31:0] sra_rst   = $signed(rdata1_ul) >>> shamt_r;
     wire [31:0] srai_rst  = $signed(rdata1_ul) >>> shamt_i;
     
-
-    always @(posedge clock or posedge reset) begin
-        if(reset) begin
-            add_rst_w_save <= 32'b0;
-            pc_next_dft <= 32'b0;
-        end else begin
-            if(state == EX) begin
-                add_rst_w_save <= add_rst_w;
-                pc_next_dft <= pc_save + 32'd4;
-            end
-        end
-    end
 
     always @(*) begin
         if (lw_save || sw_save) begin
@@ -494,7 +486,7 @@ module ysyx_26040135_EXU (
         rd_out = rd_save;
 
         lsu_wdata = rdata2;
-        lsu_addr = add_rst_w;
+        lsu_addr = add_rst_w_save;
 
         _mstatus = mstatus;
         _mtvec = mtvec;
@@ -507,9 +499,10 @@ module ysyx_26040135_EXU (
         _pc = pc_save;
         _instr = instr_save;
 
+// ⭐: 大MUX, 待优化  and->or阵列(选并阵列)
         ic_wb_wdata = ({32{lui_save}} & imm_save) |   //
-                ({32{add_save | addi_save | auipc_save}} & add_rst_w) |
-                ({32{jalr_save | jal_save}} & (pc_save + 32'd4)) |   //
+                ({32{add_save | addi_save | auipc_save}} & add_rst_w_save) |
+                ({32{jalr_save | jal_save}} & pc_next_dft) |   //
                 ({32{sub_save}} & sub_rst) |
                 ({32{xor_inst_save}} & xor_rst) |
                 ({32{xori_save}} & xori_rst) |
@@ -531,9 +524,35 @@ module ysyx_26040135_EXU (
 
     end
 
+    reg [31:0] new_pc;
+    reg [31:0] pc_next_dft;
+    reg [31:0] add_rst_w_save;
+    reg cmp_lt;
+    reg cmp_eq;
+    reg cmp_ltu;
+
+    always @(posedge clock or posedge reset) begin
+        if(reset) begin
+            add_rst_w_save <= 32'b0;
+            pc_next_dft <= 32'b0;
+            cmp_lt <= 1'b0;
+            cmp_eq <= 1'b0;
+            cmp_ltu <= 1'b0;
+        end else begin
+            if(state == EX) begin
+                add_rst_w_save <= add_rst_w;
+                pc_next_dft <= pc_save + 32'd4;
+                cmp_lt <= ($signed(rdata1_ul) < $signed(rdata2));
+                cmp_ltu <= (rdata1_ul < rdata2);
+                cmp_eq <= (rdata1_ul == rdata2);
+            end
+        end
+    end
+
 // ⭐: pc_flush带来一个关键长路径, 以 add_rst_w_save 和 pc_next_dft为寄存器边界, 分成两段
     always @(*) begin
 
+// ⭐: 大MUX, 待优化
         if(jalr_save) begin
             new_pc = add_rst_w_save & ~32'h1;
         end
@@ -541,22 +560,22 @@ module ysyx_26040135_EXU (
             new_pc = add_rst_w_save;
         end
         else if(blt_save) begin
-            new_pc = ($signed(rdata1_ul) < $signed(rdata2)) ? add_rst_w_save : pc_next_dft;
+            new_pc = cmp_lt ? add_rst_w_save : pc_next_dft;
         end
         else if(beq_save) begin
-            new_pc = (rdata1_ul == rdata2) ? add_rst_w_save : pc_next_dft;
+            new_pc = cmp_eq ? add_rst_w_save : pc_next_dft;
         end
         else if(bne_save) begin
-            new_pc = (rdata1_ul != rdata2) ? add_rst_w_save : pc_next_dft;
+            new_pc = ~cmp_eq ? add_rst_w_save : pc_next_dft;
         end
         else if(bge_save) begin
-            new_pc = ($signed(rdata1_ul) >= $signed(rdata2)) ? add_rst_w_save : pc_next_dft;
+            new_pc = ~cmp_lt ? add_rst_w_save : pc_next_dft;
         end
         else if(bltu_save) begin
-            new_pc = (rdata1_ul < rdata2) ? add_rst_w_save : pc_next_dft;
+            new_pc = cmp_ltu ? add_rst_w_save : pc_next_dft;
         end
         else if(bgeu_save) begin
-            new_pc = (rdata1_ul >= rdata2) ? add_rst_w_save : pc_next_dft;
+            new_pc = ~cmp_ltu ? add_rst_w_save : pc_next_dft;
         end
 
         // system

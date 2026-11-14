@@ -96,17 +96,7 @@ module ysyx_26040135_AXI_LSU (
             state <= IDLE;
             aw_done <= 1'b0;
             w_done  <= 1'b0;
-            rdata_out <= 32'b0;
             error_save <= 2'b00;
-
-            io_save <= 1'b0;
-            io_type_save <= 2'b00;
-            read_is_u_save <= 1'b0;
-            rd_save <= 5'b00000;
-            lsu_data_save <= 32'b0;
-            lsu_addr_save <= 32'b0;
-            ic_wb_wdata_save <= 32'b0;
-            pc_out <= 32'b0;
 
             in_ready <= 1'b1;
             out_valid <= 1'b0;
@@ -122,7 +112,7 @@ module ysyx_26040135_AXI_LSU (
             aw_done <= aw_done_next;
             w_done  <= w_done_next;
 
-            if(state == IDLE && out_ready && out_valid) begin
+            if(out_ready && out_valid) begin
                 in_ready <= 1'b1;
                 out_valid <= 1'b0;
             end
@@ -131,7 +121,7 @@ module ysyx_26040135_AXI_LSU (
                 lsu_blcokb_cyc <= lsu_blcokb_cyc + 64'b1;
             end
 
-            if(state == IDLE && in_valid && in_ready) begin   // 接受并保存
+            if(in_valid && in_ready) begin   // 接受并保存
                 in_ready <= 1'b0;
 
                 io_save <= io;
@@ -155,19 +145,21 @@ module ysyx_26040135_AXI_LSU (
                 lsu_blockf <= 1'b0;
             end
 
-            if(state == R && bus.rvalid && bus.rresp == 2'b00) begin
-                rdata_out <= bus.rdata;
-                out_valid <= 1'b1;
+            if (state == R && bus.rvalid) begin
+                if (bus.rresp == 2'b00) begin
+                    rdata_out <= bus.rdata;
+                    out_valid <= 1'b1;
+                end else begin
+                    error_save <= bus.rresp;
+                end
             end
-            if(state == B && bus.bvalid && bus.bresp == 2'b00) begin  // 写指令, 写完直接恢复in_ready即可
-                in_ready <= 1'b1;
-            end
-
-            if(state == R && bus.rvalid && bus.rresp != 2'b00) begin
-                error_save <= bus.rresp; 
-            end
-            if(state == B && bus.bvalid && bus.bresp != 2'b00) begin
-                error_save <= bus.bresp;
+            
+            if (state == B && bus.bvalid) begin
+                if (bus.bresp == 2'b00) begin
+                    in_ready <= 1'b1;
+                end else begin
+                    error_save <= bus.bresp;
+                end
             end
 
             if(state != IDLE) begin
@@ -258,8 +250,8 @@ module ysyx_26040135_AXI_LSU (
             end
 
             R: begin
-                if(bus.rvalid == 1'b1) begin
-                    bus.rready = 1'b1;              
+                bus.rready = 1'b1;   
+                if(bus.rvalid == 1'b1) begin           
                     next = IDLE;
                 end
             end
@@ -277,42 +269,35 @@ module ysyx_26040135_AXI_LSU (
             end
 
             B: begin
+                bus.bready = 1'b1;
                 if(bus.bvalid == 1'b1) begin
-                    bus.bready = 1'b1;
                     next = IDLE;
                     sw_avail = 1'b1;
                 end
             end
 
-
             default: ;
         endcase
     end
 
-    wire [31:0] lw_rst, lbu_rst, lhu_rst, lb_rst, lh_rst;
-
     wire [31:0] lsu_rdata_shifted;
     assign lsu_rdata_shifted = rdata_out >> {lsu_addr_save[1:0], 3'b000};
 
-    assign lw_rst  = rdata_out;
-    assign lbu_rst = {24'b0, lsu_rdata_shifted[7:0]};
-    assign lhu_rst = {16'b0, lsu_rdata_shifted[15:0]};
-    assign lb_rst  = {{24{lsu_rdata_shifted[7]}}, lsu_rdata_shifted[7:0]};
-    assign lh_rst  = {{16{lsu_rdata_shifted[15]}}, lsu_rdata_shifted[15:0]};
+    wire is_word = (io_type_save == 2'b10);
+    wire is_half = (io_type_save == 2'b01);
+    wire is_byte = (io_type_save == 2'b00);
 
-    wire lw, lh, lhu, lbu, lb;
-    assign lw = (io_type_save == 2'b10);
-    assign lh = (io_type_save == 2'b01 && !read_is_u_save);
-    assign lhu = (io_type_save == 2'b01 && read_is_u_save);
-    assign lbu = (io_type_save == 2'b00 && read_is_u_save);
-    assign lb = (io_type_save == 2'b00 && !read_is_u_save);
+    wire [31:0] load_data =
+        is_word ? rdata_out :
+        is_half ? {{16{read_is_u_save ? 1'b0 : lsu_rdata_shifted[15]}},
+                   lsu_rdata_shifted[15:0]} :
+        is_byte ? {{24{read_is_u_save ? 1'b0 : lsu_rdata_shifted[7]}},
+                   lsu_rdata_shifted[7:0]} : 32'b0;
 
-    assign wdata = ic_wb_wdata_save |
-            ({32{lw}} & lw_rst) |
-            ({32{lbu}} & lbu_rst) |
-            ({32{lhu}} & lhu_rst) |
-            ({32{lb}} & lb_rst) |
-            ({32{lh}} & lh_rst);
-
+    assign wdata = (io_type_save == 2'b11) ? ic_wb_wdata_save : load_data;
+            
 endmodule
+
+
+
 

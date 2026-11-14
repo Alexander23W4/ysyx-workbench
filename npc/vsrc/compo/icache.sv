@@ -39,9 +39,18 @@ icache 的 hit的CPI 和 miss的CPI
 
 */
 
+/*
+一定要把cache的优化流程弄的非常熟, 做基于统计的优化, 
+cache这里的 block, set-associative, agorithm(替换算法), 时序优化减少hit-time, multi_level, write_buf, 总面积 的 优化永远都是重点
+cache一定是关键路径
+
+一定要熟用cachesim
+烂熟 统计->优化->统计->优化 的流程
+*/
+
 module ysyx_26040135_AXI_ICACHE (
-    ysyx_26040135_AXI4.slave bus,
-    ysyx_26040135_AXI4.master mbus,
+    ysyx_26040135_AXI4.slave bus,    // 接收IFU的请求
+    ysyx_26040135_AXI4.master mbus,   // ->系统总线
     input clock, 
     input reset,
 
@@ -50,12 +59,12 @@ module ysyx_26040135_AXI_ICACHE (
 );
 
 
-    `ifndef ICACHE_LINE_BYTES
-        `define ICACHE_LINE_BYTES 4
+    `ifndef ICACHE_LINE_BYTES   // 这个cache_line 是要整体传输的, 所以最好设置成总线带宽的倍数, 这样方便burst传输
+        `define ICACHE_LINE_BYTES 4    // 对应 OFFSET
     `endif
 
     `ifndef ICACHE_LINE_AMT
-        `define ICACHE_LINE_AMT 16
+        `define ICACHE_LINE_AMT 16    // 对应 INDEX
     `endif
 
     parameter ICACHE_LINE_BYTES = `ICACHE_LINE_BYTES;
@@ -64,61 +73,46 @@ module ysyx_26040135_AXI_ICACHE (
     localparam OFFSET_LEN      = $clog2(ICACHE_LINE_BYTES);     // 块内偏移位数
     localparam INDEX_LEN       = $clog2(ICACHE_LINE_AMT);       // 块索引位数
     localparam TAG_LEN         = 32 - INDEX_LEN - OFFSET_LEN;  // 标签位数
+
     localparam CACHE_LINE_BITS = ICACHE_LINE_BYTES * 8;         // 一行多少位
     localparam LINE_WORDS      = ICACHE_LINE_BYTES / 4;         // 一行几个 32 位字 = 突发拍数
-    localparam BEAT_LEN        = (LINE_WORDS > 1) ? $clog2(LINE_WORDS) : 1;
+
+    localparam BEAT_LEN        = (LINE_WORDS > 1) ? $clog2(LINE_WORDS) : 1;   // 表示突发拍数counter的位数
+
     localparam [7:0] ARLEN     = 8'(LINE_WORDS - 1);           // AXI 的 arlen = 拍数 - 1
 
 
-    // 可缓存区域的地址高位(见 ysyxsoc.h 的地址表)。两个区间都正好是从 0x?000_0000
-    // 开始的 256MB 对齐块, 所以直接看 addr[31:28] 就够了, 不用 32 位比较器。
-    localparam [3:0] FLASH_TAG = 4'h3;                         // flash 0x3000_0000~0x3fff_ffff
-    localparam [3:0] SDRAM_TAG0 = 4'hA, SDRAM_TAG1 = 4'hB;     // sdram 0xa000_0000~0xbfff_ffff
 
+    logic [CACHE_LINE_BITS-1:0] icache [0:ICACHE_LINE_AMT-1];     // icache
 
-    logic [CACHE_LINE_BITS-1:0] icache [0:ICACHE_LINE_AMT-1];
     logic [TAG_LEN-1:0]         tag    [0:ICACHE_LINE_AMT-1];
     logic                       valid  [0:ICACHE_LINE_AMT-1];
 
-    logic [31:0] araddr_save;
+
     logic [1:0]  rresp_save;
-    logic [3:0]  bid_save;                  // 写通道要回同一个 awid
-    logic [31:0] rdata_save;
-
-    logic [BEAT_LEN-1:0] beat;              // 突发读收到第几拍了
+    logic [BEAT_LEN-1:0] beat;              // 突发读收counter
 
 
 
-    // 从锁存下来的地址算出的三段(给"发起访存/填入/返回"这些晚于请求拍的动作用)
+// 下面的这些都是从bus.araddr开始的, bus.araddr是连着pc(reg)的, bus,araddr在ifu访存(icache)期间不会改变
+
     logic [TAG_LEN-1:0]   current_tag;
     logic [INDEX_LEN-1:0] current_index;
     logic [31:0]          current_word;     // 行内第几个 32 位字
 
-    assign current_tag   = araddr_save[31:INDEX_LEN+OFFSET_LEN];
-    assign current_index = araddr_save[INDEX_LEN+OFFSET_LEN-1:OFFSET_LEN];
-    // 字序号 = 偏移 >> 2; 块 = 4B 时 offset 只有 2 位, 右移完恒为 0
-    assign current_word  = 32'(araddr_save[OFFSET_LEN-1:0]) >> 2;   // 显式零扩展到 32 位再移位
+    assign current_tag   = bus.araddr[31:INDEX_LEN+OFFSET_LEN];
+    assign current_index = bus.araddr[INDEX_LEN+OFFSET_LEN-1:OFFSET_LEN];
+    assign current_word  = 32'(bus.araddr[OFFSET_LEN-1:0]) >> 2;   // 显式零扩展到 32 位再移位
 
-    // 突发读的起始地址: 对齐到这一行的开头
-    wire [31:0] line_addr = {araddr_save[31:OFFSET_LEN], {OFFSET_LEN{1'b0}}};
-    // 填入时用的位偏移
-    wire [31:0] beat_bit  = beat * 32;
+    // 突发读的起始地址
+    wire [31:0] line_addr = {bus.araddr[31:OFFSET_LEN], {OFFSET_LEN{1'b0}}};
 
-    // ⭐ 哪些取指允许写进 icache: 只有 flash 和 SDRAM。
-    //    其他区域(SRAM / CLINT / MMIO ...)只是"借道访存": 照样发请求、照样把数据返回给
-    //    IFU, 但不填行、不置 valid, 下次还要重新访存。
-    //    ⭐ 判据必须用锁存下来的 araddr_save, 不能用 bus.araddr: 后者是 master 当前
-    //      驱动的地址, 只在请求那一拍保证等于本笔事务的地址(现在 IFU 恰好一直举着 pc,
-    //      所以碰巧也对), 事务后半段不保证还指着同一笔。
-    //    ⭐ 只看高 4 位: 一行 4 位比较器, 比两个 32 位比较器省很多面积/延迟,
-    //      而且它挂在 OPERATE 的组合路径上(命中判断要用)。
-    wire [3:0] req_region = araddr_save[31:28];
-    wire req_cacheable = (req_region == FLASH_TAG) ||
-                         (req_region == SDRAM_TAG0) || (req_region == SDRAM_TAG1);
+
+
 
 
     typedef enum logic [2:0]{ 
-        IDLE, OPERATE, DRAM_AR, DRAM_R, RETURN, WRITE_W, WRITE_B
+        IDLE, MISS_AR, MISS_R, RETURN
     } state_t;
     state_t state, next;
 
@@ -128,57 +122,36 @@ module ysyx_26040135_AXI_ICACHE (
     always_ff @( posedge clock or posedge reset ) begin
         if(reset) begin
             state <= IDLE;
-            araddr_save <= '0;
-            rresp_save <= '0;
-            bid_save   <= '0;
-            beat       <= '0;
-            rdata_save <= '0;
 
             for (int i = 0; i < ICACHE_LINE_AMT; i++) begin
-                icache[i] <= '0;
-                tag[i]    <= '0;
-                valid[i]  <= 1'b0;
+                valid[i]  <= 1'b0;   // 只需给valid请零即可, 全部设置成脏数据
             end
+
         end else begin
             state <= next;
 
-            // ---- 收下取指请求(AR), 把地址锁起来 ----
-            // ⭐ 这里只能看 arvalid, 不能再 && arready: 拉 arready 的那一拍已经挪到
-            //    OPERATE 态了, 在 IDLE 拿 arready 当条件永远不成立 ->
-            //    araddr_save 一直是复位值 0, icache 会拿着地址 0x0 去访存 -> 挂死。
-            if(state == IDLE && bus.arvalid) begin
-                araddr_save <= bus.araddr;
-                rresp_save  <= 2'b00;       // 清掉上一次留下的错误码
-            end
-
-            // ---- 收下写地址(AW): 本模块不支持写, 只记 awid 用来回 bresp ----
-            if(state == IDLE && bus.awvalid) begin
-                bid_save <= bus.awid;
-            end
-
-            // ---- 突发读刚发出去, 拍号清零 ----
-            if(state == DRAM_AR && mbus.arvalid && mbus.arready) begin
+            if(state == IDLE && bus.arvalid) begin   // 清掉上一次访存的残留状态
+                rresp_save  <= 2'b00;       
                 beat <= '0;
             end
 
-            // ---- 突发读每一拍: 可缓存区域才按拍号填进这一行; 其他区域只把数据带回去 ----
-            if(state == DRAM_R && mbus.rvalid) begin
-                if(req_cacheable && mbus.rresp == 2'b00) begin
-                    icache[current_index][beat_bit +: 32] <= mbus.rdata;
+
+            // burst每一拍
+            if(state == MISS_R && mbus.rvalid) begin
+                if(mbus.rresp == 2'b00) begin
+                    icache[current_index][beat*32 +: 32] <= mbus.rdata;     // ⭐
+
                     if(mbus.rlast) begin
                         valid[current_index] <= 1'b1;   // 整行收齐了才算有效
                         tag[current_index]   <= current_tag;
                     end
                 end else begin
-                    // 不属于可缓存区域, 或者从设备报错: 不填行,
-                    // 数据/响应码直接存下来, RETURN 那拍原样交给 IFU
                     rresp_save <= mbus.rresp;
-                    rdata_save <= mbus.rdata;
                 end
                 beat <= mbus.rlast ? '0 : beat + 1'b1;
             end
 
-
+            // 设置脏数据(某些需要取值的地址被写了)
             if(sw_avail) begin
                 if(tag[sw_addr[INDEX_LEN+OFFSET_LEN-1:OFFSET_LEN]] == sw_addr[31:INDEX_LEN+OFFSET_LEN] && valid[sw_addr[INDEX_LEN+OFFSET_LEN-1:OFFSET_LEN]]) begin
                     valid[sw_addr[INDEX_LEN+OFFSET_LEN-1:OFFSET_LEN]] <= 1'b0;
@@ -205,13 +178,11 @@ module ysyx_26040135_AXI_ICACHE (
         bus.bid     = 4'b0;
 
         mbus.arvalid = 1'b0;
-        // 可缓存区域: 按行对齐发突发读, 一次把整行取回来;
-        // 不可缓存区域: 只取需要的那一个字(单拍), 没必要多读
-        mbus.araddr = req_cacheable ? line_addr : araddr_save;
+        mbus.araddr = line_addr;
         mbus.arid = 4'b0000;
-        mbus.arlen = req_cacheable ? ARLEN : 8'h00;   // 一行几个字就发几拍; 4B 块时 = 0
-        mbus.arsize = 3'b010;           // 每拍 4 字节
-        mbus.arburst = 2'b01;           // INCR: 多拍时地址要递增
+        mbus.arlen = ARLEN;   // burst拍
+        mbus.arsize = 3'b010;    // 每拍 4 字节
+        mbus.arburst = 2'b01;   // INCR: 地址递增突发  
         mbus.rready = 1'b0;
 
         mbus.awvalid = 1'b0;
@@ -225,43 +196,29 @@ module ysyx_26040135_AXI_ICACHE (
         mbus.wvalid = 1'b0;
         mbus.bready = 1'b0;
 
+        next = IDLE;
+
         case (state)
             IDLE: begin
-                // 取指优先: icache 的正事就是给 IFU 取指
                 if(bus.arvalid) begin
-                    next = OPERATE;
-                end
-                else if(bus.awvalid) begin
-                    // 本模块不支持写, 但按讲义要求也要把事务走完, 最后用 bresp=SLVERR 报错
-                    bus.awready = 1'b1;
-                    if(bus.wvalid) begin
-                        bus.wready = 1'b1;      // AW/W 同一拍来了就一起收下
-                        next = WRITE_B;
-                    end
-                    else begin
-                        next = WRITE_W;         // 只来了 AW, 去等写数据
+                    bus.arready = 1'b1;      // 首先tag要和当下同一个index的cache_line存储的tag要一样, 其次要valid (是干净数据)
+                    if(current_tag == tag[current_index] && valid[current_index] == 1'b1) begin 
+                        next = RETURN;      // cache hit
+                    end else begin
+                        next = MISS_AR;     // cache miss
                     end
                 end
             end
 
-            OPERATE: begin
-                bus.arready = 1'b1;     
-                // 只有可缓存区域才去查 tag/valid; 其他区域一律当 miss(而且也不会填行)
-                if(req_cacheable && valid[current_index] == 1'b1 && current_tag == tag[current_index]) begin
-                    next = RETURN;      // cache hit
-                end else begin
-                    next = DRAM_AR;     // cache miss(或者不在可缓存区域)
-                end
-            end
 
-            DRAM_AR: begin
+            MISS_AR: begin
                 mbus.arvalid = 1'b1;
                 if(mbus.arready) begin
-                    next = DRAM_R;
+                    next = MISS_R;
                 end
             end
 
-            DRAM_R: begin
+            MISS_R: begin
                 if(mbus.rvalid) begin
                     mbus.rready = 1'b1;
                     if(mbus.rlast) begin
@@ -272,34 +229,13 @@ module ysyx_26040135_AXI_ICACHE (
 
             RETURN: begin
                 bus.rvalid = 1'b1;
-                // 可缓存的从 cache 行里按 offset 选字; 不可缓存的用访存直接带回来的数据
-                bus.rdata = req_cacheable ? icache[current_index][current_word*32 +: 32]
-                                          : rdata_save;
-                bus.rresp = rresp_save;
-                bus.rlast = 1'b1;               // 单拍返回: 这一拍就是最后一拍
+                bus.rdata = icache[current_index][current_word*32 +: 32];    // ⭐
+                bus.rresp = rresp_save;           // 把存储器(如果有)的rresp带过来
                 if(bus.rready) begin
                     next = IDLE;
                 end
             end
 
-            WRITE_W: begin
-                // AW 已经收下了, 这里只等写数据(收下就丢)
-                if(bus.wvalid) begin
-                    bus.wready = 1'b1;
-                    next = WRITE_B;
-                end
-            end
-
-            WRITE_B: begin
-                bus.bvalid = 1'b1;
-                bus.bresp  = 2'b10;             // SLVERR: icache 只读, 不支持写
-                bus.bid    = bid_save;
-                if(bus.bready) begin
-                    next = IDLE;
-                end
-            end
-
-            default: next = IDLE;
         endcase
     end
 

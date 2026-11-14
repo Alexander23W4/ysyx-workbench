@@ -48,16 +48,15 @@ module ysyx_26040135_AXI_IFU (
 );
 
     // PMA +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
-    // 用 if 链代替 struct 数组初始化
+    
     function automatic reg is_executable(input [31:0] addr);
         begin
             is_executable = 1'b0;
-            if      (addr >= 32'h30000000 && addr < 32'h40000000) is_executable = 1'b1;  // Flash
-            else if (addr >= 32'ha0000000 && addr < 32'ha8000000) is_executable = 1'b1;  // SDRAM
-            else if (addr >= 32'h0f000000 && addr < 32'h0f002000) is_executable = 1'b1;  // SRAM
-            else if (addr >= 32'h80000000 && addr < 32'h80400000) is_executable = 1'b1;  // PSRAM
-            else if (addr >= 32'h20000000 && addr < 32'h20001000) is_executable = 1'b0;  // MROM
-            else if (addr >= 32'h10000000 && addr < 32'h10001000) is_executable = 1'b0;  // UART
+            if      (addr[31:28] == 4'h3)      is_executable = 1'b1;   // Flash
+            else if (addr[31:27] == 5'b10100)  is_executable = 1'b1;   // SDRAM
+            else if (addr[31:13] == 19'h07800) is_executable = 1'b1;   // SRAM
+            else if (addr[31:22] == 10'h200)   is_executable = 1'b1;   // PSRAM
+            else if (addr[31:12] == 20'h20000) is_executable = 1'b1;   // MROM
         end
     endfunction
 
@@ -96,7 +95,6 @@ module ysyx_26040135_AXI_IFU (
 
             out_instr <= '0;
             out_valid <= 1'b0;  
-            out_pc <= '0;
 
             error_save <= 2'b00;
             master_validation_error_save <= 1'b0;
@@ -147,7 +145,7 @@ module ysyx_26040135_AXI_IFU (
                 end
             end
 
-            if(state == IDLE) begin  // 如果都到IDLE了, 不肯能还存有flush_save, 直接监视flush即可
+            if(state == IDLE) begin  // 如果都到IDLE了, 不可能还存有flush_save, 直接监视flush即可
                 if(flush) begin
                     pc <= pc_flush;
                 end 
@@ -196,8 +194,8 @@ module ysyx_26040135_AXI_IFU (
             end
 
             R: begin
-                if(bus_rvalid == 1'b1) begin
-                    bus_rready = 1'b1;  
+                bus_rready = 1'b1;   // 原来是等rvalid才给rready, 现在直接给, 断掉组合环
+                if(bus_rvalid == 1'b1) begin 
                     next = IDLE;
                 end
             end
@@ -206,12 +204,5 @@ module ysyx_26040135_AXI_IFU (
         endcase
     end
 
-
-
-// assert +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
-
-// (SVA 断言在综合版里去掉)
-
-// assert +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
 
 endmodule

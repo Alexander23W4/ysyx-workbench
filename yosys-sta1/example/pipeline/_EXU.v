@@ -119,8 +119,8 @@ module ysyx_26040135_EXU (
     end
 
 
-    localparam IDLE = 0, BLOCK = 1, WAIT_END = 2, EX = 3;
-    reg [1:0] state, next;
+    localparam IDLE = 0, BLOCK = 1, WAIT_END = 2, EX = 3, BRANCH = 4;
+    reg [2:0] state, next;
 
     always @(posedge clock or posedge reset) begin
         if(reset) begin
@@ -217,8 +217,13 @@ module ysyx_26040135_EXU (
                 in_ready <= 1'b1;
             end
  
-            if(state == EX && is_nlwb) begin
+            if(state == BRANCH && is_nlwb) begin
                 in_ready <= 1'b1;
+            end
+
+            if(state == BRANCH && !is_nlwb) begin
+                // 只有ls和其他需要wb的instr需要转发, 其他指令直接返回(10个), 并且给ready
+                out_valid <= 1'b1;
             end
 
             if(wen) begin
@@ -246,13 +251,6 @@ module ysyx_26040135_EXU (
                     end else begin
                         rd_list[rd_wb_save] <= 1'b0;
                     end
-                end
-            end
-
-            if(state == BLOCK) begin
-                // 只有ls和其他需要wb的instr需要转发, 其他指令直接返回(10个), 并且给ready
-                if((next == EX) && !is_nlwb) begin
-                    out_valid <= 1'b1;  
                 end
             end
 
@@ -352,7 +350,11 @@ module ysyx_26040135_EXU (
                 end
             end
 
-            EX: begin   // 这时候取到的读取值才是正确的, 在这个周期进行正常的EX操作
+            EX: begin   // 现在就是把EX固定成两个周期, 还是只有跳转部分弄成2个周期(控制分野)
+                next = BRANCH;
+            end
+
+            BRANCH: begin
                 if(new_pc != pc_next_dft) begin
                     flush = 1'b1;
                 end
@@ -387,6 +389,10 @@ module ysyx_26040135_EXU (
 
     reg [31:0] new_pc;
     reg [31:0] pc_next_dft;
+    reg [31:0] add_rst_w_save;
+    reg cmp_lt;
+    reg cmp_eq;
+    reg cmp_ltu;
 
     wire [4:0] shamt_r = rdata2[4:0];
     wire [4:0] shamt_i = imm_save[4:0];
@@ -401,8 +407,8 @@ module ysyx_26040135_EXU (
     wire [31:0] and_rst  = rdata1_ul & rdata2;
     wire [31:0] andi_rst = rdata1_ul & imm_save;
 
-    wire [31:0] slt_rst   = {31'b0, ($signed(rdata1_ul) < $signed(rdata2))};
-    wire [31:0] sltu_rst  = {31'b0, (rdata1_ul < rdata2)};
+    wire [31:0] slt_rst   = {31'b0, cmp_lt};
+    wire [31:0] sltu_rst  = {31'b0, cmp_ltu};
     wire [31:0] slti_rst  = {31'b0, ($signed(rdata1_ul) < $signed(imm_save))};
     wire [31:0] sltiu_rst = {31'b0, (rdata1_ul < imm_save)};
 
@@ -414,6 +420,24 @@ module ysyx_26040135_EXU (
     wire [31:0] sra_rst   = $signed(rdata1_ul) >>> shamt_r;
     wire [31:0] srai_rst  = $signed(rdata1_ul) >>> shamt_i;
     
+    always @(posedge clock or posedge reset) begin
+        if(reset) begin
+            add_rst_w_save <= 32'b0;
+            pc_next_dft <= 32'b0;
+            cmp_lt <= 1'b0;
+            cmp_eq <= 1'b0;
+            cmp_ltu <= 1'b0;
+        end else begin
+            if(state == EX) begin
+                add_rst_w_save <= add_rst_w;
+                pc_next_dft <= pc_save + 32'd4;
+                cmp_lt <= ($signed(rdata1_ul) < $signed(rdata2));
+                cmp_ltu <= (rdata1_ul < rdata2);
+                cmp_eq <= (rdata1_ul == rdata2);
+            end
+        end
+    end
+
     always @(*) begin
         if (lw_save || sw_save) begin
             io_type = 2'b10;
@@ -438,8 +462,8 @@ module ysyx_26040135_EXU (
 
 
         ic_wb_wdata = ({32{lui_save}} & imm_save) |   //
-                ({32{add_save | addi_save | auipc_save}} & add_rst_w) |
-                ({32{jalr_save | jal_save}} & (pc_save + 32'd4)) |   //
+                ({32{add_save | addi_save | auipc_save}} & add_rst_w_save) |
+                ({32{jalr_save | jal_save}} & pc_next_dft) |
                 ({32{sub_save}} & sub_rst) |
                 ({32{xor_inst_save}} & xor_rst) |
                 ({32{xori_save}} & xori_rst) |
@@ -459,32 +483,34 @@ module ysyx_26040135_EXU (
                 ({32{sltiu_save}} & sltiu_rst) |
                 ({32{csrrw_save | csrrs_save | csrrc_save}} & csr_rst_save);
 
+    end
 
-        pc_next_dft = pc_save + 32'd4;
+// ⭐: pc_flush带来一个关键长路径, 以 add_rst_w_save 和 pc_next_dft为寄存器边界, 分成两段
+    always @(*) begin
 
         if(jalr_save) begin
-            new_pc = add_rst_w & ~32'h1;
+            new_pc = add_rst_w_save & ~32'h1;
         end
         else if(jal_save) begin
-            new_pc = add_rst_w;
+            new_pc = add_rst_w_save;
         end
         else if(blt_save) begin
-            new_pc = ($signed(rdata1_ul) < $signed(rdata2)) ? add_rst_w : pc_next_dft;
+            new_pc = cmp_lt ? add_rst_w_save : pc_next_dft;
         end
         else if(beq_save) begin
-            new_pc = (rdata1_ul == rdata2) ? add_rst_w : pc_next_dft;
+            new_pc = cmp_eq ? add_rst_w_save : pc_next_dft;
         end
         else if(bne_save) begin
-            new_pc = (rdata1_ul != rdata2) ? add_rst_w : pc_next_dft;
+            new_pc = ~cmp_eq ? add_rst_w_save : pc_next_dft;
         end
         else if(bge_save) begin
-            new_pc = ($signed(rdata1_ul) >= $signed(rdata2)) ? add_rst_w : pc_next_dft;
+            new_pc = ~cmp_lt ? add_rst_w_save : pc_next_dft;
         end
         else if(bltu_save) begin
-            new_pc = (rdata1_ul < rdata2) ? add_rst_w : pc_next_dft;
+            new_pc = cmp_ltu ? add_rst_w_save : pc_next_dft;
         end
         else if(bgeu_save) begin
-            new_pc = (rdata1_ul >= rdata2) ? add_rst_w : pc_next_dft;
+            new_pc = ~cmp_ltu ? add_rst_w_save : pc_next_dft;
         end
 
         // system
