@@ -15,6 +15,8 @@
 
     etrace:
 
+    btrace:
+
     最终打开 ring_log.txt, 填入
 
 
@@ -35,17 +37,8 @@ uint32_t mem_addr;
 int32_t content;
 int mtrace_flag = 0;
 
-
-/* ==========================================================================================
-   ⭐ pc_itrace: 只记录"指令流的 PC 序列"(简化版 itrace), 给 cachesim 用
-      - trace() 每执行一条指令就调一次 pc_itrace_record(pc)
-      - 攒够 PC_ITRACE_BATCH 个才 fopen 一次追加写: 既不用开超大数组,
-        也不用每条指令都开关一次文件
-      - 一行 10 个, 形如:   0x80000000 0x80000004 0x80000008 ...
-      - 第一次落盘用 "w" 把上一次跑的结果清掉, 之后都用 "a" 追加
-      - 程序结束由 end_process() 调 pc_itrace_finish() 把不足一批的尾巴也写出去
-      - 文件写在进程的工作目录下(从 AM 目录 make run 就在那个目录里)
-   ========================================================================================== */
+// ----------------------------------------------------------------------------
+// for pc_itrace.txt   cachesim
 #define PC_ITRACE_BATCH 1000
 
 static uint32_t pc_buf[PC_ITRACE_BATCH];
@@ -83,7 +76,7 @@ void pc_itrace_finish(void) {
         FILE *fp = fopen(PC_ITRACE_FILE, "w");
         if (fp != NULL) fclose(fp);
     } else if ((pc_total_cnt % 10) != 0) {
-        FILE *fp = fopen(PC_ITRACE_FILE, "a");   // 最后一行没满 10 个, 补个换行
+        FILE *fp = fopen(PC_ITRACE_FILE, "a");   
         if (fp != NULL) { fprintf(fp, "\n"); fclose(fp); }
     }
 
@@ -91,10 +84,106 @@ void pc_itrace_finish(void) {
            (unsigned long)pc_total_cnt, PC_ITRACE_FILE);
 }
 
+// ----------------------------------------------------------------------------
+// btrace   for branch prediction 分支预测      (多周期 CPU / vsrc_m 环境)
+// 只要遇到 b-type 的指令, 就写入, 每行一个: 当前pc, 汇编, instr(16进制), next_pc(下一跳), 是否跳转(0/1)
+//
+// csrc_m 的 exec_once() 是"一条指令执行一次", 所以 trace() 也是每条指令调用一次:
+//     pc       (全局)  = 这条指令的 pc      (exec_once 开头 pc = cpu.pc)
+//     instr           = 这条指令本身        (这条指令 FETCH 完拿到的 __instr)
+//     cpu.pc          = 这条指令的 next_pc (UDPC 更新后的 pc)
+// 所以这里不需要去重/挂起, 直接判断:
+//     b-type(opcode 1100011) -> 写一行; taken = (next_pc != pc + 4)
+// ----------------------------------------------------------------------------
+#define BTRACE_BATCH 1000
+
+typedef struct {
+    uint32_t pc;
+    uint32_t instr;
+    uint32_t next_pc;
+    int      taken;
+} btrace_rec_t;
+
+static btrace_rec_t bt_buf[BTRACE_BATCH];
+static int      bt_buf_cnt   = 0;
+static uint64_t bt_total_cnt    = 0;
+static uint64_t bt_taken_cnt    = 0;   // 跳转的分支数
+static uint64_t bt_notaken_cnt  = 0;   // 没跳的分支数
+static int      bt_opened       = 0;
+
+
+static int is_btype(uint32_t ins) { return (ins & 0x7Fu) == 0x63u; }   // opcode = 1100011
+
+static void btrace_flush(void) {
+    if (bt_buf_cnt == 0) return;
+
+    FILE *fp = fopen(BTRACE_FILE, bt_opened ? "a" : "w");
+    if (fp == NULL) return;
+    bt_opened = 1;
+
+    for (int i = 0; i < bt_buf_cnt; i++) {
+        // 反汇编: 复用 itrace 用的 disassemble()
+        char    asm_buf[128];
+        uint8_t code[4];
+        uint32_t ins = bt_buf[i].instr;
+        code[0] = (uint8_t)(ins      );
+        code[1] = (uint8_t)(ins >>  8);
+        code[2] = (uint8_t)(ins >> 16);
+        code[3] = (uint8_t)(ins >> 24);
+        asm_buf[0] = '\0';
+        disassemble(asm_buf, (int)sizeof(asm_buf), bt_buf[i].pc, code, 4);
+
+        fprintf(fp, "0x%08x   %-28s   0x%08x   0x%08x   %d\n",
+                bt_buf[i].pc, asm_buf, bt_buf[i].instr, bt_buf[i].next_pc, bt_buf[i].taken);
+        bt_total_cnt++;
+    }
+    fclose(fp);
+    bt_buf_cnt = 0;
+}
+
+static void btrace_emit(uint32_t pc_val, uint32_t instr_val, uint32_t next_val, int taken) {
+    if (bt_buf_cnt == BTRACE_BATCH) btrace_flush();
+    bt_buf[bt_buf_cnt].pc      = pc_val;
+    bt_buf[bt_buf_cnt].instr   = instr_val;
+    bt_buf[bt_buf_cnt].next_pc = next_val;
+    bt_buf[bt_buf_cnt].taken   = taken;
+    bt_buf_cnt++;
+
+    if (taken) bt_taken_cnt++;
+    else       bt_notaken_cnt++;
+}
+
+void btrace_record(uint32_t pc_val, uint32_t instr_val, uint32_t next_pc) {
+    if (!is_btype(instr_val)) return;        // 只统计 b-type
+
+    // 分支只可能落到 pc+4 或跳转目标, 所以这里判断就是"跳没跳"
+    btrace_emit(pc_val, instr_val, next_pc,
+                (next_pc != pc_val + 4u) ? 1 : 0);
+}
+
+void btrace_finish(void) {
+    btrace_flush();                          // 不足一批的尾巴
+
+    if (!bt_opened) {                        // 一条都没记到: 至少建个空文件
+        FILE *fp = fopen(BTRACE_FILE, "w");
+        if (fp != NULL) fclose(fp);
+    }
+
+    printf("[BTRACE] %lu 条 b-type -> %s\n",
+           (unsigned long)bt_total_cnt, BTRACE_FILE);
+
+    double denom = (bt_total_cnt > 0) ? (double)bt_total_cnt : 1.0;
+    printf("[BTRACE] taken     = %lu (%.2f%%)\n",
+           (unsigned long)bt_taken_cnt,   100.0 * (double)bt_taken_cnt   / denom);
+    printf("[BTRACE] not taken = %lu (%.2f%%)\n",
+           (unsigned long)bt_notaken_cnt, 100.0 * (double)bt_notaken_cnt / denom);
+}
+
+// ----------------------------------------------------------------------------
 
 void trace(){
-    // ⭐ 顺便把这条指令的 PC 记进 pc_itrace(cachesim 的输入)
     pc_itrace_record(pc);
+    btrace_record(pc, (uint32_t)instr, cpu.pc);  // pc=这条指令的pc, instr=这条指令, cpu.pc=它的 next_pc
 
     // 用iringbuf, 每周期填入到 iringbuf里面, 最终将ring里面的东西输出出去
 

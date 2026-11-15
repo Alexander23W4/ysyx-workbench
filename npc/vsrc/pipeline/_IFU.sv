@@ -19,13 +19,8 @@
 
 /*
 -> 设计:
-分支预测失败处理
-
--> 保证流水线的性能: 
-
-每一级都要确定 时钟边界 (时钟边界寄存器 组合逻辑长度, 最长组合逻辑长度)   有没有专门的工具(或者在综合报告里面)查看哪个组合路径最长
-
-所需时钟数
+分支预测算法
+BTFN(Backward Taken, Forward Not-taken)  认为分支指令更倾向于向上跳, 不倾向于向下跳
 */
 
 module ysyx_26040135_AXI_IFU (
@@ -55,7 +50,13 @@ module ysyx_26040135_AXI_IFU (
     output reg [63:0] ifu_work_cyc,
     output reg [63:0] ifu_block_cyc,
 
-    input cbi
+    input cbi,
+
+    input bt_valid,
+    input [31:0] b_pc,
+    input [31:0] b_target,
+
+    output reg taken
 );
 
     // PMA +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
@@ -70,7 +71,25 @@ module ysyx_26040135_AXI_IFU (
 
     // PMA +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
 
+    // BTB +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
 
+    reg [31:0] btb_pc [1:0];
+    reg [31:0] btb_target [1:0];
+    reg [1:0] valid;
+
+    always @(posedge clock or posedge reset) begin
+        if(reset) begin
+            valid <= 2'b00;
+        end else begin
+            if(bt_valid) begin
+                btb_pc[b_pc[2]] <= b_pc;
+                btb_target[b_pc[2]] <= b_target;
+                valid[b_pc[2]] <= 1'b1;
+            end
+        end
+    end
+
+    // BTB +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
 
     // 外部控制信号与返回外部的信号:
     reg master_validation_error_save;
@@ -163,7 +182,17 @@ module ysyx_26040135_AXI_IFU (
                end 
                else begin
                     out_valid <= 1'b1; 
-                    pc <= pc + 32'd4;
+
+                    if(pc == btb_pc[pc[2]] && valid[pc[2]]) begin   // btb 命中
+                        if(pc > btb_target[pc[2]]) begin
+                            pc <= btb_target[pc[2]];   // BT
+                            taken <= 1'b1;
+                        end
+                    end else begin
+                        pc <= pc + 32'd4;  // FN & default
+                        taken <= 1'b0;
+                    end
+
                     out_pc <= pc;
                     out_instr <= instr;
                end
@@ -184,7 +213,7 @@ module ysyx_26040135_AXI_IFU (
             
         case(state)
             IDLE: begin  // IFU 的 IDLE的作用就是等ready握手
-                if(out_ready && !cbi) begin   
+                if((out_ready && !cbi) || (flush && cbi)) begin   
                     next = FETCH;
                 end
             end
@@ -211,3 +240,5 @@ module ysyx_26040135_AXI_IFU (
 
 
 endmodule
+
+
