@@ -171,10 +171,24 @@ void statistical_print(){
     // 各级 stall 占总周期数的比例
     double total_cyc = (double)cpu.mcycle;
     double pct = (total_cyc > 0.0) ? 100.0 / total_cyc : 0.0;
+
     printf("[IFU_STALL] %u (%.2f%%)\n", ifu_stall, (double)ifu_stall * pct);
     printf("[EXU_STALL] %u (%.2f%%)\n", exu_stall, (double)exu_stall * pct);
     printf("[LSU_STALL] %u (%.2f%%)\n", lsu_stall, (double)lsu_stall * pct);
     printf("[WBU_STALL] %u (%.2f%%)\n", wbu_stall, (double)wbu_stall * pct);
+    printf("[FETCH] %u\n", fetch_amt);
+    printf("[FLUSH] %u\n", flush_amt);
+    printf("[FLUSH_IFU_BLK] %u\n", flush_ifu_blk_amt);
+    printf("[FLUSH_IFU_BLK_FLG] %u\n", flush_ifu_blk_flg_amt);
+    printf("[POSSIBLE_BRANCH] %u\n", possible_branch_instr_amt);
+    printf("[COMPULSORY_BRANCH] %u\n", compulsory_branch_amt);
+    printf("[OPTIMISIBLE_BRANCH] %u\n", optimisible_branch_amt);
+
+    double mispred = (double)flush_amt - (double)compulsory_branch_amt;
+    if (mispred < 0.0) mispred = 0.0;
+    double br_acc = (optimisible_branch_amt != 0)
+                  ? 100.0 * (1.0 - mispred / (double)optimisible_branch_amt) : 0.0;
+    printf("[BRANCH_PRED_ACC] %.2f%%\n", br_acc);
 }
 
 
@@ -193,6 +207,7 @@ void scope_init(void) {
     //     printf("[DPI] ERROR: scope not found (顶层必须是 difftest_top, 实例名必须是 soc / u_ref)\n");
     //     assert(0);
     // }
+
     if (g_dut_scope == NULL) {
         printf("[DPI] ERROR: scope not found\n");
         assert(0);
@@ -209,7 +224,7 @@ void scope_use_ref(void) {
     svSetScope(g_ref_scope);
 }
 
-void check_stall(){
+void cal_stall(){
     if(!ifu_out_valid && exu_in_ready && !exu_out_valid && lsu_in_ready && !lsu_out_valid && wbu_in_ready){
         ifu_stall++;
     }
@@ -221,6 +236,30 @@ void check_stall(){
     }
     if(ifu_out_valid && !exu_in_ready && exu_out_valid && !lsu_in_ready && lsu_out_valid && !wbu_in_ready){
         wbu_stall++;
+    }
+}
+
+void cal_flush(){
+    if(flush){
+        flush_amt++;
+    }
+    if(fetch_done){
+        fetch_amt++;
+    }
+    if(flush_ifu_blk){
+        flush_ifu_blk_amt++;
+    }
+    if(flush_ifu_blk_flg){
+        flush_ifu_blk_flg_amt++;
+    }
+    if(possible_branch_instr){
+        possible_branch_instr_amt++;
+    }
+    if(compulsory_branch){
+        compulsory_branch_amt++;
+    }
+    if(optimisible_branch){
+        optimisible_branch_amt++;
     }
 }
 

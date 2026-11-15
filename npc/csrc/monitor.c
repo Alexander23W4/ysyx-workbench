@@ -27,6 +27,30 @@ uint32_t exu_stall = 0;
 uint32_t lsu_stall = 0;
 uint32_t wbu_stall = 0;
 
+/*
+多少比例的已经fetch的instr会被flush
+多少比例的flush在到来的时候, 还要受ifu阻挡, 变成flush_save, 也可以统计flush_save存在的时间, 看flush_save被阻挡多长时间, 那么如果flush数量变少, 有多少提高
+看现在可能产生flush的指令有多少, 最终产生flush的比例有多少, flush占比有多少, 改善branch-prediction算法可能带来多少提升
+
+*/
+int fetch_done = 0;
+int flush = 0;
+int flush_ifu_blk = 0;
+int flush_ifu_blk_flg = 0;
+int possible_branch_instr = 0;
+int compulsory_branch = 0;
+int optimisible_branch = 0;
+
+uint32_t fetch_amt = 0;
+uint32_t flush_amt = 0;
+uint32_t flush_ifu_blk_amt = 0;
+uint32_t flush_ifu_blk_flg_amt = 0;
+uint32_t possible_branch_instr_amt = 0;
+uint32_t compulsory_branch_amt = 0;
+uint32_t optimisible_branch_amt = 0;
+
+
+
 void _init(int argc, char** argv){
     parse_args(argc, argv);  
     load_flash(image_path); 
@@ -37,7 +61,10 @@ void main_loop(){   // 如果碰到 NPC_END或者NPC_CRASH都要自觉return出�
     do{
         tick();
         top->check_pipeline_bottleneck(&ifu_out_valid, &exu_in_ready, &exu_out_valid, &lsu_in_ready, &lsu_out_valid, &wbu_in_ready);
-        check_stall();
+        cal_stall();
+        
+        top->check_flush(&flush, &fetch_done, &flush_ifu_blk, &flush_ifu_blk_flg, &possible_branch_instr, &compulsory_branch, &optimisible_branch);
+        cal_flush();
         
         top->check_halt(&endprog);
         // 取EXU的
@@ -49,7 +76,7 @@ void main_loop(){   // 如果碰到 NPC_END或者NPC_CRASH都要自觉return出�
         top->check_wen(&wen);
 
         if(new_instr){
-            printf("PC: [0x%08x]\n", cpu.pc); 
+            // printf("PC: [0x%08x]\n", cpu.pc); 
             // prt_gprs();    // 截取exu, 能够输出每一个instr对应的instr, pc, 但是gpr不一定是该instr对应的
             instr_amt++;   // 截取exu的意义, 统计instr数.  
         }

@@ -62,7 +62,7 @@ INCLUDE_PATHS=-I./vsrc -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/r
 
 # ------------------------------------------------------------------------------------------------------
 
-ICACHE_LINE_BYTES ?= 8
+ICACHE_LINE_BYTES ?= 16
 ICACHE_LINE_AMT   ?= 8
 
 # 传进verilator
@@ -88,7 +88,7 @@ CROSS_COMPILE ?= riscv64-linux-gnu-
 
 WAVE_FILE  ?= wave.vcd
 WAVE_START ?= 0
-WAVE_END   ?= 3000
+WAVE_END   ?= 590
 WAVE_HALF_PERIOD ?= 1
 
 GTKW_FILE  ?= wave.gtkw

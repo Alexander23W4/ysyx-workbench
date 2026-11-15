@@ -85,6 +85,14 @@ module ysyx_26040135_AXI_IFU (
 
     assign fetch_addr = pc;
 
+    wire _flush;
+    reg  _fetch_done;    // 代表IFU 完成了一次fetch
+    reg  _flush_ifu_blk;
+    reg  _flush_ifu_blk_flg;
+
+    assign _flush = flush;
+
+
     // 状态
     typedef enum logic [1:0]{ 
         IDLE, FETCH
@@ -168,6 +176,9 @@ module ysyx_26040135_AXI_IFU (
 
         next = state;
         fetch_valid = 1'b0;
+        _fetch_done = 1'b0;
+        _flush_ifu_blk = 1'b0;
+        _flush_ifu_blk_flg = 1'b0;
             
         case(state)
             IDLE: begin  // IFU的 IDLE的作用就是等ready握手
@@ -179,12 +190,20 @@ module ysyx_26040135_AXI_IFU (
             FETCH: begin
                 fetch_valid = 1'b1;
                 if(instr_valid) begin
+                    _fetch_done = 1'b1;
                     next = IDLE;
                 end
             end
 
             default: ;
         endcase
+
+        if(flush && (state == FETCH && !instr_valid)) begin  // flush_save 是给正在访存, 不能及时冲刷准备的
+            _flush_ifu_blk = 1'b1;
+        end 
+        if(flush_save) begin
+            _flush_ifu_blk_flg = 1'b1;    
+        end
     end
 
 
