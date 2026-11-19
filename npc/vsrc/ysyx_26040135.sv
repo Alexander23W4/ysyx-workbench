@@ -41,7 +41,7 @@ ChipLink MEM	      0xc000_0000~0xffff_ffff
 流水线存在以下三种冒险, 为了避免冒险, 就会造成阻塞, 降低流水线的效率
 
 结构冒险: 寄存器读只有 EX 用, 寄存器写只有 WB 用, 不会冲突
-        存储器, IF 和 LS 的同时访问读通道会有结构冒险, Xbar采用LSU优先 (至于更复杂的调度策略先留着)
+        存储器, IF 和 LS 的同时访问读通道会有结构冒险, Xbar采用IFU优先 (至于更复杂的调度策略先留着)
 
 数据冒险: RAW 
     寄存器RAW[WB]: 存下还没写的寄存器, 每次读寄存器都遍历, 如果有还没写完(发生RAW)就阻塞  (只要把 in.ready 和 out.valid 置为无效即可)
@@ -82,44 +82,66 @@ ChipLink MEM	      0xc000_0000~0xffff_ffff
 乱序多发射      如果一个指令因为各种原因被阻塞(io依赖, 访存..), 那么先进行后面的指令   (乱序可以尝试下, 多发射需要多个功能部件, 面积不允许)
 尽可能把存在io依赖的多个指令放得最开[编译器]
 
-
-设置性能计数器: 
-每一级的工作时长占比  被阻塞因素占比(EXU的 gpr依赖阻塞, 被LSU阻塞, 被WBU阻塞)
-每种指令的产生比例
-CPI(P)
 */
 
 /*
 先明确流片的面积和时序要求    23000(25000)um2   
     [yzh的参考设计在添加icache后面积为22730, 同时频率可以达到1081MHz, 运行microbench显示的Total time为4.49s.]
 
-改WBW, 完成初始版本的形式化验证
-做出来npc的可留片版本, 看懂面积, 时序, 最长路径(C)
 
-优化:
-
-⭐ pipeline: 
-lsu支持 sw 并行 (SS)
-将内存读口x2, 支持lsu和ifu同时读取 (SS)
-解决WBW, 将wbu算法改成简单阻塞, 不要列可能性. 或者尝试开发 register renaming  (DHS)
-分支预测算法 (CS)
-尝试乱序(DHS)
+B5现阶段实际优化方案:
 
 ⭐ Cache:
-cache的优化, 替换算法, block, set-associative, 大小
+    替换算法, block, set, set-associative, 大小, 预取
 
-⭐ 如果是强制跳转, IDU得到结果之后, 就告诉IFU不要继续fetch了, 停下来
 
-⭐ LSU支持同时读写
+⭐(必须实现) 错误处理, 比如bresp != 2'b00, 怎么处理    (纯硬件)  
+这个讲义里面要求实现了, 要是通过修改mret到当前阶段pc, 并且修改mcause来实现, 并对现有残余进行冲刷.
 
-⭐ 看看能不能把gpr压缩到16个  去掉一半的寄存器 ⭐⭐⭐
+指令可能会在推测执行时抛出异常, 但如果推测错误, 那实际上这条指令不应该被执行, 所抛出的异常也不应该被处理. 
+现在推测执行只有可能是IFU, IFU对应的异常有0和1
+如果IFU握手提交了这个instr, 那么这个instr肯定是有效的, 这时如果他出现exception, 再报错
 
-⭐ C:
-最后优化时钟周期
+因此, 在异常处理过程中需要更新处理器状态的操作, 都需要等到确认推测正确后, 才能真正进行, 包括写入mepc, mcause, 跳转到mtvec所指示的位置等.
 
-⭐ 错误处理, 比如bresp != 2'b00, 怎么处理    (纯硬件)
+当下实现这些:
+异常号	异常描述	最早产生的部件
+0	Instruction address misaligned	IFU    @
+1	Instruction access fault	IFU      @
+2	Illegal Instruction	IDU   @
+4	Load address misaligned	LSU
+5	Load access fault	LSU
+6	Store/AMO address misaligned	LSU
+7	Store/AMO access fault	LSU
+11	Environment call from M-mode	IDU  @
+
 
 优化RTL的写法, verilog的省A & PW的方法
+避免优先级mux
+
+
+
+权衡一下面积, 看要不要去掉bypass(DHS)
+*/
+
+/*
+⭐ B阶段考核准备:
+
+弄完最后一点点PPA优化, 还有exception handler
+
+研究节省PAP的rtl写法, 优化rtl
+
+做完讲义B-extra内容, 满足流片需求
+
+熟读B阶段所有代码
+
+强化debug工具
+
+
+⭐ 后续:
+研究rocketchip的设计框图和rtl
+
+阅读计算的本质, 重新精度ysyx代码和riscv开放架构设计之道, 重点注意gcc-flag, 每个flag对IPC的作用
 */
 
 module ysyx_26040135(
@@ -200,26 +222,6 @@ module ysyx_26040135(
 
 );
 
-/*
-让流水线寄存器先跑起来, verilator先跑起来
-
-通过形式化验证后, 我们的重点应该放在通过仿真和综合获取关键数据: 性能计数器(I,P), 面积, C(关键组合路径), 功耗
-
-跑通所有tb, 并且弄好verilator仿真环境所有debug-infra + 波形debug醇熟
-
-把rtl弄成可综合的, 然后看关键组合路径, 消减时钟频率
-
-研究节省PAP的rtl写法
-
-研究rocketchip的设计框图和rtl
-
-阅读计算的本质, 重新精度ysyx代码和riscv开放架构设计之道, 重点注意gcc-flag, 每个flag对IPC的作用
-
-形式化验证
-
-读CAAQ
-*/
-
 
 // 引出到verilator顶层的信号写在这里
     wire [32*16-1:0] dbg_reg;   
@@ -231,7 +233,6 @@ module ysyx_26040135(
 
     wire [1:0]  __ifu_error;     
     wire        __ifu_master_validation_error;    
-    wire [1:0]  __lsu_error;   
 
     wire __ebreak_end;
     wire _wen;   // 用于确定difftest时机
@@ -265,7 +266,9 @@ module ysyx_26040135(
         .instr_valid(instr_valid),
         .instr(instr_icache),
         .fetch_error(fetch_error),
-        .fetch_addr(fetch_addr)
+        .fetch_addr(fetch_addr),
+
+        .icache_flush(icache_flush)
     );
 
     wire fetch_valid;
@@ -273,6 +276,9 @@ module ysyx_26040135(
     wire [31:0] instr_icache;
     wire [1:0] fetch_error;
     wire [31:0] fetch_addr;
+    wire icache_flush;
+    wire lsu_exception;
+    assign lsu_exception = lsu_exception_4 | lsu_exception_5 | lsu_exception_6 | lsu_exception_7;
 
     ysyx_26040135_AXI_IFU ifu (
         .clock(clock),
@@ -299,13 +305,31 @@ module ysyx_26040135(
         .bt_valid(bt_valid),
         .b_pc(b_pc),
         .b_target(b_target),
-        .taken(taken)
+        .taken(taken),
+
+        .fence_i_flush(fence_i_flush),
+        .icache_flush(icache_flush),
+
+        .mtvec(mtvec),
+        .ifu_exception_0(ifu_exception_0),
+        .ifu_exception_1(ifu_exception_1),
+        .ifu_exception_pc(ifu_exception_pc),
+
+        .idu_instr_valid(idu_instr_valid),
+        .idu_exception_2(idu_exception_2),
+
+        .lsu_exception(lsu_exception)
     ); 
 
     wire bt_valid;
     wire [31:0] b_pc;
     wire [31:0] b_target;
     wire taken;
+    wire        idu_instr_valid;      // IFU -> IDU: 给 IDU 的 instr 有效
+    wire        idu_exception_2;      // IDU -> IFU/EXU: 非法指令(exception 2)
+    wire [31:0] mtvec;          // EXU -> IFU: 异常入口
+    wire        ifu_exception_0, ifu_exception_1;
+    wire [31:0] ifu_exception_pc;
 
     wire [63:0] ifu_work_cyc, ifu_block_cyc;
 
@@ -332,7 +356,10 @@ module ysyx_26040135(
         .rd(rd), .rs1(rs1), .rs2(rs2), .imm(imm),
         .out_instr(instr_de),
         .taken(taken),
-        .taken_out(taken_de)
+        .taken_out(taken_de),
+
+        .idu_instr_valid(idu_instr_valid),
+        .idu_exception_2(idu_exception_2)
     );
 
     wire valid_de, ready_de;
@@ -397,12 +424,33 @@ ysyx_26040135_EXU exu (
     .bt_valid(bt_valid),
     .b_pc(b_pc),
     .b_target(b_target),
-    .taken(taken_de)
+    .taken(taken_de),
+
+    .fence_i_flush(fence_i_flush),
+
+    .mtvec_out(mtvec),
+    .ifu_exception_pc(ifu_exception_pc),
+    .ifu_exception_0(ifu_exception_0),
+    .ifu_exception_1(ifu_exception_1),
+
+    .idu_exception_2(idu_exception_2),
+
+    .lsu_exception_4(lsu_exception_4),
+    .lsu_exception_6(lsu_exception_6),
+    .lsu_exception_5(lsu_exception_5),
+    .lsu_exception_7(lsu_exception_7),
+    .lsu_exception_pc(lsu_pc_out)
 );
     wire [63:0] exu_blockf_cyc, exu_blcokbl_cyc, exu_work_cyc;
     wire is_ls;
     wire lsu_bypass_data_valid;
     wire ren;
+    wire fence_i_flush;
+
+    wire lsu_exception_4;
+    wire lsu_exception_6;
+    wire lsu_exception_5;
+    wire lsu_exception_7;
 
 
     ysyx_26040135_dbg_register GPR(
@@ -452,7 +500,6 @@ ysyx_26040135_EXU exu (
         .out_valid(valid_lw),
         .out_ready(ready_lw),
 
-        .__error(__lsu_error),
         .wdata(wdata_lw),
         .rd_out(rd_lsu),
         .lsu_bypass_data_valid(lsu_bypass_data_valid),
@@ -461,7 +508,12 @@ ysyx_26040135_EXU exu (
         .lsu_blockf_cyc(lsu_blockf_cyc),
         .lsu_blcokb_cyc(lsu_blcokb_cyc),
         .lsu_work_cyc(lsu_work_cyc),
-        .lsu_blockfs(lsu_blockf)
+        .lsu_blockfs(lsu_blockf),
+
+        .lsu_exception_4(lsu_exception_4),
+        .lsu_exception_6(lsu_exception_6),
+        .lsu_exception_5(lsu_exception_5),
+        .lsu_exception_7(lsu_exception_7)
     );
 
     wire valid_lw, ready_lw;

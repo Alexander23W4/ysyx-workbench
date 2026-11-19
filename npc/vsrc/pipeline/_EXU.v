@@ -91,9 +91,26 @@ module ysyx_26040135_EXU (
     output reg [31:0] b_pc,
     output reg [31:0] b_target,
 
-    input taken
+    input taken,
+    output reg fence_i_flush,
 
+    output [31:0] mtvec_out,
+
+    input [31:0] ifu_exception_pc,
+    input ifu_exception_0,
+    input ifu_exception_1,
+
+    input idu_exception_2,
+
+    input lsu_exception_4,
+    input lsu_exception_6,
+
+    input lsu_exception_5,
+    input lsu_exception_7,
+
+    input [31:0] lsu_exception_pc   // 这里连接lsu的pc_out  
 );
+
     reg  _possible_branch_instr;
     reg  _compulsory_branch;
     reg  _optimisible_branch;
@@ -135,6 +152,8 @@ module ysyx_26040135_EXU (
     reg [31:0] csrw_rst;
 
     reg taken_save;
+
+    assign mtvec_out = mtvec;
 
 
 
@@ -184,179 +203,212 @@ module ysyx_26040135_EXU (
             state <= IDLE;
 
         end else begin
-            state <= next;
             {mcycleh, mcycle} <= {mcycleh, mcycle} + 64'd1;
 
-            if(in_valid && in_ready) begin
-                in_ready <= 1'b0;
-
-                pc_save    <= pc;
-                instr_save <= instr;
-                imm_save   <= imm;
-
-                rd_save    <= rd;
-                rs1_save   <= rs1;
-                rs2_save   <= rs2;
-
-                add_save      <= add;
-                addi_save     <= addi;
-                sub_save      <= sub;
-                lui_save      <= lui;
-                auipc_save    <= auipc;
-                and_inst_save <= and_inst;
-                or_inst_save  <= or_inst;
-                xor_inst_save <= xor_inst;
-                andi_save     <= andi;
-                ori_save      <= ori;
-                xori_save     <= xori;
-                sll_save      <= sll;
-                srl_save      <= srl;
-                sra_save      <= sra;
-                slli_save     <= slli;
-                srli_save     <= srli;
-                srai_save     <= srai;
-                slt_save      <= slt;
-                sltu_save     <= sltu;
-                slti_save     <= slti;
-                sltiu_save    <= sltiu;
-                jal_save      <= jal;
-                jalr_save     <= jalr;
-                lb_save       <= lb;
-                lh_save       <= lh;
-                lw_save       <= lw;
-                lbu_save      <= lbu;
-                lhu_save      <= lhu;
-                sb_save       <= sb;
-                sh_save       <= sh;
-                sw_save       <= sw;
-                beq_save      <= beq;
-                bne_save      <= bne;
-                blt_save      <= blt;
-                bge_save      <= bge;
-                bltu_save     <= bltu;
-                bgeu_save     <= bgeu;
-                ebreak_save   <= ebreak;
-                ecall_save    <= ecall;
-                mret_save     <= mret;
-                fence_i_save  <= fence_i;
-                csrrw_save    <= csrrw;
-                csrrs_save    <= csrrs;
-                csrrc_save    <= csrrc;
-
-                csr_rst_save  <= csrw_rst;
-
-                bypass_active <= 1'b0;
-                bypass_data <= 32'b0;
-
-                taken_save <= taken;
-                
+            // 各种exception按照优先级处理, 优先级处理优先于所有正常工作
+            if(lsu_exception_4) begin
+                mepc <= pc_save;
+                mcause <= 32'h4;
             end
-        // ------------------------------------------
-
-            if(in_ready && !in_valid) begin
-                exu_blockf_cyc <= exu_blockf_cyc + 64'b1;
+            else if(lsu_exception_5) begin
+                mepc <= pc_save;
+                mcause <= 32'h6;
             end
-
-            if(out_valid && !out_ready) begin
-                exu_blcokbl_cyc <= exu_blcokbl_cyc + 64'b1;
-            end
-
-            if(state != IDLE) begin
-                exu_work_cyc <= exu_work_cyc + 64'b1;
-            end
-
-        // ------------------------------------------
-
-            if(out_ready && out_valid) begin
+            else if(lsu_exception_6) begin
                 out_valid <= 1'b0;
                 in_ready <= 1'b1;
+                mepc <= lsu_exception_pc;
+                mcause <= 32'h5;
             end
- 
-            if(state == BRANCH && is_nlwb) begin
+            else if(lsu_exception_7) begin
+                out_valid <= 1'b0;
                 in_ready <= 1'b1;
+                mepc <= lsu_exception_pc;
+                mcause <= 32'h7;
+            end 
+            else if(idu_exception_2) begin
+                mepc <= pc;
+                mcause <= 32'h2;
             end
-            
-            if(state == BRANCH && !is_nlwb) begin
-                // 只有ls和其他需要wb的instr需要转发, 其他指令直接返回(10个), 并且给ready
-                out_valid <= 1'b1;  
+            else if(ifu_exception_0) begin
+                mepc <= ifu_exception_pc;
+                mcause <= 32'h0;
             end
-
-            if(wen) begin
-                if(|rd_wb) begin // 不是0
-                    wen_save <= 1'b1;
-                    rd_wb_save <= rd_wb;
-                end
-            end
-
-            if(state == EX) begin
-                // 需要wb的instr  
-                if(!is_nlwb && !write && (|rd_save)) begin  // 不是0
-                    if(rd_list[rd_save]) begin          // 已经有没有完成的同一个rd了
-                        rd_amt[rd_save] <= 1'b1;
-                    end else begin
-                        rd_list[rd_save] <= 1'b1;
-                        rd_amt[rd_save] <= 1'b0;
-                    end
-                end 
+            else if(ifu_exception_1) begin
+                mepc <= ifu_exception_pc;
+                mcause <= 32'h1;
             end else begin
-                if(wen_save) begin
-                    wen_save <= 1'b0;
-                    if(rd_amt[rd_wb_save]) begin
-                        rd_amt[rd_wb_save] <= 1'b0;
-                    end else begin
-                        rd_list[rd_wb_save] <= 1'b0;
+                state <= next;
+
+                if(in_ready && in_valid) begin
+                    in_ready <= 1'b0;
+                    pc_save    <= pc;
+                    instr_save <= instr;
+                    imm_save   <= imm;
+
+                    rd_save    <= rd;
+                    rs1_save   <= rs1;
+                    rs2_save   <= rs2;
+
+                    add_save      <= add;
+                    addi_save     <= addi;
+                    sub_save      <= sub;
+                    lui_save      <= lui;
+                    auipc_save    <= auipc;
+                    and_inst_save <= and_inst;
+                    or_inst_save  <= or_inst;
+                    xor_inst_save <= xor_inst;
+                    andi_save     <= andi;
+                    ori_save      <= ori;
+                    xori_save     <= xori;
+                    sll_save      <= sll;
+                    srl_save      <= srl;
+                    sra_save      <= sra;
+                    slli_save     <= slli;
+                    srli_save     <= srli;
+                    srai_save     <= srai;
+                    slt_save      <= slt;
+                    sltu_save     <= sltu;
+                    slti_save     <= slti;
+                    sltiu_save    <= sltiu;
+                    jal_save      <= jal;
+                    jalr_save     <= jalr;
+                    lb_save       <= lb;
+                    lh_save       <= lh;
+                    lw_save       <= lw;
+                    lbu_save      <= lbu;
+                    lhu_save      <= lhu;
+                    sb_save       <= sb;
+                    sh_save       <= sh;
+                    sw_save       <= sw;
+                    beq_save      <= beq;
+                    bne_save      <= bne;
+                    blt_save      <= blt;
+                    bge_save      <= bge;
+                    bltu_save     <= bltu;
+                    bgeu_save     <= bgeu;
+                    ebreak_save   <= ebreak;
+                    ecall_save    <= ecall;
+                    mret_save     <= mret;
+                    fence_i_save  <= fence_i;
+                    csrrw_save    <= csrrw;
+                    csrrs_save    <= csrrs;
+                    csrrc_save    <= csrrc;
+
+                    csr_rst_save  <= csrw_rst;
+
+                    bypass_active <= 1'b0;
+                    bypass_data <= 32'b0;
+
+                    taken_save <= taken;
+                end
+            // ------------------------------------------
+
+                if(in_ready && !in_valid) begin
+                    exu_blockf_cyc <= exu_blockf_cyc + 64'b1;
+                end
+
+                if(out_valid && !out_ready) begin
+                    exu_blcokbl_cyc <= exu_blcokbl_cyc + 64'b1;
+                end
+
+                if(state != IDLE) begin
+                    exu_work_cyc <= exu_work_cyc + 64'b1;
+                end
+
+            // ------------------------------------------
+
+                if(out_ready && out_valid) begin  // 即便这个周期出现exception 4/6 也没有问题, 相当于flush了
+                    out_valid <= 1'b0;
+                    in_ready <= 1'b1;
+                end
+    
+                if(state == BRANCH && is_nlwb) begin
+                    in_ready <= 1'b1;
+                end
+                
+                if(state == BRANCH && !is_nlwb) begin
+                    // 只有ls和其他需要wb的instr需要转发, 其他指令直接返回(10个), 并且给ready
+                    out_valid <= 1'b1;  
+                end
+
+                if(wen) begin
+                    if(|rd_wb) begin // 不是0
+                        wen_save <= 1'b1;
+                        rd_wb_save <= rd_wb;
                     end
                 end
-            end
 
-            if(state == EX) begin
-                if(csrrw_save) begin
-                    case(imm_save)  // case CSR addr
-                        32'h00000300: mstatus <= rdata1_ul;
-                        32'h00000305: mtvec <= rdata1_ul;
-                        32'h00000341: mepc <= rdata1_ul;
-                        32'h00000342: mcause <= rdata1_ul;
-                    endcase
-                end
-                else if (|{{5{csrrs_save}} & rs1_save}) begin
-                    case(imm_save) 
-                        32'h00000300: mstatus <= rdata1_ul | csr_rst_save;
-                        32'h00000305: mtvec <= rdata1_ul | csr_rst_save;
-                        32'h00000341: mepc <= rdata1_ul | csr_rst_save;
-                        32'h00000342: mcause <= rdata1_ul | csr_rst_save;
-                    endcase
-                end
-                else if (|{{5{csrrc_save}} & rs1_save}) begin
-                    case(imm_save) 
-                        32'h00000300: mstatus <= csr_rst_save & (~rdata1_ul);
-                        32'h00000305: mtvec <= csr_rst_save & (~rdata1_ul);
-                        32'h00000341: mepc <= csr_rst_save & (~rdata1_ul);
-                        32'h00000342: mcause <= csr_rst_save & (~rdata1_ul);
-                    endcase
-                end
-
-                if(ecall_save) begin
-                    mepc <= pc_save;
-                    mcause <= 32'h0000000b;
-                end
-            end
-
-
-
-            if(state == BLOCK && single_rs && !gpr_read_valid) begin
-                if(rd_amt[rs1_save]) begin  // 两个的情况, 选最年轻的发
-                    if(lsu_bypass_data_valid && (rs1_save == bypass_rd_lsu)) begin 
-                        bypass_data <= bypass_wdata_lsu;
-                        bypass_active <= 1'b1;
+                if(state == EX) begin
+                    // 需要wb的instr  
+                    if(!is_nlwb && !write && (|rd_save)) begin  // 不是0
+                        if(rd_list[rd_save]) begin          // 已经有没有完成的同一个rd了
+                            rd_amt[rd_save] <= 1'b1;
+                        end else begin
+                            rd_list[rd_save] <= 1'b1;
+                            rd_amt[rd_save] <= 1'b0;
+                        end
                     end 
-                end else begin  // 一个的情况
-                    if(lsu_bypass_data_valid && (rs1_save == bypass_rd_lsu)) begin 
-                        bypass_data <= bypass_wdata_lsu;
-                        bypass_active <= 1'b1;
-                    end 
-                    else if(wbu_bypass_data_valid && (rs1_save == bypass_rd_wbu)) begin
-                        bypass_data <= bypass_wdata_wbu;
-                        bypass_active <= 1'b1;
+                end else begin
+                    if(wen_save) begin
+                        wen_save <= 1'b0;
+                        if(rd_amt[rd_wb_save]) begin
+                            rd_amt[rd_wb_save] <= 1'b0;
+                        end else begin
+                            rd_list[rd_wb_save] <= 1'b0;
+                        end
+                    end
+                end
+
+                if(state == EX) begin
+                    if(csrrw_save) begin
+                        case(imm_save)  // case CSR addr
+                            32'h00000300: mstatus <= rdata1_ul;
+                            32'h00000305: mtvec <= rdata1_ul;
+                            32'h00000341: mepc <= rdata1_ul;
+                            32'h00000342: mcause <= rdata1_ul;
+                        endcase
+                    end
+                    else if (|{{5{csrrs_save}} & rs1_save}) begin
+                        case(imm_save) 
+                            32'h00000300: mstatus <= rdata1_ul | csr_rst_save;
+                            32'h00000305: mtvec <= rdata1_ul | csr_rst_save;
+                            32'h00000341: mepc <= rdata1_ul | csr_rst_save;
+                            32'h00000342: mcause <= rdata1_ul | csr_rst_save;
+                        endcase
+                    end
+                    else if (|{{5{csrrc_save}} & rs1_save}) begin
+                        case(imm_save) 
+                            32'h00000300: mstatus <= csr_rst_save & (~rdata1_ul);
+                            32'h00000305: mtvec <= csr_rst_save & (~rdata1_ul);
+                            32'h00000341: mepc <= csr_rst_save & (~rdata1_ul);
+                            32'h00000342: mcause <= csr_rst_save & (~rdata1_ul);
+                        endcase
+                    end
+
+                    if(ecall_save) begin
+                        mepc <= pc_save;
+                        mcause <= 32'h0000000b;
+                    end
+                end
+
+
+
+                if(state == BLOCK && single_rs && !gpr_read_valid) begin
+                    if(rd_amt[rs1_save]) begin  // 两个的情况, 选最年轻的发
+                        if(lsu_bypass_data_valid && (rs1_save == bypass_rd_lsu)) begin 
+                            bypass_data <= bypass_wdata_lsu;
+                            bypass_active <= 1'b1;
+                        end 
+                    end else begin  // 一个的情况
+                        if(lsu_bypass_data_valid && (rs1_save == bypass_rd_lsu)) begin 
+                            bypass_data <= bypass_wdata_lsu;
+                            bypass_active <= 1'b1;
+                        end 
+                        else if(wbu_bypass_data_valid && (rs1_save == bypass_rd_wbu)) begin
+                            bypass_data <= bypass_wdata_wbu;
+                            bypass_active <= 1'b1;
+                        end
                     end
                 end
             end
@@ -365,6 +417,7 @@ module ysyx_26040135_EXU (
 
     always @(*) begin
         next = state;
+
         ebreak_end = 1'b0;
         flush = 1'b0;
         _new_instr = 1'b0;
@@ -377,11 +430,12 @@ module ysyx_26040135_EXU (
         bt_valid = 1'b0;
         b_pc = 32'b0;
         b_target = 32'b0;
+
+        fence_i_flush = 1'b0;
         
         case (state)
             IDLE: begin
-
-                if(in_valid && in_ready) begin
+                if(in_valid && in_ready && !(ifu_exception_0 | ifu_exception_1)) begin
                     _new_instr = 1'b1;
                     if(ebreak) begin
                         next = WAIT_END;
@@ -431,6 +485,7 @@ module ysyx_26040135_EXU (
                     b_target = add_rst_w_save;
                 end
                 flush = jalr_save | jal_save | ecall_save | mret_save | (b_type & (br_taken != taken_save));
+                fence_i_flush = fence_i_save;
                 next = IDLE;
             end
         endcase

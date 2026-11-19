@@ -10,7 +10,6 @@ int wen = 0;
 CPU_state cpu = {};
 CPU_state d_status = {};
 int ifu_error = 0;
-int lsu_error = 0;
 int master_validation_error = 0;
 int endprog = 0; 
 int instr = 0;
@@ -40,6 +39,7 @@ int flush_ifu_blk_flg = 0;
 int possible_branch_instr = 0;
 int compulsory_branch = 0;
 int optimisible_branch = 0;
+int btb_hit = 0;
 
 uint32_t fetch_amt = 0;
 uint32_t flush_amt = 0;
@@ -48,6 +48,7 @@ uint32_t flush_ifu_blk_flg_amt = 0;
 uint32_t possible_branch_instr_amt = 0;
 uint32_t compulsory_branch_amt = 0;
 uint32_t optimisible_branch_amt = 0;
+uint32_t btb_hit_amt = 0;
 
 
 
@@ -63,14 +64,14 @@ void main_loop(){   // 如果碰到 NPC_END或者NPC_CRASH都要自觉return出�
         top->check_pipeline_bottleneck(&ifu_out_valid, &exu_in_ready, &exu_out_valid, &lsu_in_ready, &lsu_out_valid, &wbu_in_ready);
         cal_stall();
         
-        top->check_flush(&flush, &fetch_done, &flush_ifu_blk, &flush_ifu_blk_flg, &possible_branch_instr, &compulsory_branch, &optimisible_branch);
+        top->check_flush(&flush, &fetch_done, &flush_ifu_blk, &flush_ifu_blk_flg, &possible_branch_instr, &compulsory_branch, &optimisible_branch, &btb_hit);
         cal_flush();
         
         top->check_halt(&endprog);
         // 取EXU的
         top->debug_read_all((int *)cpu.gpr, (int *)&cpu.pc, (int *)&cpu.mstatus, (int *)&cpu.mepc,
                         (int *)&cpu.mcause, (int *)&cpu.mtvec, (long long *)&cpu.mcycle, &instr);    // 这里的p取的是exu的pc, 所以这里截取的流水线是exu接收到新instr时
-        top->check_error(&ifu_error, &lsu_error, &master_validation_error);
+        top->check_error(&ifu_error, &master_validation_error);
         // EXU新收一个instr, 算作一个新instr
         top->check_new_instr(&new_instr);
         top->check_wen(&wen);
@@ -80,7 +81,7 @@ void main_loop(){   // 如果碰到 NPC_END或者NPC_CRASH都要自觉return出�
             // prt_gprs();    // 截取exu, 能够输出每一个instr对应的instr, pc, 但是gpr不一定是该instr对应的
             instr_amt++;   // 截取exu的意义, 统计instr数.  
         }
-        if(ifu_error || lsu_error || master_validation_error){
+        if(ifu_error || master_validation_error){
             error_handler();
             return;  // 这里直接return出去, 结束仿真
         }

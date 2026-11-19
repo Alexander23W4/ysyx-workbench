@@ -92,9 +92,6 @@ module ysyx_26040135(
 
 // 流水线级间连接
 
-    wire sw_avail;
-    wire [31:0] sw_addr;   
-
     ysyx_26040135_AXI_ICACHE icache (
         
         .fetch_valid(fetch_valid),
@@ -120,8 +117,7 @@ module ysyx_26040135(
         .clock                          (clock),
         .reset                          (reset),
 
-        .sw_addr                        (sw_addr),
-        .sw_avail                       (sw_avail)
+        .icache_flush                   (icache_flush)
     );
 
     ysyx_26040135_AXI_IFU ifu (
@@ -143,7 +139,21 @@ module ysyx_26040135(
         .flush(flush),
         .pc_flush(pc_flush),
 
-        .cbi(compulsory_branch_instrs)
+        .cbi(compulsory_branch_instrs),
+
+        .bt_valid(bt_valid),
+        .b_pc(b_pc),
+        .b_target(b_target),
+
+        .taken(taken),
+
+        .fence_i_flush(fence_i_flush),
+        .icache_flush(icache_flush),
+
+        .mtvec(mtvec),
+        .ifu_exception_0(ifu_exception_0),
+        .ifu_exception_1(ifu_exception_1),
+        .ifu_exception_pc(ifu_exception_pc)
     ); 
 
     wire        flush;  
@@ -165,7 +175,9 @@ module ysyx_26040135(
         .ebreak(ebreak), .ecall(ecall),
         .csrrw(csrrw), .csrrs(csrrs), .csrrc(csrrc), .mret(mret),
         .fence_i(fence_i),
-        .rd(rd), .rs1(rs1), .rs2(rs2), .imm(imm)
+        .rd(rd), .rs1(rs1), .rs2(rs2), .imm(imm),
+
+        .taken(taken), .taken_out(taken_de)
     );
 
     wire valid_de, ready_de;
@@ -178,6 +190,12 @@ module ysyx_26040135(
     wire lui, auipc;
     wire ebreak, ecall, csrrw, csrrs, csrrc, mret, fence_i;
     wire compulsory_branch_instrs = jalr | jal | ecall | mret;
+    wire taken, taken_de, bt_valid;         
+    wire [31:0] b_pc, b_target;
+    wire fence_i_flush, icache_flush;                     
+    wire [31:0] mtvec;                        // EXU -> IFU: 异常入口
+    wire        ifu_exception_0, ifu_exception_1;
+    wire [31:0] ifu_exception_pc;
     wire [4:0] rd, rs1, rs2;
     wire [31:0] imm;
 
@@ -217,7 +235,19 @@ ysyx_26040135_EXU exu (
     .bypass_wdata_lsu(wdata_lw), .bypass_rd_lsu(rd_lsu), .lsu_bypass_data_valid(lsu_bypass_data_valid),
     .bypass_wdata_wbu(wdata_wbu), .bypass_rd_wbu(rd_wbu), .wbu_bypass_data_valid(wen),
 
-    .ren(ren)
+    .ren(ren),
+
+    .taken(taken_de),
+    .bt_valid(bt_valid),
+    .b_pc(b_pc),
+    .b_target(b_target),
+
+    .fence_i_flush(fence_i_flush),
+
+    .mtvec_out(mtvec),
+    .ifu_exception_pc(ifu_exception_pc),
+    .ifu_exception_0(ifu_exception_0),
+    .ifu_exception_1(ifu_exception_1)
 );
     wire is_ls;
     wire lsu_bypass_data_valid;
@@ -301,10 +331,7 @@ ysyx_26040135_EXU exu (
         .rd_out(rd_lsu),
         .lsu_bypass_data_valid(lsu_bypass_data_valid),
 
-        .lsu_blockf(lsu_blockf),
-
-        .sw_addr(sw_addr),
-        .sw_avail(sw_avail)
+        .lsu_blockf(lsu_blockf)
     );
 
     wire valid_lw, ready_lw;
