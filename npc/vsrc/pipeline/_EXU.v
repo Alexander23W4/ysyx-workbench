@@ -505,9 +505,6 @@ module ysyx_26040135_EXU (
 
     end
 
-
-
-    reg [31:0] new_pc;
     reg [31:0] pc_next_dft;
     reg [31:0] add_rst_w_save;
     reg cmp_lt;

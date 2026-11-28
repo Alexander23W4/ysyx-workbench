@@ -116,7 +116,7 @@ void final_check(){
         prt_gprs();
 
 #ifndef WAVE_TRACE
-        // assert(0);    // 如果difftest出错, 让cpu_test能够显示fail
+        assert(0);    // 如果difftest出错, 让cpu_test能够显示fail
 #endif        
     }
     else{
