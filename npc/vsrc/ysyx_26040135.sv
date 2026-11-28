@@ -116,20 +116,14 @@ B5现阶段实际优化方案:
 11	Environment call from M-mode	IDU  @
 
 
-优化RTL的写法, verilog的省A & PW的方法
-避免优先级mux
 
-
-
-权衡一下面积, 看要不要去掉bypass(DHS)
 */
 
 /*
 ⭐ B阶段考核准备:
 
 弄完最后一点点PPA优化, 还有exception handler
-
-研究节省PAP的rtl写法, 优化rtl
+ebreak 怎么处理呢
 
 做完讲义B-extra内容, 满足流片需求
 
@@ -141,7 +135,7 @@ B5现阶段实际优化方案:
 ⭐ 后续:
 研究rocketchip的设计框图和rtl
 
-阅读计算的本质, 重新精度ysyx代码和riscv开放架构设计之道, 重点注意gcc-flag, 每个flag对IPC的作用
+阅读计算的本质, 重新精读ysyx代码和riscv开放架构设计之道, 重点注意gcc-flag, 每个flag对IPC的作用
 */
 
 module ysyx_26040135(
@@ -231,9 +225,6 @@ module ysyx_26040135(
     
     wire _new_instr;
 
-    wire [1:0]  __ifu_error;     
-    wire        __ifu_master_validation_error;    
-
     wire __ebreak_end;
     wire _wen;   // 用于确定difftest时机
     wire [31:0] _wbu_pc;
@@ -254,6 +245,10 @@ module ysyx_26040135(
     assign _lsu_in_ready = ready_el;
     assign _lsu_out_valid = valid_lw;
     assign _wbu_in_ready = ready_lw;
+
+/*------------------------------------------------------------------------------------------------------------
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+-------------------------------------------------------------------------------------------------------------*/
 
 // 流水线级间连接
 
@@ -277,8 +272,6 @@ module ysyx_26040135(
     wire [1:0] fetch_error;
     wire [31:0] fetch_addr;
     wire icache_flush;
-    wire lsu_exception;
-    assign lsu_exception = lsu_exception_4 | lsu_exception_5 | lsu_exception_6 | lsu_exception_7;
 
     ysyx_26040135_AXI_IFU ifu (
         .clock(clock),
@@ -290,48 +283,30 @@ module ysyx_26040135(
         .fetch_error(fetch_error),
         .fetch_addr(fetch_addr),
 
-        .__error(__ifu_error),
-        .__master_validation_error(__ifu_master_validation_error),
         .out_instr(instr),
         .out_valid(valid_fd),
         .out_ready(ready_rd),
         .out_pc(pc),
+
         .flush(flush),
         .pc_flush(pc_flush),
-        .ifu_work_cyc(ifu_work_cyc),
-        .ifu_block_cyc(ifu_block_cyc),
-
         .cbi(compulsory_branch_instrs),
+
         .bt_valid(bt_valid),
         .b_pc(b_pc),
         .b_target(b_target),
         .taken(taken),
 
-        .fence_i_flush(fence_i_flush),
-        .icache_flush(icache_flush),
-
-        .mtvec(mtvec),
-        .ifu_exception_0(ifu_exception_0),
-        .ifu_exception_1(ifu_exception_1),
-        .ifu_exception_pc(ifu_exception_pc),
-
-        .idu_instr_valid(idu_instr_valid),
-        .idu_exception_2(idu_exception_2),
-
-        .lsu_exception(lsu_exception)
+        .exception_0(ifu_exception_0),
+        .exception_1(ifu_exception_1)
     ); 
 
     wire bt_valid;
     wire [31:0] b_pc;
     wire [31:0] b_target;
     wire taken;
-    wire        idu_instr_valid;      // IFU -> IDU: 给 IDU 的 instr 有效
-    wire        idu_exception_2;      // IDU -> IFU/EXU: 非法指令(exception 2)
-    wire [31:0] mtvec;          // EXU -> IFU: 异常入口
-    wire        ifu_exception_0, ifu_exception_1;
-    wire [31:0] ifu_exception_pc;
 
-    wire [63:0] ifu_work_cyc, ifu_block_cyc;
+    wire        ifu_exception_0, ifu_exception_1;
 
     wire        flush;  
     wire [31:0] pc_flush;
@@ -339,11 +314,13 @@ module ysyx_26040135(
     wire [31:0] instr;
     wire valid_fd;
     wire ready_rd;
-    wire compulsory_branch_instrs = jalr | jal | ecall | mret;
+
+    wire compulsory_branch_instrs = jalr | jal | ecall | mret | ebreak | fence_i;
 
     ysyx_26040135_IDU idu (
         .in_pc(pc), .in_instr(instr), .in_valid(valid_fd), .in_ready(ready_rd),
         .out_valid(valid_de), .out_ready(ready_de), .out_pc(pc_d),
+
         .addi(addi), .slti(slti), .sltiu(sltiu), .xori(xori), .ori(ori), .andi(andi), .slli(slli), .srli(srli), .srai(srai),
         .add(add), .sub(sub), .sll(sll), .slt(slt), .sltu(sltu), .xor_inst(xor_inst), .srl(srl), .sra(sra), .or_inst(or_inst), .and_inst(and_inst),
         .lb(lb), .lh(lh), .lw(lw), .lbu(lbu), .lhu(lhu), .sb(sb), .sh(sh), .sw(sw),
@@ -354,12 +331,17 @@ module ysyx_26040135(
         .csrrw(csrrw), .csrrs(csrrs), .csrrc(csrrc), .mret(mret),
         .fence_i(fence_i),
         .rd(rd), .rs1(rs1), .rs2(rs2), .imm(imm),
+
         .out_instr(instr_de),
         .taken(taken),
         .taken_out(taken_de),
 
-        .idu_instr_valid(idu_instr_valid),
-        .idu_exception_2(idu_exception_2)
+        .ifu_exception_0(ifu_exception_0),
+        .ifu_exception_1(ifu_exception_1),
+
+        .exception_0(exception_0),
+        .exception_1(exception_1),
+        .exception_2(exception_2)
     );
 
     wire valid_de, ready_de;
@@ -371,6 +353,8 @@ module ysyx_26040135(
     wire jal, jalr;
     wire lui, auipc;
     wire ebreak, ecall, csrrw, csrrs, csrrc, mret, fence_i;
+    wire exception_0, exception_1, exception_2;
+
     wire [4:0] rd, rs1, rs2;
     wire [31:0] imm;
     wire [31:0] instr_de;
@@ -380,6 +364,7 @@ module ysyx_26040135(
 ysyx_26040135_EXU exu (
     .clock(clock), .reset(reset), .pc(pc_d), .instr(instr_de),
     .rdata1(rdata1), .rdata2(rdata2), .imm(imm),
+
     .add(add), .addi(addi), .sub(sub), .lui(lui), .auipc(auipc),
     .and_inst(and_inst), .or_inst(or_inst), .xor_inst(xor_inst),
     .andi(andi), .ori(ori), .xori(xori),
@@ -392,9 +377,10 @@ ysyx_26040135_EXU exu (
     .ebreak(ebreak), .ecall(ecall), .mret(mret), .fence_i(fence_i),
     .csrrw(csrrw), .csrrs(csrrs), .csrrc(csrrc),
 
+    .exception_0(exception_0), .exception_1(exception_1), .exception_2(exception_2),
+
     .rd(rd), .rs1(rs1), .rs2(rs2),
 
-    .lsu_blockf(lsu_blockf), .wbu_blockf(wbu_blockf),
     .wen(wen), .rd_wb(rd_wbu),
 
     ._mstatus(_mstatus), ._mtvec(_mtvec), ._mepc(_mepc), ._mcause(_mcause),
@@ -408,16 +394,13 @@ ysyx_26040135_EXU exu (
 
     .is_ls(is_ls),
     .io(io), .io_type(io_type), .read_is_u(read_is_u),
-    .rd_out(rd_out), .lsu_wdata(lsu_wdata), .lsu_addr(lsu_addr),
-    .ic_wb_wdata(ic_wb_wdata), .rs1_out(rs1_out), .rs2_out(rs2_out),
+    .rd_out(rd_out), .lsu_wdata(lsu_wdata), .lsu_addr(lsu_addr), .ic_wb_wdata(ic_wb_wdata), 
+
+    .rs1_out(rs1_out), .rs2_out(rs2_out),
+
     .flush(flush), .pc_flush(pc_flush),
 
-    .exu_blockf_cyc(exu_blockf_cyc),
-    .exu_blcokbl_cyc(exu_blcokbl_cyc),
-    .exu_work_cyc(exu_work_cyc), .ebreak_end(__ebreak_end),
-
-    .bypass_wdata_lsu(wdata_lw), .bypass_rd_lsu(rd_lsu), .lsu_bypass_data_valid(lsu_bypass_data_valid),
-    .bypass_wdata_wbu(wdata_wbu), .bypass_rd_wbu(rd_wbu), .wbu_bypass_data_valid(wen),
+    .ebreak_end(__ebreak_end),
 
     .ren(ren),
 
@@ -426,31 +409,10 @@ ysyx_26040135_EXU exu (
     .b_target(b_target),
     .taken(taken_de),
 
-    .fence_i_flush(fence_i_flush),
-
-    .mtvec_out(mtvec),
-    .ifu_exception_pc(ifu_exception_pc),
-    .ifu_exception_0(ifu_exception_0),
-    .ifu_exception_1(ifu_exception_1),
-
-    .idu_exception_2(idu_exception_2),
-
-    .lsu_exception_4(lsu_exception_4),
-    .lsu_exception_6(lsu_exception_6),
-    .lsu_exception_5(lsu_exception_5),
-    .lsu_exception_7(lsu_exception_7),
-    .lsu_exception_pc(lsu_pc_out)
+    .icache_flush(icache_flush)
 );
-    wire [63:0] exu_blockf_cyc, exu_blcokbl_cyc, exu_work_cyc;
     wire is_ls;
-    wire lsu_bypass_data_valid;
     wire ren;
-    wire fence_i_flush;
-
-    wire lsu_exception_4;
-    wire lsu_exception_6;
-    wire lsu_exception_5;
-    wire lsu_exception_7;
 
 
     ysyx_26040135_dbg_register GPR(
@@ -476,8 +438,6 @@ ysyx_26040135_EXU exu (
     wire [4:0] rd_out, rs1_out, rs2_out;
     wire [31:0] lsu_wdata, lsu_addr, ic_wb_wdata;
     wire [31:0] rdata1, rdata2;
-    wire [63:0] lsu_blockf_cyc, lsu_blcokb_cyc, lsu_work_cyc;
-    wire lsu_blockf;
 
 
     ysyx_26040135_AXI_LSU lsu (
@@ -502,25 +462,12 @@ ysyx_26040135_EXU exu (
 
         .wdata(wdata_lw),
         .rd_out(rd_lsu),
-        .lsu_bypass_data_valid(lsu_bypass_data_valid),
-        .pc_out(lsu_pc_out),
-
-        .lsu_blockf_cyc(lsu_blockf_cyc),
-        .lsu_blcokb_cyc(lsu_blcokb_cyc),
-        .lsu_work_cyc(lsu_work_cyc),
-        .lsu_blockfs(lsu_blockf),
-
-        .lsu_exception_4(lsu_exception_4),
-        .lsu_exception_6(lsu_exception_6),
-        .lsu_exception_5(lsu_exception_5),
-        .lsu_exception_7(lsu_exception_7)
+        .pc_out(lsu_pc_out)
     );
 
     wire valid_lw, ready_lw;
     wire [31:0] wdata_lw;
     wire [4:0] rd_lsu;
-    wire [63:0] wbu_blockf_cyc, wbu_work_cyc;
-    wire wbu_blockf;
     wire [31:0] lsu_pc_out;
 
 
@@ -530,13 +477,10 @@ ysyx_26040135_EXU exu (
 
         .in_valid(valid_lw),
         .in_ready(ready_lw),
+
         .rd(rd_lsu),
         .wdata(wdata_lw),
         .pc_in(lsu_pc_out),
-
-        .wbu_blockf_cyc(wbu_blockf_cyc),
-        .wbu_work_cyc(wbu_work_cyc),
-        .wbu_blockf(wbu_blockf),
 
         .wen(wen),
         .rd_wb(rd_wbu),
@@ -548,6 +492,7 @@ ysyx_26040135_EXU exu (
     wire [4:0] rd_wbu;
     wire [31:0] wdata_wbu;
     wire [31:0] wbu_pc_out;
+
 
 /*------------------------------------------------------------------------------------------------------------
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
