@@ -3027,20 +3027,20 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                    & (IData)(vlSelf->difftest_top__DOT__soc__DOT__asic__DOT__lmrom__DOT__state)) 
                   | ((IData)(vlSelf->difftest_top__DOT__soc__DOT__asic__DOT__axi4ram__DOT__r_full) 
                      & (IData)(vlSelf->difftest_top__DOT__soc__DOT__asic__DOT__axi4xbar_1__DOT__state_3_2)))));
-    Vtop___024root____Vdpiimwrap_difftest_top__DOT__u_ref__DOT__mem_read_TOP(vlSelf->difftest_top__DOT__u_ref__DOT__add_rst, vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__mem_read__26__Vfuncout);
+    Vtop___024root____Vdpiimwrap_difftest_top__DOT__u_ref__DOT__mem_read_TOP(vlSelf->difftest_top__DOT__u_ref__DOT__add_rst, vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__mem_read__29__Vfuncout);
     vlSelf->difftest_top__DOT__u_ref__DOT____VdfgExtracted_h8125cb41__0 
-        = vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__mem_read__26__Vfuncout;
-    vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr 
+        = vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__mem_read__29__Vfuncout;
+    vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__28__addr 
         = vlSelf->difftest_top__DOT__u_ref__DOT__add_rst;
-    vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__Vfuncout 
-        = (1U & ((~ ((0xf000000U <= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr) 
-                     & (0xfffffffU >= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr))) 
-                 & ((~ ((0x30000000U <= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr) 
-                        & (0x3fffffffU >= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr))) 
-                    & (~ ((0xa0000000U <= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr) 
-                          & (0xbfffffffU >= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr))))));
+    vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__28__Vfuncout 
+        = (1U & ((~ ((0xf000000U <= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__28__addr) 
+                     & (0xfffffffU >= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__28__addr))) 
+                 & ((~ ((0x30000000U <= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__28__addr) 
+                        & (0x3fffffffU >= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__28__addr))) 
+                    & (~ ((0xa0000000U <= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__28__addr) 
+                          & (0xbfffffffU >= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__28__addr))))));
     vlSelf->difftest_top__DOT__u_ref__DOT____VdfgExtracted_he846f194__0 
-        = vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__Vfuncout;
+        = vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__28__Vfuncout;
     vlSelf->difftest_top__DOT__soc__DOT__asic__DOT__axi4xbar_1__DOT___awIn_0_io_deq_bits 
         = ((IData)(vlSelf->difftest_top__DOT__soc__DOT__asic__DOT__axi4xbar_1__DOT__awIn_0__DOT__empty)
             ? (IData)(vlSelf->difftest_top__DOT__soc__DOT__asic__DOT__axi4xbar_1__DOT____Vcellinp__awIn_0__io_enq_bits)

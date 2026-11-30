@@ -334,12 +334,24 @@ import "DPI-C" function void mem_write(input int addr, input int data, input int
             // write mem
             if (sw) begin
                 mem_write(add_rst, rdata2, 4);
+                if(check_addr(add_rst)) begin
+                    $display("invalid addr! addr=%08x", add_rst);
+                    $finish;
+                end
             end
             else if (sb) begin
                 mem_write(add_rst, rdata2, 1);
+                if(check_addr(add_rst)) begin
+                    $display("invalid addr! addr=%08x", add_rst);
+                    $finish;
+                end
             end
             else if (sh) begin
                 mem_write(add_rst, rdata2, 2);
+                if(check_addr(add_rst)) begin
+                    $display("invalid addr! addr=%08x", add_rst);
+                    $finish;
+                end
             end
             else if(csrrw) begin
                 case(immCSR)  // case CSR addr
