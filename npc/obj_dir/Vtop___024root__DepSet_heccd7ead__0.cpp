@@ -2381,9 +2381,20 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__6(Vtop___024root* vlSelf) 
                                                                                 | ((IData)(vlSelf->difftest_top__DOT__u_ref__DOT__lbu) 
                                                                                 | ((IData)(vlSelf->difftest_top__DOT__u_ref__DOT__lhu) 
                                                                                 | (IData)(vlSelf->difftest_top__DOT__u_ref__DOT____VdfgTmp_haf3ac130__0))))))))))))))))))))))))))));
-    Vtop___024root____Vdpiimwrap_difftest_top__DOT__u_ref__DOT__mem_read_TOP(vlSelf->difftest_top__DOT__u_ref__DOT__add_rst, vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__mem_read__25__Vfuncout);
+    Vtop___024root____Vdpiimwrap_difftest_top__DOT__u_ref__DOT__mem_read_TOP(vlSelf->difftest_top__DOT__u_ref__DOT__add_rst, vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__mem_read__26__Vfuncout);
     vlSelf->difftest_top__DOT__u_ref__DOT____VdfgExtracted_h8125cb41__0 
-        = vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__mem_read__25__Vfuncout;
+        = vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__mem_read__26__Vfuncout;
+    vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr 
+        = vlSelf->difftest_top__DOT__u_ref__DOT__add_rst;
+    vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__Vfuncout 
+        = (1U & ((~ ((0xf000000U <= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr) 
+                     & (0xfffffffU >= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr))) 
+                 & ((~ ((0x30000000U <= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr) 
+                        & (0x3fffffffU >= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr))) 
+                    & (~ ((0xa0000000U <= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr) 
+                          & (0xbfffffffU >= vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__addr))))));
+    vlSelf->difftest_top__DOT__u_ref__DOT____VdfgExtracted_he846f194__0 
+        = vlSelf->__Vfunc_difftest_top__DOT__u_ref__DOT__check_addr__25__Vfuncout;
     vlSelf->difftest_top__DOT__u_ref__DOT__read_rst = 0U;
     vlSelf->difftest_top__DOT__u_ref__DOT__lw_rst = 0U;
     vlSelf->difftest_top__DOT__u_ref__DOT__lbu_rst = 0U;
@@ -2397,6 +2408,12 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__6(Vtop___024root* vlSelf) 
          | (IData)(vlSelf->difftest_top__DOT__u_ref__DOT__lhu))) {
         vlSelf->difftest_top__DOT__u_ref__DOT__read_rst 
             = vlSelf->difftest_top__DOT__u_ref__DOT____VdfgExtracted_h8125cb41__0;
+        if (VL_UNLIKELY(vlSelf->difftest_top__DOT__u_ref__DOT____VdfgExtracted_he846f194__0)) {
+            VL_WRITEF("invalid addr! addr=%08x\n",32,
+                      vlSelf->difftest_top__DOT__u_ref__DOT__add_rst);
+            Verilated::runFlushCallbacks();
+            VL_FINISH_MT("vsrc/ref/ref_top.sv", 263, "");
+        }
         if (vlSelf->difftest_top__DOT__u_ref__DOT__lw) {
             vlSelf->difftest_top__DOT__u_ref__DOT__lw_rst 
                 = vlSelf->difftest_top__DOT__u_ref__DOT__read_rst;
