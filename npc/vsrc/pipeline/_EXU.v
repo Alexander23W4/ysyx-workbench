@@ -88,6 +88,8 @@ module ysyx_26040135_EXU (
     reg  _compulsory_branch;
     reg  _optimisible_branch;
 
+    reg _raw_block;
+
     // RAW
     reg [31:0] rd_list;
     reg [31:0] rd_amt;
@@ -151,12 +153,8 @@ module ysyx_26040135_EXU (
             rd_list <= 32'b0;
             rd_amt <= 32'b0;
             wen_save <= 1'b0;
-            rd_wb_save <= 5'b0;
 
             mstatus <= 32'h00001800;   
-            mcause <= 0;
-            mepc <= 0;
-            mtvec <= 0;
             mcycle <= 0;
             mcycleh <= 0;
             mvendorid <= 32'h79737978;
@@ -281,7 +279,7 @@ module ysyx_26040135_EXU (
             if(state == EX) begin   
                 
                 if(|csrr_wb_en) begin
-                    case(imm_save[11:0])
+                    case(imm_save[11:0])   // 这里对没有实现的csr, 默认忽略不写
                         12'h300: mstatus <= csrr_wb;
                         12'h305: mtvec <= csrr_wb;
                         12'h341: mepc <= csrr_wb;
@@ -325,6 +323,7 @@ module ysyx_26040135_EXU (
         _possible_branch_instr = 1'b0;
         _optimisible_branch = 1'b0;
         _compulsory_branch = 1'b0;
+        _raw_block = 1'b0;
 
         bt_valid = 1'b0;
         b_pc = 32'b0;
@@ -380,6 +379,12 @@ module ysyx_26040135_EXU (
             end
             if(b_type) begin
                 _optimisible_branch = 1'b1;
+            end
+        end
+
+        if(state == BLOCK) begin
+            if(!gpr_read_valid) begin
+                _raw_block = 1'b1;
             end
         end
     end 
