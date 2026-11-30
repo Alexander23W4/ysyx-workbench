@@ -111,6 +111,10 @@ void main_loop(){   // 如果碰到 NPC_END或者NPC_CRASH都要自觉return出�
             printf("PUTCH\n");
         }
 
+        if(cpu.pc == 0xa005708c){
+            printf("PRINTF\n");
+        }
+
     #if DIFFTEST
 
         if(wen){   // 这里进行difftest
