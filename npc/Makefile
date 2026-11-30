@@ -67,7 +67,7 @@ ICACHE_LINE_AMT   ?= 8
 
 # 传进verilator
 DEFAULT_FLAGS += -DICACHE_LINE_BYTES=$(ICACHE_LINE_BYTES) -DICACHE_LINE_AMT=$(ICACHE_LINE_AMT)
-
+# DEFAULT_FLAGS += +define+NPC_SDRAM_DEBUG
 
 # ------------------------------------------------------------------------------------------------------
 
@@ -87,8 +87,8 @@ CROSS_COMPILE ?= riscv64-linux-gnu-
 # ⭐ 波形(make trace)相关
 
 WAVE_FILE  ?= wave.vcd
-WAVE_START ?= 68000
-WAVE_END   ?= 69700
+WAVE_START ?= 55290000
+WAVE_END   ?= 55300000
 WAVE_HALF_PERIOD ?= 1
 
 GTKW_FILE  ?= wave.gtkw
@@ -104,7 +104,6 @@ USE_M=0
 
 # config macro generation
 -include $(NPC_HOME)/scripts/config.mk 
-
 
 DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 

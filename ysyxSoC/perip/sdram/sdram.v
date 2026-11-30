@@ -266,7 +266,10 @@ CS#	RAS#	CAS#	WE#	    命令名称	               命令含义
           cas_counter <= Mode_Reg[6:4] - 3'd1;  // 命令在本拍被采样, 故少等一拍
           cur_a <= a[8:0];
           cur_ba <= ba;
-          burst_counter <= calc_burst_len(Mode_Reg[2:0]);
+          // ⭐ 强制单字访问: 颗粒每次 READ 只输出 1 个字就回 IDLE,
+          //    因为 AXI 控制器是"每个 beat 发一次 READ", 颗粒若自己再突发
+          //    就会和控制器抢总线/被丢命令 -> burst 数据部分错乱
+          burst_counter <= 4'd1;
           dq_oe <= 1'b0;
         end 
         else if (ctrl == 4'b0100) begin
@@ -275,7 +278,8 @@ CS#	RAS#	CAS#	WE#	    命令名称	               命令含义
           if (!dqm[1]) memory[ba][active_row[ba]][a[8:0]][15:8] <= dq[15:8];
           cur_a <= a[8:0] + 9'd1;
           cur_ba <= ba;
-          burst_counter <= calc_burst_len(Mode_Reg[2:0]) - 4'd1;
+          // ⭐ 同上: 写也只写 1 个字就回 IDLE
+          burst_counter <= 4'd0;
         end
       end
 
@@ -292,8 +296,11 @@ CS#	RAS#	CAS#	WE#	    命令名称	               命令含义
 
       if (state == READ) begin
         if (ctrl == 4'b0110 || burst_counter == 4'd0) begin
-          dq_oe <= 1'b0;
-          dq_out <= 16'b0;
+          // ⭐ 读完后"保持"最后读出的数据, 不立刻释放 DQ。
+          //    控制器侧可能比颗粒晚一拍采样, 如果这拍就 dq_oe=0/dq_out=0,
+          //    控制器会采到空总线 -> 整拍数据错(0)。保持到下一个命令再覆盖。
+          dq_oe  <= dq_oe;
+          dq_out <= dq_out;
         end else begin
           dq_oe <= 1'b1;
           dq_out <= memory[cur_ba][active_row[cur_ba]][cur_a];
