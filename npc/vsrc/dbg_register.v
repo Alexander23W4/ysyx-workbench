@@ -11,8 +11,9 @@ module ysyx_26040135_dbg_register(
     input [31:0] wdata, 
     output reg [31:0] rdata1,  
     output reg [31:0] rdata2,
-
+`ifdef SIM
     output [32*16-1 : 0] dbg_regs
+`endif
 );
 
     reg [31:0] gpr [15:0];
@@ -22,22 +23,22 @@ module ysyx_26040135_dbg_register(
 
     wire wen_r = wen & (|waddr_idx);
 
-    always @(posedge clock or posedge reset) begin
-        if(reset) begin
-            gpr[0] <= '0;
-        end else begin
-            if(ren) begin
-                rdata1 <= gpr[raddr1_idx];
-                rdata2 <= gpr[raddr2_idx];
-            end
+    always @(posedge clock) begin
+        if(ren) begin
+            rdata1 <= gpr[raddr1_idx];
+            rdata2 <= gpr[raddr2_idx];
         end
     end
 
     genvar i;
     generate
         for (i = 0; i < 16; i = i + 1) begin
-            always @(posedge clock) begin      
-                if(wen_r && (waddr_idx == i[3:0])) gpr[i] <= wdata;
+            always @(posedge clock or posedge reset) begin 
+                if(reset) begin
+                    gpr[i] <= '0;
+                end else begin
+                    if(wen_r && (waddr_idx == i[3:0])) gpr[i] <= wdata;            
+                end
             end
         end
     endgenerate

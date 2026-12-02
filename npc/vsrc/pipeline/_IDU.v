@@ -95,15 +95,19 @@ module ysyx_26040135_IDU(
     output reg[4:0] rs2,
 
 // ⭐ 一条指令只用一个立即数, 在这里就按指令类型选好
-    output reg[31:0] imm,
-
+    output reg[31:0] imm
+`ifdef SIM
+    ,
     output [31:0] out_instr
+`endif
 );
 
     assign in_ready  = out_ready;
     assign out_valid = in_valid;
 
+`ifdef SIM
     assign out_instr = in_instr;
+`endif
     assign taken_out = taken;
 
 
@@ -386,7 +390,6 @@ module ysyx_26040135_IDU(
             default: exception_2 = 1'b1;
         endcase
     end
-
 
 endmodule
 /* verilator lint_on UNUSEDSIGNAL */

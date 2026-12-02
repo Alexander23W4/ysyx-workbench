@@ -307,17 +307,6 @@ assign axi_awready_o = write_active_w && !req_wr_q && ram_accept_i && req_fifo_a
 assign axi_wready_o  = write_active_w &&              ram_accept_i && req_fifo_accept_w;
 assign axi_arready_o = read_active_w  && !req_rd_q && ram_accept_i && req_fifo_accept_w;
 
-`ifdef NPC_SDRAM_DEBUG
-    // 调试探针: 打印每次读握手/返回, 用来区分"地址错"还是"数据错"
-    always @(posedge clk_i)
-        if (axi_arvalid_i && axi_arready_o)
-            $display("[SDRAM AR ] addr=%08x len=%0d burst=%b", axi_araddr_i, axi_arlen_i, axi_arburst_i);
-
-    always @(posedge clk_i)
-        if (axi_rvalid_o && axi_rready_i)
-            $display("[SDRAM RD ] data=%08x last=%b", axi_rdata_o, axi_rlast_o);
-`endif
-
 wire [31:0] addr_w   = ((req_wr_q || req_rd_q) ? req_addr_q:
                         write_active_w ? axi_awaddr_i : axi_araddr_i);
 

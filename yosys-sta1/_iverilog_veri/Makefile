@@ -1,4 +1,6 @@
 
+# kill -9 $(jobs -p)
+
 IVERILOG=/home/wang/oss-cad-suite/bin/iverilog
 VVP=/home/wang/oss-cad-suite/bin/vvp
 
@@ -24,13 +26,16 @@ WAVE_FLAGS = -Ptop.WAVE_EN=$(WAVE_EN) -Ptop.WAVE_START=$(WAVE_START) \
 
 
 PROG       = microbench
-ARCH       = riscv32e-npc
+# PROG=rtthread
+ARCH= riscv32e-npc
 ELF_SOURCE = /home/wang/InternalDependent_ysyx-workbench/am-kernels/benchmarks/microbench
+# ELF_SOURCE=/home/wang/InternalDependent_ysyx-workbench/rt-thread-am/bsp/abstract-machine
+
 
 ELF = ./$(PROG)-$(ARCH).elf         
 HEX = ram_init.hex
 BASE = 0x80000000
-MAINARGS ?= test         # 和 make ARCH=riscv32e-npc run mainargs=... 对齐(test/ref/huge)                 
+MAINARGS = test         # 和 make ARCH=riscv32e-npc run mainargs=... 对齐(test/ref/huge)                 
 
 DEBUG=0
 DEBUG_FLAG=$(if $(filter 0,$(DEBUG)),,-Ptop.DEBUG_CYC=40)
@@ -46,7 +51,7 @@ TXT = ./$(PROG)-$(ARCH).txt
 
 # 只编译不仿真: 生成 ELF + 反汇编 txt, 拷到本目录
 elf:
-	$(MAKE) -C $(ELF_SOURCE) ARCH=$(ARCH)
+	$(MAKE) -C $(ELF_SOURCE) ARCH=$(ARCH) 
 	cp $(ELF_SOURCE)/build/$(PROG)-$(ARCH).elf .
 	cp $(ELF_SOURCE)/build/$(PROG)-$(ARCH).txt .
 	@echo "[elf] $(PROG)-$(ARCH).elf / .txt 已就绪"
@@ -83,3 +88,5 @@ trace:
 SPIN_TOP ?= 15
 spin:
 	@python3 ./scripts/find_spin.py $(WAVE_FILE) $(SPIN_TOP)
+
+

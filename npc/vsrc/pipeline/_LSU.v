@@ -13,7 +13,35 @@
 
 
 module ysyx_26040135_AXI_LSU (
-    ysyx_26040135_AXI4.master bus,
+    output logic [31:0] bus_araddr,
+    output logic [3:0]  bus_arid,
+    output logic [7:0]  bus_arlen,
+    output logic [2:0]  bus_arsize,
+    output logic [1:0]  bus_arburst,
+    output logic        bus_arvalid,
+    input  logic        bus_arready,
+    input  logic [31:0] bus_rdata,
+    input  logic [3:0]  bus_rid,
+    input  logic [1:0]  bus_rresp,
+    input  logic        bus_rlast,
+    input  logic        bus_rvalid,
+    output logic        bus_rready,
+    output logic [31:0] bus_awaddr,
+    output logic [3:0]  bus_awid,
+    output logic [7:0]  bus_awlen,
+    output logic [2:0]  bus_awsize,
+    output logic [1:0]  bus_awburst,
+    output logic        bus_awvalid,
+    input  logic        bus_awready,
+    output logic [31:0] bus_wdata,
+    output logic [3:0]  bus_wstrb,
+    output logic        bus_wlast,
+    output logic        bus_wvalid,
+    input  logic        bus_wready,
+    input  logic [3:0]  bus_bid,
+    input  logic [1:0]  bus_bresp,
+    input  logic        bus_bvalid,
+    output logic        bus_bready,
     
     input clock,
     input reset,
@@ -26,8 +54,7 @@ module ysyx_26040135_AXI_LSU (
     input [31:0] lsu_wdata,   // rdata2
     input [31:0] lsu_addr,    // add_rst
     input [31:0] ic_wb_wdata,
-    input [31:0] pc_in,
-
+    
     input in_valid,
     output reg in_ready,
 
@@ -36,9 +63,12 @@ module ysyx_26040135_AXI_LSU (
 
 
     output [31:0] wdata,  // 
-    output [4:0] rd_out,  //
-
+    output [4:0] rd_out
+`ifdef SIM
+    ,
+    input [31:0] pc_in,
     output reg [31:0] pc_out
+`endif
 );
 
     reg io_save;
@@ -64,7 +94,7 @@ module ysyx_26040135_AXI_LSU (
     reg aw_done_next, w_done_next;    // 组合下一拍值(供 always_ff 打拍)
 
 
-    always_ff @(posedge clock or posedge reset) begin
+    always @(posedge clock or posedge reset) begin
         if(reset) begin
             state <= IDLE;
             aw_done <= 1'b0;
@@ -91,8 +121,9 @@ module ysyx_26040135_AXI_LSU (
                 lsu_data_save    <= lsu_wdata;
                 lsu_addr_save    <= lsu_addr;
                 ic_wb_wdata_save <= ic_wb_wdata;
+`ifdef SIM
                 pc_out           <= pc_in;
-
+`endif
                 in_ready <= 1'b0;
                 
                 if(!is_ls) begin
@@ -100,71 +131,71 @@ module ysyx_26040135_AXI_LSU (
                 end
             end
 
-            if (state == R && bus.rvalid) begin
-                if(bus.rresp == 2'b00) begin
-                    rdata_out <= bus.rdata;
+            if (state == R && bus_rvalid) begin
+                if(bus_rresp == 2'b00) begin
+                    rdata_out <= bus_rdata;
                     out_valid <= 1'b1;
                 end else begin
                     in_ready <= 1'b1;
                 end
             end
             
-            if (state == B && bus.bvalid) begin
+            if (state == B && bus_bvalid) begin
                 in_ready <= 1'b1;
             end
 
         end
     end
 
-    always_comb begin
-        bus.wstrb = 4'b0000;  
-        bus.arsize = 3'b010;
-        bus.awsize = 3'b010;
+    always @(*) begin
+        bus_wstrb = 4'b0000;  
+        bus_arsize = 3'b010;
+        bus_awsize = 3'b010;
 
         if (io_save) begin
             case (io_type_save)
                 2'b10: begin
-                    bus.wstrb  = 4'b1111;
-                    bus.awsize = 3'b010;
+                    bus_wstrb  = 4'b1111;
+                    bus_awsize = 3'b010;
                 end
                 2'b01: begin
-                    bus.wstrb  = (lsu_addr_save[1:0] == 2'b00) ? 4'b0011 : 4'b1100;
-                    bus.awsize = 3'b001;
+                    bus_wstrb  = (lsu_addr_save[1:0] == 2'b00) ? 4'b0011 : 4'b1100;
+                    bus_awsize = 3'b001;
                 end
                 2'b00: begin
-                    bus.wstrb  = 4'b0001 << lsu_addr_save[1:0];
-                    bus.awsize = 3'b000;
+                    bus_wstrb  = 4'b0001 << lsu_addr_save[1:0];
+                    bus_awsize = 3'b000;
                 end
                 default: ;
             endcase
         end else begin
             case(io_type_save)
-                2'b10: bus.arsize = 3'b010;
-                2'b01: bus.arsize = 3'b001;
-                2'b00: bus.arsize = 3'b000;
+                2'b10: bus_arsize = 3'b010;
+                2'b01: bus_arsize = 3'b001;
+                2'b00: bus_arsize = 3'b000;
                 default: ;
             endcase
         end 
     end
 
-    always_comb begin
+    always @(*) begin
 
-        bus.arvalid = 1'b0;
-        bus.araddr = lsu_addr_save;
-        bus.arid = 4'b0000;
-        bus.arlen = 8'h00;
-        bus.arburst = 2'b00;
-        bus.rready = 1'b0;
+        bus_arvalid = 1'b0;
+        bus_araddr = lsu_addr_save;
+        bus_arid = 4'b0000;
+        bus_arlen = 8'h00;
+        bus_arburst = 2'b00;
+        bus_rready = 1'b0;
 
-        bus.awvalid = 1'b0;
-        bus.awaddr = lsu_addr_save;
-        bus.wdata = lsu_data_save << {lsu_addr_save[1:0], 3'b000};  // AXI 要求 wdata 里面的结构要是offset移位过后的
-        bus.awid = 4'b0000;
-        bus.awlen = 8'h00;
-        bus.awburst = 2'b00;
-        bus.wvalid = 1'b0;
-        bus.bready = 1'b0;
-        bus.wlast = 1'b1;
+        bus_awvalid = 1'b0;
+        bus_awaddr = lsu_addr_save;
+        bus_wdata = lsu_data_save << {lsu_addr_save[1:0], 3'b000};  // AXI 要求 wdata 里面的结构要是offset移位过后的
+        bus_awid = 4'b0000;
+        bus_awlen = 8'h00;
+        bus_awburst = 2'b00;
+        bus_wvalid = 1'b0;
+        bus_bready = 1'b0;
+        bus_wlast = 1'b1;
 
         next = state;
         aw_done_next = aw_done;
@@ -187,25 +218,25 @@ module ysyx_26040135_AXI_LSU (
             end
 
             AR: begin
-                bus.arvalid = 1'b1;
-                if(bus.arready == 1'b1) begin
+                bus_arvalid = 1'b1;
+                if(bus_arready == 1'b1) begin
                     next = R;
                 end
             end
 
             R: begin
-                bus.rready = 1'b1;   
-                if(bus.rvalid == 1'b1) begin           
+                bus_rready = 1'b1;   
+                if(bus_rvalid == 1'b1) begin           
                     next = IDLE;
                 end
             end
 
             AW: begin
-                if(!aw_done) bus.awvalid = 1'b1;
-                if(!w_done)  bus.wvalid  = 1'b1;
+                if(!aw_done) bus_awvalid = 1'b1;
+                if(!w_done)  bus_wvalid  = 1'b1;
 
-                aw_done_next = aw_done | bus.awready;
-                w_done_next  = w_done  | bus.wready;
+                aw_done_next = aw_done | bus_awready;
+                w_done_next  = w_done  | bus_wready;
 
                 if(aw_done_next && w_done_next) begin
                     next = B;
@@ -213,8 +244,8 @@ module ysyx_26040135_AXI_LSU (
             end
 
             B: begin
-                bus.bready = 1'b1;
-                if(bus.bvalid == 1'b1) begin
+                bus_bready = 1'b1;
+                if(bus_bvalid == 1'b1) begin
                     next = IDLE;
                 end
             end
@@ -222,10 +253,6 @@ module ysyx_26040135_AXI_LSU (
             default: ;
         endcase
 
-        // if(state != IDLE && lsu_addr_save >= 32'h10000000 && lsu_addr_save < 32'h10000fff) begin
-        //     $display("LSU visit uart, %08x", lsu_addr_save);
-        //     $finish;
-        // end
     end
 
     wire [31:0] lsu_rdata_shifted;

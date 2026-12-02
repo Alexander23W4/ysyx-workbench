@@ -296,11 +296,8 @@ CS#	RAS#	CAS#	WE#	    命令名称	               命令含义
 
       if (state == READ) begin
         if (ctrl == 4'b0110 || burst_counter == 4'd0) begin
-          // ⭐ 读完后"保持"最后读出的数据, 不立刻释放 DQ。
-          //    控制器侧可能比颗粒晚一拍采样, 如果这拍就 dq_oe=0/dq_out=0,
-          //    控制器会采到空总线 -> 整拍数据错(0)。保持到下一个命令再覆盖。
-          dq_oe  <= dq_oe;
-          dq_out <= dq_out;
+          dq_oe <= 1'b0;
+          dq_out <= 16'b0;
         end else begin
           dq_oe <= 1'b1;
           dq_out <= memory[cur_ba][active_row[cur_ba]][cur_a];

@@ -67,7 +67,12 @@ ICACHE_LINE_AMT   ?= 8
 
 # 传进verilator
 DEFAULT_FLAGS += -DICACHE_LINE_BYTES=$(ICACHE_LINE_BYTES) -DICACHE_LINE_AMT=$(ICACHE_LINE_AMT)
-# DEFAULT_FLAGS += +define+NPC_SDRAM_DEBUG
+
+
+SIM = 1
+ifneq ($(SIM),0)
+DEFAULT_FLAGS += -DSIM
+endif
 
 # ------------------------------------------------------------------------------------------------------
 
@@ -87,8 +92,8 @@ CROSS_COMPILE ?= riscv64-linux-gnu-
 # ⭐ 波形(make trace)相关
 
 WAVE_FILE  ?= wave.vcd
-WAVE_START ?= 55290000
-WAVE_END   ?= 55300000
+WAVE_START ?= 52500000
+WAVE_END   ?= 52504000
 WAVE_HALF_PERIOD ?= 1
 
 GTKW_FILE  ?= wave.gtkw
@@ -193,6 +198,27 @@ perf: clean_obj
 		"$$(git -C .. rev-parse --short HEAD)$$(test -n "$$(git -C .. status --porcelain -uno)" && echo '+dirty')" \
 		"$(PERF_DESC)"
 endif
+
+
+SYN_SRCS = vsrc/ysyx_26040135.v \
+           vsrc/pipeline/_IFU.v \
+           vsrc/pipeline/_IDU.v \
+           vsrc/pipeline/_EXU.v \
+           vsrc/pipeline/_LSU.v \
+           vsrc/pipeline/_WBU.v \
+           vsrc/dbg_register.v \
+           vsrc/compo/icache.v \
+           vsrc/compo/clint.v \
+           vsrc/compo/xbar.v
+
+ssyn:
+	@mkdir -p _syn_rtl
+	@: > _syn_rtl/top.v
+	@for f in $(SYN_SRCS); do \
+	    echo "/* ==================== $$f ==================== */" >> _syn_rtl/top.v; \
+	    cat $$f >> _syn_rtl/top.v; \
+	    echo "" >> _syn_rtl/top.v; \
+	done
 
 .PHONY: all binary trace perf fast clean run top clean_obj
 

@@ -2,13 +2,25 @@
 PROJ_PATH = $(shell pwd)
 SHELL := /bin/bash
 
+IVERILOG_SYN=2
+SYN_GEN_VECTOR_SIGNAL=0
+
+ifeq ($(IVERILOG_SYN),0)
+EXAMPLE_DIR=$(PROJ_PATH)/example
+else ifeq ($(IVERILOG_SYN), 2)
+EXAMPLE_DIR=$(PROJ_PATH)/final_syn_rtl
+else
+EXAMPLE_DIR=$(PROJ_PATH)/example2
+endif
+
+
 # 必须用 oss-cad-suite 的 yosys(>=0.48); 系统自带 0.9 不支持 dfflibmap -dont_use / clockgate
 YOSYS ?= $(shell if [ -x /home/wang/oss-cad-suite/bin/yosys ]; then echo /home/wang/oss-cad-suite/bin/yosys; else command -v yosys; fi)
 
 O ?= $(PROJ_PATH)/result
 DESIGN ?= ysyx_26040135
 SDC_FILE ?= $(PROJ_PATH)/scripts/default.sdc
-RTL_FILES ?= $(shell find $(PROJ_PATH)/example -type f \( -name "*.v" -o -name "*.sv" \) | sort)
+RTL_FILES ?= $(shell find $(EXAMPLE_DIR) -type f \( -name "*.v" -o -name "*.sv" \) | sort)
 export CLK_FREQ_MHZ ?= 500
 export CLK_PORT_NAME ?= clock
 PDK ?= nangate45
@@ -26,7 +38,7 @@ init:
 syn: $(NETLIST_SYN_V)
 $(NETLIST_SYN_V): $(RTL_FILES) $(SCRIPT_DIR)/yosys.tcl
 	mkdir -p $(@D)
-	echo tcl $(SCRIPT_DIR)/yosys.tcl $(DESIGN) $(PDK) \"$(RTL_FILES)\" $@ | $(YOSYS) -g -l $(@D)/yosys.log -s -
+	echo tcl $(SCRIPT_DIR)/yosys.tcl $(DESIGN) $(PDK) \"$(RTL_FILES)\" $@ | SYN_GEN_VECTOR_SIGNAL=$(SYN_GEN_VECTOR_SIGNAL) $(YOSYS) -g -l $(@D)/yosys.log -s -
 
 sta: $(TIMING_RPT)
 $(TIMING_RPT): $(SCRIPT_DIR)/sta.tcl $(SDC_FILE) $(NETLIST_SYN_V)
@@ -36,11 +48,22 @@ clean:
 	-rm -rf result/
 
 
+
+USE_WALL=1
+
 WARNING_IGNORE_FLAG=-Wno-UNUSEDSIGNAL -Wno-DECLFILENAME
+
+ifeq ($(USE_WALL),0)
+WARNING_IGNORE_FLAG+= -Wno-fatal
+endif
+
+
 STATIC_CHECK_FLAG=--lint-only
 DEFAULT_FLAGS=-Wall -j --timescale "1ns/1ns" --no-timing --autoflush
 
-SOURCES=$(shell find ./example -type f \( -name "*.v" -o -name "*.sv" \) | sort)
+
+
+SOURCES=$(shell find $(EXAMPLE_DIR) -type f \( -name "*.v" -o -name "*.sv" \) | sort)
 
 
 VERSION ?=
