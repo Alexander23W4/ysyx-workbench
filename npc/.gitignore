@@ -1,0 +1,9 @@
+/obj_dir
+/temp
+/build_rsrc
+/*.txt
+/*.log
+/*.bin
+/*.vcd
+/build
+**/*.vvp

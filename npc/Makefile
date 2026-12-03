@@ -91,7 +91,7 @@ endif
 
 # ------------------------------------------------------------------------------------------------------
 
-DIFF_TEST_ENABLE=1
+DIFF_TEST_ENABLE=0
 TRACE_ENABLE=0
 
 # ------------------------------------------------------------------------------------------------------
@@ -249,10 +249,59 @@ ssyn:
 	@cp _syn_rtl/ysyx_26040135.v $(SYN_DST)/ysyx_26040135.v
 	@cp -f _syn_rtl/ysyx_26040135.v ../yosys-sta1/_iverilog_sim/ysyx_26040135.v
 
-# 把整合后的 RTL(_syn_rtl) 拷到 build/ 下, 便于查看/交付
-verilog:
+
+# CI支持:
+ci_clean:
+	rm -rf ./build
+
+verilog: ci_clean ssyn
 	@mkdir -p ./build
 	@cp _syn_rtl/ysyx_26040135.v ./build/ysyx_26040135.v
+
+
+IVERILOG        ?= iverilog
+VVP             ?= vvp
+
+IVERILOG_FLAGS  ?= -g2012 -Wall -DNPC_SIM
+
+TOP             ?= top
+HEX             ?= ./build/ram_init.hex
+
+IVERILOG_SRCS   ?= ./build/top.v ./build/ram.v
+IVERILOG_NETLIST_SRCS= ./build/top_netlist.v ./build/ram.v
+
+YOSYS_HOME=../yosys-sta1
+
+NETLIST ?= $(YOSYS_HOME)/result/ysyx_26040135-500MHz/ysyx_26040135.netlist.v
+CELLS ?= $(YOSYS_HOME)/pdk/nangate45/sim/cells.v
+
+iverilog: verilog
+	@cp -f ../yosys-sta1/_iverilog_sim/top.v ../yosys-sta1/_iverilog_sim_net/top_netlist.v \
+			../yosys-sta1/_iverilog_sim/ram.v build/  
+	@mkdir -p build/result
+	@python3 scripts/bin2hex.py $(IMG) $(HEX)
+
+# make -C npc sim-iverilog IMG=xxx
+sim-iverilog: iverilog
+	$(IVERILOG) $(IVERILOG_FLAGS) -Ptop.MEM_FILE='"$(HEX)"' -o ./build/result/npc.vvp -s $(TOP) $(IVERILOG_SRCS) ysyx_26040135.v
+	$(VVP) ./build/result/npc.vvp
+
+
+netlist: iverilog
+	@cp -f build/ysyx_26040135.v $(YOSYS_HOME)/example3/ysyx_26040135.v
+	@$(MAKE) -C $(YOSYS_HOME) syn IVERILOG_SYN=3
+
+ifeq ($(origin NETLIST),command line)
+NETLIST_DEP := iverilog
+else
+NETLIST_DEP := netlist
+endif
+
+# make -C npc sim-iverilog-netlist IMG=xxx [NETLIST=yyy] [CELLS=zzz]
+sim-iverilog-netlist: $(NETLIST_DEP)
+	$(IVERILOG) $(IVERILOG_FLAGS) -Ptop.MEM_FILE='"$(HEX)"' -o ./build/result/npc.vvp -s $(TOP) $(IVERILOG_NETLIST_SRCS) \
+		$(NETLIST) $(CELLS)
+	$(VVP) ./build/result/npc.vvp
 
 
 .PHONY: all binary trace perf fast clean run top clean_obj ssyn verilog

@@ -151,6 +151,8 @@ module ysyx_26040135_AXI_ICACHE (
                         instr_valid = 1'b0;
                         next = MISS_AR;     // cache miss
                     end
+                end else begin
+                    instr_valid = 1'b0;
                 end
             end
             MISS_AR: begin

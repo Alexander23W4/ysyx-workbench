@@ -162,7 +162,7 @@ module top;
     always @(posedge clock) begin
         if (!reset) begin
             cyc <= cyc + 1;
-            $display("[TB] cyc=%0d  pc=%08x  instr=%08x", cyc, dut.ifu.pc, dut.ifu.out_instr);
+            // $display("[TB] cyc=%0d  pc=%08x  instr=%08x", cyc, dut.ifu.pc, dut.ifu.out_instr);
             
             if (DEBUG_CYC != 0 && cyc < DEBUG_CYC)
                 $display("[TB] cyc=%0d pc=%08x", cyc, dut.ifu.out_pc);

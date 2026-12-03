@@ -2522,7 +2522,6 @@ module ysyx_26040135_AXI_ICACHE (
         mbus_arsize  = 3'b010;  // 每拍 4 字节
         mbus_arburst = 2'b01;   // INCR
 
-        instr_valid = 1'b0;
         fetch_error = 2'b00;
         instr = 32'b0;
 
@@ -2541,23 +2540,30 @@ module ysyx_26040135_AXI_ICACHE (
                         instr_valid = 1'b1;
                         instr = lookup_instr; 
                     end else begin
+                        instr_valid = 1'b0;
                         next = MISS_AR;     // cache miss
                     end
+                end else begin
+                    instr_valid = 1'b0;
                 end
             end
             MISS_AR: begin
+                instr_valid = 1'b0;
                 if (mbus_arready) begin
                     next = MISS_R;
                 end
             end
 
             MISS_R: begin
+                instr_valid = 1'b0;
                 if(mbus_rvalid && mbus_rlast) begin
                     next = IDLE;   // 这里icache处理完cache miss, 直接回到IDLE去读一遍给IFU
                 end
             end
 
-            default: ;
+            default: begin
+                instr_valid = 1'b0;
+            end
         endcase
     end
 
