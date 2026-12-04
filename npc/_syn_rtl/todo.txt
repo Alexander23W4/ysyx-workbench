@@ -9,28 +9,11 @@ Makefile脚本, 自动cat vsrc_dut 到 _syn_rtl-> top
 
 ----------------------------------------------------------------------
 
-⭐⭐⭐: 提交CI测试之前必须做好所有可和准备工作, 特别是 debug工具必须能够正常使用
-
-搞清楚所有的ysyxsoc代码, 特别是sdram
-
-搞清楚所有的am代码, 特别是链接脚本
-
-搞清楚cpu的icache
-
-搞清楚ysyxsoc+cpu接入nvboard
-
-搞清楚rtthread_os里面增加的代码以及yield_os以及上下文切换(context exchange)相关am代码
-
-
-
-
 CI流程的部分测试会通过nvboard与串口交互, 因此你需要确保你在CI环境启用了nvboard. 
 另外, 因为CI使用的nvboard是通过标准输入输出交互的, 你可能会发现在CI环境下出现一个字符输出多次的现象, 需要你自行解决.
 
 
 在助教环境中，完成自检，确定自己的代码可以在助教环境跑通  “一生一芯”B阶段结业考核：助教环境qemu镜像
-
-NEMU 相关的代码，不要使用绝对路径！（例如#include 的文件路径），如果有，请修改为相对路径，例如，改为相对于NEMU_HOME的路径
 
 
 3. 代码运行说明文档
@@ -39,7 +22,6 @@ NEMU 相关的代码，不要使用绝对路径！（例如#include 的文件路
 1. 你的 Trace 工具如何打开；
 2. 你的 RT-Thread 如何运行在 NPC、NEMU 上；
 3. 运行你的项目工程，除了讲义提及的要求之外，还需要额外完成哪些配置。
-除此之外，为了便于助教跑通你的项目，请你在 Makefile、C 程序中不要直接使用绝对路径，请使用相对路径。
 
 -----------------------------------------------------------------------
 
@@ -62,11 +44,41 @@ make ARCH=riscv32e-npc run
 make ARCH=riscv32e-ysyxSoC run
 
 
+1. NEMU（至少应支持 rv32i） 成功跑通 microbench（test规模即可），并且可正常启动 RT-Thread，；
+2. NPC（至少应支持 rv32e）可以在 ysyx-soc 下正常启动 RT-Thread 并成功运行几条基础命令。
+  1. NPC 需要接入 nvboard，能在 RT-Thread 上成功跑通 microbench（test规模即可）；
+  2. NPC 需要接入 nvboard，能在 RT-Thread 上成功运行贪吃蛇游戏 且 显示效果正常，并可通过键盘进行操作。
+  3. nvboard的图形化界面，必须支持通过飞书会议共享屏幕的方式进行展示，让助教可以清晰查看，不能通过拍屏或其他方式展示。
+
+-----------------------------------------------------------------------
+
+应对考核:
+
+⭐: 静态task (提交CI测试之前务必全部夯实并完成)
+所有的 nemu npc npc-nvboard 的Make构建流程必须非常清晰
+
+对于am, risv32-nemu   riscv32e-npc   riscv32e-ysyxSoC  这3个ARCH的am必须非常清晰
+对于am其他的代码非常清晰
+
+对于nemu, npc, ysyxSoC   Verilator(npc, nvboard) 和 iverilog仿真环境的C代码必须非常熟悉
+对于rtthread的代码, 必须非常熟悉, 并且结合相应的am代码
+
+对于am-kernel 有哪些测试代码, 必须非常熟悉
+
+提交CI测试之前必须做好所有可和准备工作, 特别是 debug工具必须能够正常使用   包括 nemu 和 npc
+
+
+⭐: 动态task
+拷过来的ysyx_workbench 要把名字改成 InternalDependent_ysyx-workbench 原来的IDyw 要改一下名字避免冲突
+
+必须要拉取测试一下是否能够正常运行, 模拟一下上述过程
+
+
+⭐: 提交CI测试
+
+
+
+考核:
+ 
 助教将会在你的代码中随机注入 3 个错误：
 - 软件、硬件和环境（包括构建脚本和仿真环境等）各 1 个；
-
-
-
-
-
-
