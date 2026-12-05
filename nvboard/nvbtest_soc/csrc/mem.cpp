@@ -34,7 +34,9 @@ void load_flash(const char *path) {
 }
 
 // ysyxSoC 的仿真 flash (perip/flash/flash.v)
+static long g_flash_cnt = 0;
 extern "C" void flash_read(int addr, int *data) {
+  if ((g_flash_cnt++ % 20000) == 0) fprintf(stderr, "[dbg] flash_read #%ld addr=%#x\n", g_flash_cnt, addr);
   uint32_t off = (uint32_t)addr & ~3u;
   if (off + 4 <= FLASH_SIZE) memcpy(data, &flash[off], 4);
   else                       *data = 0;
