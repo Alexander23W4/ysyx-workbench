@@ -17,10 +17,9 @@
 - 在 NPC 中可成功运行 RT-Thread，并在 RT-Thread 上可以运行 AM 程序
 - 在 NPC 需要接入 nvboard，能在 RT-Thread 上成功跑通 microbench（test规模即可）
 - NPC 已接入 SoC，让 ysyxSoC 将像素信息输出到 NVBoard，并在 NVBoard 上运行打字游戏和超级玛丽等游戏
-- NPC 中已经实现了总线、Cache、流水线，并且它们均在仿真过程中正确工作
 
 
-并检查讲义提及的所有 AM 程序目录下，是否能正确执行以下命令：
+并检查讲义提及的所有 AM 程序目录下，是否能正确执行以下命令: (所有AM程序在这3个环境下都要能够正确运行)
 make ARCH=riscv32-nemu run
 make ARCH=riscv32e-npc run
 make ARCH=riscv32e-ysyxSoC run
@@ -33,7 +32,7 @@ make ARCH=riscv32e-ysyxSoC run
   3. nvboard的图形化界面，必须支持通过飞书会议共享屏幕的方式进行展示，让助教可以清晰查看，不能通过拍屏或其他方式展示。
 
 -----------------------------------------------------------------------
-
+  
 应对考核:
 
 ⭐: 静态task (提交CI测试之前务必全部夯实并完成)
@@ -59,8 +58,8 @@ make ARCH=riscv32e-ysyxSoC run
 ⭐: 提交CI测试
 
 
-
+    
 考核:
  
 助教将会在你的代码中随机注入 3 个错误：
-- 软件、硬件和环境（包括构建脚本和仿真环境等）各 1 个；
+- 软件、硬件和环境（包括构建脚本和仿真环境等）各 1 个；  
