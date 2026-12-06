@@ -52,15 +52,15 @@ module sdram(
   input [3:0] dqm,    // 数据掩码  位扩展: 2 片 x16, 每片 2 个 DQM
   inout [31:0] dq,    // 数据     位扩展: 32 位数据总线
 
-  input sel      // 字扩展片选(由控制器给出), 实为访存地址的第26位 addr[25]
+  input sel      // Rank select for the current command (byte address bit 26)
 
 );
 
-// ⭐: 这里这个片选是 字扩展 的重点
-  wire broadcast_cmd = ~cs & ~ras & ~cas;   // 3个都是0, broadcast_cmd 才是1, 只有 MODE 模式
+  // Mode register loads, refresh, and all-bank precharge select both ranks.
+  wire mode_or_refresh = !cs && !ras && !cas;
+  wire precharge_all   = !cs && !ras && cas && !we && a[10];
+  wire broadcast_cmd   = mode_or_refresh || precharge_all;
 
-// MODE是广播命令, 所以MODE时, 二者cs都是0, 都选中
-// 不是MODE时, 有效命令时cs==0, 及sel=1时, pair1的cs是0, 选中pair1, sel=0时, 选中pair0
   sdram_cmb cmb0(
     .clk(clk), .cke(cke), .cs(cs | ( sel & ~broadcast_cmd)), .ras(ras), .cas(cas), .we(we),
     .a(a), .ba(ba), .dqm(dqm), .dq(dq)

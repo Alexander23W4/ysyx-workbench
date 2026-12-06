@@ -612,6 +612,7 @@ always @ (posedge clk_i or posedge rst_i)
 if (rst_i)
 begin
     command_q       <= CMD_NOP;
+    sdram_sel_q     <= 1'b0;
     data_q          <= {SDRAM_DATA_W{1'b0}};
     addr_q          <= {SDRAM_ROW_W{1'b0}};
     bank_q          <= {SDRAM_BANK_W{1'b0}};
@@ -683,6 +684,7 @@ begin
     begin
         // Select a row and activate it
         command_q     <= CMD_ACTIVE;
+        sdram_sel_q <= sdram_sel;
         addr_q        <= addr_row_w;
         bank_q        <= addr_bank_w;
 
@@ -704,8 +706,9 @@ begin
         end
         else
         begin
-            // Precharge specific banks
+            // Precharge the rank that owns the open row.
             command_q           <= CMD_PRECHARGE;
+            sdram_sel_q         <= active_row_q[addr_bank_w][SDRAM_ROW_W];
             addr_q[ALL_BANKS]   <= 1'b0;
             bank_q              <= addr_bank_w;
 
@@ -728,6 +731,7 @@ begin
     STATE_READ :
     begin
         command_q   <= CMD_READ;
+        sdram_sel_q <= sdram_sel;
         addr_q      <= addr_col_w;
         bank_q      <= addr_bank_w;
 
@@ -743,6 +747,7 @@ begin
     STATE_WRITE0 :
     begin
         command_q       <= CMD_WRITE;
+        sdram_sel_q <= sdram_sel;
         addr_q          <= addr_col_w;
         bank_q          <= addr_bank_w;
         // 位扩展 + BL=1: 一条 WRITE 命令就送出完整的 32 位数据
