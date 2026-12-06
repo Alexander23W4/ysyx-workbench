@@ -20,6 +20,7 @@ module gpio_top_apb(
 
   output [15:0] gpio_out,  // led
   input  [15:0] gpio_in,   // key
+  
   output [7:0]  gpio_seg_0,
   output [7:0]  gpio_seg_1,
   output [7:0]  gpio_seg_2,
@@ -111,21 +112,7 @@ always @(*) begin
 end
 
 /*
-⭐ 段码表必须和 NVBoard 的数码管模型对齐, 不能照抄常见的"共阳段码表"。
-
-NVBoard (nvboard/src/segs7.cpp) 的渲染规则:
-    slot 0..7 = A B C D E F G DP        (A 是最上面那横, DP 是小数点)
-    (newval >> k) & 1 == 0  ->  点亮 slot (7-k)      // 低电平点亮(共阳)
-  即:  value[7]->A  value[6]->B  value[5]->C  value[4]->D
-       value[3]->E  value[2]->F  value[1]->G  value[0]->DP
-
-而 .nxdc 里写的是
-    externalPins_gpio_seg_N (SEGN_A, SEGN_B, ..., SEGN_G, DECN_P)
-nvboard_bind_pin() 里 bit_offset = len-1-i, 也就是**第一个名字绑最高位**,
-所以 gpio_seg_N[7] 就是 A 段。
-
-因此下面这张表是按 value[7]=A ... value[0]=DP 排的,
-正好是常见那张"bit0=A 的共阳段码表"的按位反转 (0 从 C0 变 03)。
+  段码表和 NVBoard 的数码管模型对齐, 并非 共阳段码表
 */
 function [7:0] seg_decode(input [3:0] data);
   case (data)

@@ -91,7 +91,7 @@ endif
 
 # ------------------------------------------------------------------------------------------------------
 
-DIFF_TEST_ENABLE=0
+DIFF_TEST_ENABLE=1
 TRACE_ENABLE=0
 
 # ------------------------------------------------------------------------------------------------------
@@ -107,8 +107,8 @@ CROSS_COMPILE ?= riscv64-linux-gnu-
 # ⭐ 波形(make trace)相关
 
 WAVE_FILE  ?= wave.vcd
-WAVE_START ?= 2000
-WAVE_END   ?= 3600
+WAVE_START ?= 1854000
+WAVE_END   ?= 1857000
 WAVE_HALF_PERIOD ?= 1
 
 GTKW_FILE  ?= wave.gtkw
@@ -250,6 +250,7 @@ ssyn:
 	@cp -f _syn_rtl/ysyx_26040135.v ../yosys-sta1/_iverilog_sim/ysyx_26040135.v
 
 
+# ===================================================================================
 # CI支持:
 ci_clean:
 	rm -rf ./build

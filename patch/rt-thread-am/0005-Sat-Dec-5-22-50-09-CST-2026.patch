@@ -1,0 +1,25 @@
+From 455c4627433e789a4989ef338e9f767d1f3079f4 Mon Sep 17 00:00:00 2001
+From: "UB22.04Wang" <2842wang6843w@gmail.com>
+Date: Sat, 5 Dec 2026 22:50:09 +0800
+Subject: [PATCH 5/5] Sat Dec  5 22:50:09 CST 2026
+
+---
+ src/components.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/components.c b/src/components.c
+index e40ea0d0b..2986af1a7 100644
+--- a/src/components.c
++++ b/src/components.c
+@@ -29,7 +29,7 @@
+ #endif /* RT_MAIN_THREAD_PRIORITY */
+ #endif /* RT_USING_USER_MAIN */
+ 
+-#ifdef RT_USING_COMPONENTS_INIT
++#ifdef RT_USING_COMPONENTS_INIT 
+ /*
+  * Components Initialization will initialize some driver and components as following
+  * order:
+-- 
+2.34.1
+

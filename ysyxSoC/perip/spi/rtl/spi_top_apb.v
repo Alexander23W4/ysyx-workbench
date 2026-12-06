@@ -4,13 +4,12 @@
 
 /*
 ⭐ SPI控制器:
- SPI master 的地址空间 0x1000_1000~0x1000_1fff 和 flash存储空间 0x3000_0000~0x3fff_ffff     
+ SPI master 的地址空间 0x1000_1000~0x1000_1fff 和 flash存储空间 0x3000_0000~0x3fff_ffff
  都映射到 ysyxSoC/perip/spi/rtl/spi_top_apb.v模块中的APB端口
 
 这个控制器分为两个部分:
 1. APB->SPI_master的寄存器控制信号, 设置SPI_master寄存器 使用wisbone总线
 2. 由spi_top IP实现 SPI_master, 根据寄存器配置 发出SPI信号
-
 */
 
 module spi_top_apb #(
@@ -45,7 +44,7 @@ module spi_top_apb #(
   output                  spi_irq_out
 );
 
- // APB -> xpi(flash)/spi -> Wishbone -> spi_top -> spi_signal
+  // APB -> XIP(flash)/SPI -> Wishbone -> spi_top -> SPI 引脚
   wire [4:0]  spi_adr;
   wire [31:0] spi_dat_i;
   wire [31:0] spi_dat_o;
@@ -59,14 +58,17 @@ module spi_top_apb #(
   wire        spi_ack;   // 当前这笔 Wishbone 读写正常完成
   wire        spi_err;   // 当前这笔 Wishbone 读写以错误结束
 
+  // 两个编译分支都需要判断 APB 地址是否落在 Flash 空间。
+  wire xip_sel = (in_paddr >= flash_addr_start) && (in_paddr <= flash_addr_end);
 
-  assign spi_adr   = xip_busy ? xip_adr   : in_paddr[4:0];
-  assign spi_dat_i = xip_busy ? xip_dat   : in_pwdata;
-  assign spi_sel   = xip_busy ? 4'hf      : in_pstrb;
-  assign spi_we    = xip_busy ? xip_we    : in_pwrite;
-  assign spi_stb   = xip_busy ? xip_req   : (in_psel    && !xip_sel);
-  assign spi_cyc   = xip_busy ? xip_req   : (in_penable && !xip_sel);
 
+/*
+  对于这个spi_master IP的一些逻辑解释:
+
+  有两条独立的路径:
+  数据路径：wb_adr_i 选出 CTRL 或 RX0，每个时钟上升沿都把选中的值更新到 wb_dat_o
+  请求应答路径：wb_stb_i 和 wb_cyc_i 同时有效，SPI 核才会给这笔 Wishbone 访问产生 wb_ack_o
+*/
 
   spi_top u0_spi_top (
     .wb_clk_i(clock),
@@ -74,27 +76,20 @@ module spi_top_apb #(
 
     .wb_adr_i(spi_adr),
     .wb_dat_i(spi_dat_i),
-    .wb_dat_o(spi_dat_o),
+    .wb_dat_o(spi_dat_o),  //
     .wb_sel_i(spi_sel),
     .wb_we_i (spi_we),
     .wb_stb_i(spi_stb),
     .wb_cyc_i(spi_cyc),
-    .wb_ack_o(spi_ack),
-    .wb_err_o(spi_err),
-    .wb_int_o(spi_irq_out),   // SPI 控制器的中断请求 常见用途是在启用中断时通知 CPU 串行传输完成
+    .wb_ack_o(spi_ack),    //
+    .wb_err_o(spi_err),    //
+    .wb_int_o(spi_irq_out),   // SPI 控制器的中断请求，常见用途是在启用中断时通知 CPU 串行传输完成
 
     .ss_pad_o(spi_ss),
     .sclk_pad_o(spi_sck),
     .mosi_pad_o(spi_mosi),
     .miso_pad_i(spi_miso)
   );
-
-  // 颗粒吐出来的是"低字节先出", 翻字节序
-  wire [31:0] rx_bswap = {spi_dat_o[7:0], spi_dat_o[15:8], spi_dat_o[23:16], spi_dat_o[31:24]};
-
-  assign in_prdata  = xip_sel ? xip_rdata : spi_dat_o;
-  assign in_pready  = xip_sel ? (in_psel && in_penable && (xip_ready || in_pwrite)) : spi_ack;
-  assign in_pslverr = xip_sel ? in_pwrite : spi_err;
 
 `ifdef FAST_FLASH
 
@@ -126,13 +121,17 @@ module spi_top_apb #(
 
 `else
 
+  // XIP 状态机先驱动自己的信号线，再由下方的选择逻辑驱动 Wishbone
+/*
+  XIP状态机逻辑:
 
-// APB 目标地址是否落在 flash 空间
-  wire xip_sel = (in_paddr >= flash_addr_start) && (in_paddr <= flash_addr_end); 
+  标准握手，就在 S_POLL 和 S_RX 拉高 xip_req、保持 xip_we=0，收到 spi_ack 再使用数据
 
-// XIP 状态机 ==============================================================================
+  每次设置寄存器之后, 下一拍spi_data_o才是对应寄存器的值, 所以必须要等一拍
 
-// XIP状态机先驱动 XIP 自己的信号线, 再由上面的 SPI-mater 整体逻辑选用不同的信号驱动 wisbone
+  ack的逻辑是这样的: wb_ack_o <= wb_cyc_i & wb_stb_i & ~wb_ack_o; 确定传输有效
+*/
+
 
   reg [31:0] xip_addr;      // 锁存的 flash 地址
   reg [31:0] xip_rdata;     // 读回来的 32 位数据
@@ -145,25 +144,11 @@ module spi_top_apb #(
   reg        xip_we;
   reg        xip_req;       // 只拉高一拍, 代表一次寄存器访问
 
-  wire xip_busy = (state != S_IDLE);
+  localparam [3:0] S_IDLE  = 4'd0, S_DIV = 4'd1, S_SS = 4'd2, S_TX1 = 4'd3, S_TX0 = 4'd4, 
+                   S_CTRL  = 4'd5, S_POLL = 4'd6, S_RX = 4'd7, S_UNSS = 4'd8;
 
-
-  localparam [3:0]
-    S_IDLE  = 4'd0,   // 等 APB 上的 flash 读请求
-    S_DIV   = 4'd1,   // 写 DIVIDER = 1
-    S_SS    = 4'd2,   // 写 SS = 1, 选中 flash(spi.ss[0])
-    S_TX1   = 4'd3,   // 写 TX_1 = 0x03 + 24 位地址
-    S_TX0   = 4'd4,   // 写 TX_0 = 0(后面 32 拍在线上发什么无所谓)
-    S_CTRL  = 4'd5,   // 写 CTRL = 64 | GO
-    S_POLL  = 4'd6,   // 轮询 CTRL[GO], 等传输结束
-    S_RX    = 4'd7,   // 把地址切到 RX_0
-    S_RXLAT = 4'd8,   // 采样 RX_0
-    S_UNSS  = 4'd9,   // 写 SS = 0, 放开片选
-    S_DONE  = 4'd10;  // 把数据交给 APB
-
-  reg [3:0]  state;
-  reg [3:0]  next;
-
+  reg [3:0] state;
+  reg [3:0] next;
 
   localparam [4:0] REG_TX0  = 5'h00;
   localparam [4:0] REG_TX1  = 5'h04;
@@ -172,7 +157,19 @@ module spi_top_apb #(
   localparam [4:0] REG_DIV  = 5'h14;
   localparam [4:0] REG_SS   = 5'h18;
 
+  wire xip_busy = (state != S_IDLE);
 
+  assign spi_adr   = xip_busy ? xip_adr   : in_paddr[4:0];
+  assign spi_dat_i = xip_busy ? xip_dat   : in_pwdata;
+  assign spi_sel   = xip_busy ? 4'hf      : in_pstrb;
+  assign spi_we    = xip_busy ? xip_we    : in_pwrite;
+  assign spi_stb   = xip_busy ? xip_req   : (in_psel    && !xip_sel);
+  assign spi_cyc   = xip_busy ? xip_req   : (in_penable && !xip_sel);
+
+
+  assign in_prdata  = xip_sel ? xip_rdata : spi_dat_o;
+  assign in_pready  = xip_sel ? (in_psel && in_penable && (xip_ready || in_pwrite)) : spi_ack;
+  assign in_pslverr = xip_sel ? in_pwrite : spi_err;
 
   always @(*) begin
     next = state;
@@ -180,7 +177,7 @@ module spi_top_apb #(
     xip_adr = REG_RX0;
     xip_dat = 32'b0;
     xip_we  = 1'b0;
-    xip_req = 1'b0;                
+    xip_req = 1'b0;
 
     case(state)
       S_IDLE: begin
@@ -190,13 +187,13 @@ module spi_top_apb #(
       end
       S_DIV: begin
         xip_adr = REG_DIV;
-        xip_dat = 32'd1;   // 分频除数是 (DIV+1) * 2   这里是 4分频
+        xip_dat = 32'd0;   // 分频除数是 (DIV+1) * 2   这里是 2分频(最快)
         xip_we = 1'b1;
         xip_req = 1'b1;
         next = S_SS;
       end
       S_SS: begin
-        xip_adr = REG_SS;  
+        xip_adr = REG_SS;
         xip_dat = 32'd1;   // flash接在第0根片选线上面  spi_ss[0] 拉低
         xip_we = 1'b1;
         xip_req = 1'b1;
@@ -216,36 +213,35 @@ module spi_top_apb #(
         next = S_CTRL;
       end
       S_CTRL: begin
-        xip_adr = REG_CTRL; 
-        xip_dat = 32'h00000140;   // 32'h00000100 | 32'd64  设置传输长度为 64 位并置位 GO。随后观察 GO 清零，判断传输结束
-        xip_we = 1'b1; 
-        xip_req = 1'b1; 
+        // 32'h00000700 | 32'd64  设置传输长度为 64 位并置位 GO, 两个NEG位都置1, 让spi_master在下降沿操作, 我的flash在上升沿操作
+        // 然后高位先传, 也就是flash先收取命令     不设置中断
+        xip_adr = REG_CTRL;
+        xip_dat = 32'h00000740; 
+        xip_we = 1'b1;
+        xip_req = 1'b1;
         next = S_POLL;
       end
       S_POLL: begin
         xip_adr = REG_CTRL;
-        if (poll_go_seen && !spi_dat_o[8]) begin
+        xip_we  = 1'b0;
+        xip_req = 1'b1;
+        if (poll_go_seen && !spi_dat_o[8]) begin  // 轮询
           next = S_RX;
         end
       end
-      S_RX: begin  // 这拍 REG_RX0
-        next = S_RXLAT;
-      end
-      S_RXLAT: begin   // 这拍 REG_RX0
+      S_RX: begin  // 这拍 REG_RX0  等待ack, 读取数据
+        xip_adr = REG_RX0;
+        xip_we  = 1'b0;
+        xip_req = 1'b1;
         next = S_UNSS;
       end
       S_UNSS: begin
-        xip_adr = REG_SS;   
-        xip_we = 1'b1; 
+        xip_adr = REG_SS;
+        xip_dat = 32'b0;
+        xip_we = 1'b1;
         xip_req = 1'b1;
-        next = S_DONE;
+        next = S_IDLE;
       end
-      S_DONE: begin
-        if (in_psel && in_penable) begin
-          next = S_IDLE;
-        end
-      end
-
       default: ;
     endcase
   end
@@ -263,9 +259,8 @@ module spi_top_apb #(
     end else begin
       state <= next;
 
-      case (state)  
+      case (state)
         // APB 的 setup 阶段(psel=1, penable=0)代表一笔新事务的开始
-
         S_IDLE: begin
           xip_ready    <= 1'b0;
           poll_go_seen <= 1'b0;
@@ -273,18 +268,15 @@ module spi_top_apb #(
             xip_addr <= in_paddr;
           end
         end
-  
+
         S_POLL: begin
           if(spi_dat_o[8]) begin
             poll_go_seen <= 1'b1;
           end
         end
 
-        S_RXLAT: begin
-          xip_rdata <= rx_bswap;
-        end
-
-        S_DONE: begin
+        S_UNSS: begin
+          xip_rdata <= spi_dat_o;   // 由于用ack判断不严谨, 而spi_master回传寄存器读取值玩一个周期, 所以固定在这个周期读取RX周期要读的rdata
           xip_ready <= 1'b1;
         end
 
@@ -299,7 +291,6 @@ module spi_top_apb #(
       wr_err_seen <= 1'b1;
     end
   end
-
 
 `endif // FAST_FLASH
 
