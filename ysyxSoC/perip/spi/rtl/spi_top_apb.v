@@ -125,7 +125,10 @@ module spi_top_apb #(
   XIP状态机逻辑:
 
   标准握手，就在 S_POLL 和 S_RX 拉高 xip_req、保持 xip_we=0，收到 spi_ack 再使用数据
+
   每次设置寄存器之后, 下一拍spi_data_o才是对应寄存器的值, 所以必须要等一拍
+
+  ack的逻辑是这样的: wb_ack_o <= wb_cyc_i & wb_stb_i & ~wb_ack_o; 确定传输有效
 */
 
 
@@ -140,18 +143,8 @@ module spi_top_apb #(
   reg        xip_we;
   reg        xip_req;       // 只拉高一拍, 代表一次寄存器访问
 
-  localparam [3:0]
-    S_IDLE  = 4'd0,   // 等 APB 上的 flash 读请求
-    S_DIV   = 4'd1,   // 写 DIVIDER = 1
-    S_SS    = 4'd2,   // 写 SS = 1, 选中 flash(spi.ss[0])
-    S_TX1   = 4'd3,   // 写 TX_1 = 0x03 + 24 位地址
-    S_TX0   = 4'd4,   // 写 TX_0 = 0(后面 32 拍在线上发什么无所谓)
-    S_CTRL  = 4'd5,   // 写 CTRL = 64 | GO
-    S_POLL  = 4'd6,   // 轮询 CTRL[GO], 等传输结束
-    S_RX    = 4'd7,   // 把地址切到 RX_0
-    S_RXLAT = 4'd8,   // 采样 RX_0
-    S_UNSS  = 4'd9,   // 写 SS = 0, 放开片选
-    S_DONE  = 4'd10;  // 把数据交给 APB
+  localparam [3:0] S_IDLE  = 4'd0, S_DIV = 4'd1, S_SS = 4'd2, S_TX1 = 4'd3, S_TX0 = 4'd4, 
+                   S_CTRL  = 4'd5, S_POLL = 4'd6, S_RX = 4'd7, S_UNSS = 4'd8;
 
   reg [3:0] state;
   reg [3:0] next;
@@ -235,30 +228,21 @@ module spi_top_apb #(
           next = S_RX;
         end
       end
-      S_RX: begin  // 这拍 REG_RX0
+      S_RX: begin  // 这拍 REG_RX0  等待ack, 读取数据
         xip_adr = REG_RX0;
         xip_we  = 1'b0;
         xip_req = 1'b1;
-        next = S_RXLAT;
-      end
-      S_RXLAT: begin   // 这拍 REG_RX0
-        xip_adr = REG_RX0;
-        xip_we  = 1'b0;
-        xip_req = 1'b1;
-        next = S_UNSS;
+        if(spi_ack) begin
+          next = S_UNSS;
+        end
       end
       S_UNSS: begin
         xip_adr = REG_SS;
+        xip_dat = 32'b0;
         xip_we = 1'b1;
         xip_req = 1'b1;
-        next = S_DONE;
+        next = S_IDLE;
       end
-      S_DONE: begin
-        if (in_psel && in_penable) begin
-          next = S_IDLE;
-        end
-      end
-
       default: ;
     endcase
   end
@@ -292,11 +276,13 @@ module spi_top_apb #(
           end
         end
 
-        S_RXLAT: begin
-          xip_rdata <= rx_bswap;
+        S_RX: begin
+          if(spi_ack) begin
+            xip_rdata <= rx_bswap;
+          end
         end
 
-        S_DONE: begin
+        S_UNSS: begin
           xip_ready <= 1'b1;
         end
 
