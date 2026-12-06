@@ -275,7 +275,7 @@ module spi_top_apb #(
         end
 
         S_UNSS: begin
-          xip_rdata <= rx_bswap;
+          xip_rdata <= rx_bswap;   // 由于用ack判断不严谨, 而spi_master回传寄存器读取值玩一个周期, 所以固定在这个周期读取RX周期要读的rdata
           xip_ready <= 1'b1;
         end
 
