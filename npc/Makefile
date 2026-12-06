@@ -91,7 +91,7 @@ endif
 
 # ------------------------------------------------------------------------------------------------------
 
-DIFF_TEST_ENABLE=0
+DIFF_TEST_ENABLE=1
 TRACE_ENABLE=0
 
 # ------------------------------------------------------------------------------------------------------
@@ -107,8 +107,8 @@ CROSS_COMPILE ?= riscv64-linux-gnu-
 # ⭐ 波形(make trace)相关
 
 WAVE_FILE  ?= wave.vcd
-WAVE_START ?= 133000
-WAVE_END   ?= 135000
+WAVE_START ?= 1865000
+WAVE_END   ?= 1867000
 WAVE_HALF_PERIOD ?= 1
 
 GTKW_FILE  ?= wave.gtkw

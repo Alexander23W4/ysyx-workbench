@@ -1,13 +1,15 @@
 [*]
 [*] GTKWave Analyzer v3.3.104 (w)1999-2020 BSI
-[*] Sun Dec  6 12:06:08 2026
+[*] Sun Dec  6 13:00:41 2026
 [*]
 [dumpfile] "/home/wang/ysyx-workbench/npc/wave.vcd"
+[dumpfile_mtime] "Sun Dec  6 12:57:36 2026"
+[dumpfile_size] 1490179
 [savefile] "/home/wang/ysyx-workbench/npc/wave.gtkw"
-[timestart] 266657
+[timestart] 3829006
 [size] 2072 1139
 [pos] -1 -1
-*-2.000000 266662 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-2.000000 3829016 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] TOP.
 [treeopen] TOP.difftest_top.
 [treeopen] TOP.difftest_top.soc.
@@ -34,7 +36,7 @@ TOP.clock
 TOP.reset
 @22
 TOP.difftest_top.soc.asic.cpu.cpu.ifu.pc[31:0]
-TOP.difftest_top.soc.asic.cpu.cpu.pc[31:0]
+TOP.difftest_top.soc.asic.cpu.cpu.exu.pc_save[31:0]
 @28
 TOP.difftest_top.soc.asic.cpu.cpu.ifu.out_valid
 TOP.difftest_top.soc.asic.cpu.cpu.exu.in_ready
@@ -42,29 +44,36 @@ TOP.difftest_top.soc.asic.cpu.cpu.exu.out_valid
 TOP.difftest_top.soc.asic.cpu.cpu.lsu.in_ready
 TOP.difftest_top.soc.asic.cpu.cpu.lsu.out_valid
 TOP.difftest_top.soc.asic.cpu.cpu.wbu.in_ready
-TOP.difftest_top.soc.asic.cpu.cpu.ifu.state[1:0]
-@22
-TOP.difftest_top.soc.asic.cpu.cpu.ifu.pc[31:0]
-@28
-TOP.difftest_top.soc.sdram.cmb0.u_chip0.state[2:0]
-TOP.difftest_top.soc.sdram.cmb0.u_chip0.clk
 @22
 TOP.difftest_top.soc.sdram.cmb0.u_chip0.a[12:0]
 @28
-TOP.difftest_top.soc.asic.lsdram_axi.msdram.in_arburst[1:0]
-TOP.difftest_top.soc.asic.lsdram_axi.msdram.in_arsize[2:0]
 TOP.difftest_top.soc.sdram.cmb0.u_chip0.ba[1:0]
 TOP.difftest_top.soc.sdram.cmb0.u_chip0.cas_counter[2:0]
+TOP.difftest_top.soc.sdram.cmb0.u_chip0.state
 @22
 TOP.difftest_top.soc.sdram.cmb0.u_chip0.dq[15:0]
 @28
 TOP.difftest_top.soc.sdram.cmb0.u_chip0.dqm[1:0]
+TOP.difftest_top.soc.sdram.cmb0.u_chip0.clk
+TOP.difftest_top.soc.sdram.cmb0.u_chip0.state
 TOP.difftest_top.soc.sdram.cmb0.u_chip0.cs
 TOP.difftest_top.soc.sdram.cmb0.u_chip0.ras
 TOP.difftest_top.soc.sdram.cmb0.u_chip0.cas
 TOP.difftest_top.soc.sdram.cmb0.u_chip0.we
-TOP.difftest_top.soc.asic.lsdram_axi.msdram.in_arburst[1:0]
 @22
 TOP.difftest_top.soc.asic.lsdram_axi.msdram.in_araddr[31:0]
+TOP.difftest_top.soc.asic.cpu.cpu.ifu.instr[31:0]
+@28
+TOP.difftest_top.soc.asic.cpu.cpu.ifu.fetch_valid
+TOP.difftest_top.soc.asic.cpu.cpu.ifu.instr_valid
+TOP.difftest_top.soc.asic.cpu.cpu.lsu.state[2:0]
+@22
+TOP.difftest_top.soc.asic.cpu.cpu.lsu.pc_out[31:0]
+@28
+TOP.difftest_top.soc.asic.cpu.cpu.ifu.flush
+TOP.difftest_top.soc.asic.cpu.cpu.ifu.flush_save
+@22
+TOP.difftest_top.soc.asic.cpu.cpu.ifu.pc_flush_save[31:0]
+TOP.difftest_top.soc.asic.cpu.cpu.exu.pc_save[31:0]
 [pattern_trace] 1
 [pattern_trace] 0

@@ -93,7 +93,7 @@ void main_loop(){   // 如果碰到 NPC_END或者NPC_CRASH都要自觉return出�
         //     printf("[OUT OF BOOTLOADER]: %08x\n", cpu.pc);
         // }
 
-        // if(cpu.pc == 0xa0000008){
+        // if(cpu.pc == 0xa000008c){
         //     printf("CYCLES: %d\n", cpu.mcycle);
         //     Status = NPC_CRASH;
         //     endprog = 1;

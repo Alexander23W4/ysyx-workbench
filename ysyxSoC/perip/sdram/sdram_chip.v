@@ -10,24 +10,24 @@ module sdram_chip(
   input [12:0] a,   // addr   行地址是13bit, 列地址是9bit
   input [1:0]  ba,  // bank addr (储存体地址)
   input [1:0]  dqm, // 高有效, 但是这个是掩码, 所以1代表屏蔽, 0代表正常传输
-  inout [15:0] dq 
+  inout reg [15:0] dq 
 
 );
 
   reg [15:0] memory [0:3][0:8191][0:511];  
 
 
-  localparam IDLE = 2'b00, READ = 2'b01, WRITE = 2'b10;
+  localparam IDLE = 1'b0, READ = 1'b1;
 
-  reg [1:0] state, next;
+  reg state, next;
   reg [12:0] Mode_Reg;
   reg [2:0] cas_counter;
 
 
   wire [3:0] ctrl = {cs, ras, cas, we};
 
-  reg [ 8:0] cur_a;    // 突发传输的当前列地址
-  reg [ 1:0] cur_ba;
+  reg [8:0] cur_a;    // 突发传输的当前列地址
+  reg [1:0] cur_ba;
 
   reg [12:0] active_row [0:3];  // ACTIVE 命令激活的行, 每个 bank 一行
 
@@ -40,9 +40,6 @@ module sdram_chip(
             if (ctrl == 4'b0101) begin   // READ
                 next = READ;
             end 
-            else if (ctrl == 4'b0100) begin   // WRITE
-                next = WRITE;
-            end
         end
 
         READ: begin
