@@ -71,8 +71,8 @@ module sdram(
   input        we,
 
   input [12:0] a,
-  input [ 1:0] ba,
-  input [ 3:0] dqm,
+  input [1:0] ba,
+  input [3:0] dqm,
   inout [31:0] dq,
 
   input        sel      // 字扩展片选(由控制器给出), 实为访存地址的第26位 addr[25]

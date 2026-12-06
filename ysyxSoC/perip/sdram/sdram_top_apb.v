@@ -26,9 +26,9 @@ module sdram_top_apb (
   output        sdram_cas,
   output        sdram_we,
 
-  output [12:0] sdram_a,
-  output [ 1:0] sdram_ba,
-  output [ 3:0] sdram_dqm,   // 位扩展: 2 片 x16, 每片 2 个 DQM
+  output [12:0] sdram_a,   // addr
+  output [1:0]  sdram_ba,  // bank addr (储存体地址)
+  output [3:0]  sdram_dqm,   // 位扩展: 2 片 x16, 每片 2 个 DQM
   inout  [31:0] sdram_dq,     // 位扩展: 32 位数据总线
 
   output        sdram_sel
