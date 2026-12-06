@@ -205,6 +205,7 @@ module spi_top_apb #(
       xip_ready    <= 1'b0;
       poll_go_seen <= 1'b0;
       wr_err_seen  <= 1'b0;
+      
     end else begin
       case (state)
         // APB 的 setup 阶段(psel=1, penable=0)代表一笔新事务的开始
@@ -265,6 +266,7 @@ module spi_top_apb #(
 `endif // FAST_FLASH
 
 endmodule
+
 
 
 
