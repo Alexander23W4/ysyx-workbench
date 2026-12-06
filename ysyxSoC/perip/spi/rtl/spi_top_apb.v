@@ -232,9 +232,7 @@ module spi_top_apb #(
         xip_adr = REG_RX0;
         xip_we  = 1'b0;
         xip_req = 1'b1;
-        if(spi_ack) begin
-          next = S_UNSS;
-        end
+        next = S_UNSS;
       end
       S_UNSS: begin
         xip_adr = REG_SS;
@@ -276,13 +274,8 @@ module spi_top_apb #(
           end
         end
 
-        S_RX: begin
-          if(spi_ack) begin
-            xip_rdata <= rx_bswap;
-          end
-        end
-
         S_UNSS: begin
+          xip_rdata <= rx_bswap;
           xip_ready <= 1'b1;
         end
 
