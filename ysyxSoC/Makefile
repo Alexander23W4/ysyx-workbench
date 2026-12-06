@@ -1,3 +1,5 @@
+.DEFAULT_GOAL := verilog
+
 V_FILE_GEN   = build/ysyxSoCTop.sv
 V_FILE_FINAL = build/ysyxSoCFull.v
 SCALA_FILES = $(shell find src/ -name "*.scala")
@@ -41,6 +43,19 @@ $(V_FILE_FINAL): $(SCALA_FILES)
 	    -e 's|^\(    \.dq  (_dq_wire)\)$$|\1,\n    .sel (_asic_sdram_sel)|' $@
 
 verilog: $(V_FILE_FINAL)
+# Limit the generated AXI SDRAM decode to the two 64 MiB ranks.
+# Run on cached RTL as well as newly generated RTL.
+	@if grep -q '^[[:space:]]*sdram_top_axi[[:space:]]' "$<"; then \
+	    if grep -Eq 'request(AR|AW)IO_0_1 = [{]_request(AR|AW)IO_T_11' "$<"; then \
+	        sed -i -E \
+	            -e "/^module AXI4Xbar[(]/,/^endmodule/ s|^([[:blank:]]*wire[[:blank:]]+requestARIO_0_1 = )[{]_requestARIO_T_11[^;]*;|\1auto_anon_in_araddr[31:27] == 5'h14;|" \
+	            -e "/^module AXI4Xbar[(]/,/^endmodule/ s|^([[:blank:]]*wire[[:blank:]]+requestAWIO_0_1 = )[{]_requestAWIO_T_11[^;]*;|\1auto_anon_in_awaddr[31:27] == 5'h14;|" "$<" || exit 1; \
+	    fi; \
+	    grep -Fq "requestARIO_0_1 = auto_anon_in_araddr[31:27] == 5'h14;" "$<" && \
+	    grep -Fq "requestAWIO_0_1 = auto_anon_in_awaddr[31:27] == 5'h14;" "$<" || { \
+	        echo "Cannot locate the generated AXI SDRAM address decode" >&2; exit 1; \
+	    }; \
+	fi
 
 clean:
 	-rm -rf build/

@@ -20,13 +20,11 @@ import freechips.rocketchip.util.BundleField
   * @param arbitrationPolicy arbitration policy
   * @param maxFlightPerId maximum inflight transactions per id
   * @param awQueueDepth queue depth for AW channel
-  * @param exactAddressPort an address set identifying a port that requires exact routing
   */
 class AXI4Xbar(
   arbitrationPolicy: TLArbiter.Policy = TLArbiter.roundRobin,
   maxFlightPerId:    Int = 7,
-  awQueueDepth:      Int = 2,
-  exactAddressPort: Option[AddressSet] = None)(implicit p: Parameters) extends LazyModule
+  awQueueDepth:      Int = 2)(implicit p: Parameters) extends LazyModule
 {
   require (maxFlightPerId >= 1)
   require (awQueueDepth >= 1)
@@ -69,10 +67,7 @@ class AXI4Xbar(
     // Find a good mask for address decoding
     val port_addrs = edgesOut.map(_.slave.slaves.map(_.address).flatten)
     val routingMask = AddressDecoder(port_addrs)
-    val route_addrs = port_addrs.map { addresses =>
-      if (exactAddressPort.exists(address => addresses.contains(address))) AddressSet.unify(addresses)
-      else AddressSet.unify(addresses.map(_.widen(~routingMask)).distinct)
-    }
+    val route_addrs = port_addrs.map(seq => AddressSet.unify(seq.map(_.widen(~routingMask)).distinct))
     val outputPorts = route_addrs.map(seq => (addr: UInt) => seq.map(_.contains(addr)).reduce(_ || _))
 
     // To route W we need to record where the AWs went
@@ -241,10 +236,9 @@ object AXI4Xbar
   def apply(
     arbitrationPolicy: TLArbiter.Policy = TLArbiter.roundRobin,
     maxFlightPerId:    Int = 7,
-    awQueueDepth:      Int = 2,
-    exactAddressPort: Option[AddressSet] = None)(implicit p: Parameters) =
+    awQueueDepth:      Int = 2)(implicit p: Parameters) =
   {
-    val axi4xbar = LazyModule(new AXI4Xbar(arbitrationPolicy, maxFlightPerId, awQueueDepth, exactAddressPort))
+    val axi4xbar = LazyModule(new AXI4Xbar(arbitrationPolicy, maxFlightPerId, awQueueDepth))
     axi4xbar.node
   }
 
