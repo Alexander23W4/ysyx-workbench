@@ -9,103 +9,65 @@ module sdram_chip(
 
   input [12:0] a,   // addr   行地址是13bit, 列地址是9bit
   input [1:0]  ba,  // bank addr (储存体地址)
-  input [1:0]  dqm,
-  inout [15:0] dq
+  input [1:0]  dqm, // 高有效, 但是这个是掩码, 所以1代表屏蔽, 0代表正常传输
+  inout [15:0] dq 
 
 );
 
   reg [15:0] memory [0:3][0:8191][0:511];  
 
 
-  localparam IDLE = 0, MODE = 1, READ_WAIT = 2, READ = 3, WRITE = 4;
+  localparam IDLE = 2'b00, READ = 2'b01, WRITE = 2'b10;
 
-  reg [2:0] state, next;
+  reg [1:0] state, next;
   reg [12:0] Mode_Reg;
   reg [2:0] cas_counter;
-  reg [3:0] burst_counter; 
 
 
   wire [3:0] ctrl = {cs, ras, cas, we};
 
-
-  function [3:0] calc_burst_len;
-    input [2:0] len;
-    begin
-      case (len)
-        3'd0: calc_burst_len = 4'd1;
-        3'd1: calc_burst_len = 4'd2;
-        3'd2: calc_burst_len = 4'd4;
-        default: calc_burst_len = 4'd8;
-      endcase
-    end
-  endfunction
-
-
-
-  reg [15:0] dq_out;
-  reg        dq_oe;    // 是SDRAM输出
   reg [ 8:0] cur_a;    // 突发传输的当前列地址
   reg [ 1:0] cur_ba;
 
   reg [12:0] active_row [0:3];  // ACTIVE 命令激活的行, 每个 bank 一行
-
-  assign dq = dq_oe ? dq_out : 16'bz;
 
   always @(*) begin
     next = state;
 
     case (state)
 
-      IDLE: begin
-        if (ctrl == 4'b0101) begin   // READ
-          next = READ_WAIT;
-        end 
-        else if (ctrl == 4'b0100) begin   // WRITE
-          next = WRITE;
+        IDLE: begin
+            if (ctrl == 4'b0101) begin   // READ
+                next = READ;
+            end 
+            else if (ctrl == 4'b0100) begin   // WRITE
+                next = WRITE;
+            end
         end
-      end
 
-
-      READ_WAIT: begin
-        // 最后一个等待周期: 再下一拍(寄存器输出)正好是 CAS latency 到达的拍
-        if (cas_counter <= 3'd1) begin
-          next = READ;
+        READ: begin
+            if (cas_counter == 3'b0) begin   
+                dq = memory[cur_ba][active_row[cur_ba]][cur_a];
+                next = IDLE;
+            end
         end
-      end
 
-      READ: begin
-        if (ctrl == 4'b0110 || burst_counter == 4'd0) begin   // burst terminate
-          next = IDLE;
-        end else begin
-          next = READ;
-        end
-      end
-
-      WRITE: begin
-        if (ctrl == 4'b0110 || burst_counter == 4'd0) begin   // burst terminate
-          next = IDLE;
-        end else begin
-          next = WRITE;
-        end
-      end
+      
 
     endcase
   end
 
   always @(posedge clk) begin
     if (!cke) begin
-      state <= IDLE;
+        state <= IDLE;
 
-      Mode_Reg <= 13'b0;
-      cas_counter <= 3'b0;
-      burst_counter <= 4'b0;
-      cur_a <= 9'b0;
-      cur_ba <= 2'b0;
-      dq_out <= 16'b0;
-      dq_oe <= 1'b0;
+        Mode_Reg <= 13'b0;
+        cas_counter <= 3'b0;
+        cur_a <= 9'b0;
+        cur_ba <= 2'b0;
 
     end else begin
-      state <= next;
+        state <= next;
 
 /*
     CS#	RAS#	CAS#	WE#	    命令名称	               命令含义
@@ -136,59 +98,25 @@ module sdram_chip(
       case(state)
         IDLE: begin
             if (ctrl == 4'b0000) begin  // MODE
-            Mode_Reg <= a;                        
+                Mode_Reg <= a;                        
             end 
             else if (ctrl == 4'b0011) begin     // ACTIVE 读行地址
-            active_row[ba] <= a;                  
+                active_row[ba] <= a;                  
             end
             else if (ctrl == 4'b0101) begin       // READ  读列地址
-            cas_counter <= Mode_Reg[6:4] - 3'd1;  
-            cur_a <= a[8:0];
-            cur_ba <= ba;
-            burst_counter <= 4'd1;
-            dq_oe <= 1'b0;
+                cas_counter <= Mode_Reg[6:4] - 3'd1;  
+                cur_a <= a[8:0];
+                cur_ba <= ba;
             end 
             else if (ctrl == 4'b0100) begin    // WRITE
-            // WRITE 命令与第一个数据同拍出现在总线上, 这里就要写下去
-            if (!dqm[0]) memory[ba][active_row[ba]][a[8:0]][7:0]  <= dq[7:0];
-            if (!dqm[1]) memory[ba][active_row[ba]][a[8:0]][15:8] <= dq[15:8];
-            cur_a <= a[8:0] + 9'd1;
-            cur_ba <= ba;
-            // ⭐ 同上: 写也只写 1 个字就回 IDLE
-            burst_counter <= 4'd0;
-            end
-        end
-
-        READ_WAIT: begin
-            if (cas_counter <= 3'd1) begin
-                dq_oe <= 1'b1;
-                dq_out <= memory[cur_ba][active_row[cur_ba]][cur_a];
-                cur_a <= cur_a + 9'd1;
-                burst_counter <= burst_counter - 4'd1;
-
-            end else begin
-                cas_counter <= cas_counter - 3'd1;
+                if (!dqm[0]) memory[ba][active_row[ba]][a[8:0]][7:0]  <= dq[7:0];
+                if (!dqm[1]) memory[ba][active_row[ba]][a[8:0]][15:8] <= dq[15:8];
             end
         end
 
         READ: begin
-            if (ctrl == 4'b0110 || burst_counter == 4'd0) begin
-            dq_oe <= 1'b0;
-            dq_out <= 16'b0;
-            end else begin
-            dq_oe <= 1'b1;
-            dq_out <= memory[cur_ba][active_row[cur_ba]][cur_a];
-            cur_a <= cur_a + 9'd1;
-            burst_counter <= burst_counter - 4'd1;
-            end
-        end
-
-        WRITE: begin
-            if (ctrl != 4'b0110 && burst_counter != 4'd0) begin
-            if (!dqm[0]) memory[cur_ba][active_row[cur_ba]][cur_a][7:0]  <= dq[7:0];
-            if (!dqm[1]) memory[cur_ba][active_row[cur_ba]][cur_a][15:8] <= dq[15:8];
-            cur_a <= cur_a + 9'd1;
-            burst_counter <= burst_counter - 4'd1;
+            if(cas_counter != 3'b0) begin
+                cas_counter <= cas_counter - 3'b1;
             end
         end
 
