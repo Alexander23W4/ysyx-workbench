@@ -7,6 +7,7 @@
 module sdram_top_apb (
   input         clock,        // APB 时钟
   input         reset,        // APB 复位，拉高时清空状态
+
   input  [31:0] in_paddr,     // APB 地址总线，访问 SDRAM 的目标地址
   input         in_psel,      // APB 选择信号，表示当前设备被选中
   input         in_penable,   // APB 使能信号，表示传输阶段有效
@@ -18,18 +19,19 @@ module sdram_top_apb (
   output [31:0] in_prdata,    // APB 读数据总线
   output        in_pslverr,   // APB 错误标志，1 表示访问错误
 
-// 发给 SDRAM 的
+  // SDRAM 接口总线
   output        sdram_clk,
   output        sdram_cke,
-  output        sdram_cs,
+
+  output        sdram_cs,   // 下面这4个都是低有效
   output        sdram_ras,
   output        sdram_cas,
   output        sdram_we,
 
   output [12:0] sdram_a,   // addr
   output [1:0]  sdram_ba,  // bank addr (储存体地址)
-  output [3:0]  sdram_dqm,   // 位扩展: 2 片 x16, 每片 2 个 DQM
-  inout  [31:0] sdram_dq,     // 位扩展: 32 位数据总线
+  output [3:0]  sdram_dqm,   // 数据掩码  位扩展: 2 片 x16, 每片 2 个 DQM
+  inout  [31:0] sdram_dq,    // 数据     位扩展: 32 位数据总线
 
   output        sdram_sel
 );
