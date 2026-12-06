@@ -69,6 +69,7 @@ module spi_top_apb #(
   数据路径：wb_adr_i 选出 CTRL 或 RX0，每个时钟上升沿都把选中的值更新到 wb_dat_o
   请求应答路径：wb_stb_i 和 wb_cyc_i 同时有效，SPI 核才会给这笔 Wishbone 访问产生 wb_ack_o
 */
+
   spi_top u0_spi_top (
     .wb_clk_i(clock),
     .wb_rst_i(reset),
