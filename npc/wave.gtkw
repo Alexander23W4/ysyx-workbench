@@ -1,24 +1,27 @@
 [*]
 [*] GTKWave Analyzer v3.3.104 (w)1999-2020 BSI
-[*] Sun Dec  6 02:20:04 2026
+[*] Sun Dec  6 03:04:45 2026
 [*]
 [dumpfile] "/home/wang/ysyx-workbench/npc/wave.vcd"
 [dumpfile_mtime] "Sun Dec  6 02:19:41 2026"
 [dumpfile_size] 803775
 [savefile] "/home/wang/ysyx-workbench/npc/wave.gtkw"
-[timestart] 0
+[timestart] 633
 [size] 2072 1139
 [pos] -1 -1
-*-4.000000 110 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-2.000000 648 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] TOP.
 [treeopen] TOP.difftest_top.
 [treeopen] TOP.difftest_top.soc.
 [treeopen] TOP.difftest_top.soc.asic.
-[treeopen] TOP.difftest_top.soc.asic.axi4ram.
 [treeopen] TOP.difftest_top.soc.asic.cpu.
 [treeopen] TOP.difftest_top.soc.asic.cpu.cpu.
 [treeopen] TOP.difftest_top.soc.asic.cpu.cpu.ifu.
 [treeopen] TOP.difftest_top.soc.asic.cpu.cpu.u_xbar.
+[treeopen] TOP.difftest_top.soc.asic.lspi.
+[treeopen] TOP.difftest_top.soc.asic.lspi.mspi.
+[treeopen] TOP.difftest_top.soc.asic.lspi.mspi.u0_spi_top.
+[treeopen] TOP.difftest_top.soc.flash.
 [sst_width] 300
 [signals_width] 260
 [sst_expanded] 1
@@ -36,5 +39,36 @@ TOP.difftest_top.soc.asic.cpu.cpu.exu.out_valid
 TOP.difftest_top.soc.asic.cpu.cpu.lsu.in_ready
 TOP.difftest_top.soc.asic.cpu.cpu.lsu.out_valid
 TOP.difftest_top.soc.asic.cpu.cpu.wbu.in_ready
+TOP.difftest_top.soc.asic.cpu.cpu.ifu.state[1:0]
+TOP.difftest_top.soc.asic.cpu.cpu.ifu.fetch_valid
+TOP.difftest_top.soc.asic.cpu.cpu.ifu.instr_valid
+@22
+TOP.difftest_top.soc.asic.cpu.cpu.ifu.instr[31:0]
+@28
+TOP.difftest_top.soc.asic.cpu.cpu.u_icache.state[1:0]
+TOP.difftest_top.soc.asic.lspi.mspi.in_penable
+TOP.difftest_top.soc.asic.lspi.mspi.in_psel
+@22
+TOP.difftest_top.soc.asic.lspi.mspi.in_paddr[31:0]
+TOP.difftest_top.soc.asic.lspi.mspi.in_prdata[31:0]
+@28
+TOP.difftest_top.soc.asic.lspi.mspi.in_pready
+@22
+TOP.difftest_top.soc.asic.lspi.mspi.state[3:0]
+@28
+TOP.difftest_top.soc.asic.lspi.mspi.spi_mosi
+@22
+TOP.difftest_top.soc.asic.lspi.mspi.xip_adr[4:0]
+@28
+TOP.difftest_top.soc.asic.lspi.mspi.xip_busy
+@22
+TOP.difftest_top.soc.asic.lspi.mspi.xip_dat[31:0]
+@28
+TOP.difftest_top.soc.asic.lspi.mspi.spi_sck
+@22
+TOP.difftest_top.soc.asic.lspi.mspi.spi_dat_o[31:0]
+@28
+TOP.difftest_top.soc.asic.lspi.mspi.poll_go_seen
+TOP.difftest_top.soc.asic.lspi.mspi.spi_ack
 [pattern_trace] 1
 [pattern_trace] 0
