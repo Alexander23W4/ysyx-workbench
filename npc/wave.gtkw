@@ -1,13 +1,15 @@
 [*]
 [*] GTKWave Analyzer v3.3.104 (w)1999-2020 BSI
-[*] Sun Dec  6 03:45:57 2026
+[*] Sun Dec  6 03:55:33 2026
 [*]
 [dumpfile] "/home/wang/ysyx-workbench/npc/wave.vcd"
+[dumpfile_mtime] "Sun Dec  6 03:46:06 2026"
+[dumpfile_size] 817739
 [savefile] "/home/wang/ysyx-workbench/npc/wave.gtkw"
-[timestart] 369
+[timestart] 300
 [size] 2072 1139
 [pos] -1 -1
-*-2.000000 384 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-5.000000 405 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] TOP.
 [treeopen] TOP.difftest_top.
 [treeopen] TOP.difftest_top.soc.
@@ -48,6 +50,7 @@ TOP.difftest_top.soc.asic.lspi.mspi.in_penable
 TOP.difftest_top.soc.asic.lspi.mspi.in_psel
 @22
 TOP.difftest_top.soc.asic.lspi.mspi.in_paddr[31:0]
+@23
 TOP.difftest_top.soc.asic.lspi.mspi.in_prdata[31:0]
 @28
 TOP.difftest_top.soc.asic.lspi.mspi.in_pready
@@ -72,7 +75,7 @@ TOP.difftest_top.soc.asic.lspi.mspi.spi_mosi
 TOP.difftest_top.soc.asic.lspi.mspi.spi_sck
 @22
 TOP.difftest_top.soc.asic.lspi.mspi.spi_ss[7:0]
-@29
+@28
 TOP.difftest_top.soc.asic.lspi.mspi.spi_ack
 [pattern_trace] 1
 [pattern_trace] 0

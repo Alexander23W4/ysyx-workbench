@@ -214,8 +214,10 @@ module spi_top_apb #(
         next = S_CTRL;
       end
       S_CTRL: begin
+        // 32'h00000700 | 32'd64  设置传输长度为 64 位并置位 GO, 两个NEG位都置1, 让spi_master在下降沿操作, 我的flash在上升沿操作
+        // 然后高位先传, 也就是flash先收取命令     不设置中断
         xip_adr = REG_CTRL;
-        xip_dat = 32'h00000140;   // 32'h00000100 | 32'd64  设置传输长度为 64 位并置位 GO。随后观察 GO 清零，判断传输结束
+        xip_dat = 32'h00000740; 
         xip_we = 1'b1;
         xip_req = 1'b1;
         next = S_POLL;

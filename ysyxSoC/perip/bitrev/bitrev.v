@@ -18,4 +18,6 @@ module bitrev (
   output logic miso   // slave空闲时, 将MISO信号设置为高电平
 );
 
+  assign miso = 1'b1;
+
 endmodule

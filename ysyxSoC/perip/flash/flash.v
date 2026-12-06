@@ -19,7 +19,9 @@ module flash (
   wire reset = ss;
 
   typedef enum [2:0] { cmd_t, addr_t, data_t, err_t } state_t;
-  reg [2:0]  state;
+
+  localparam [2:0] CMD = 2'b00, ADDR = 2'b01, DATA = 2'b10, ERR = 2'b11;
+
   reg [7:0]  counter;
   reg [7:0]  cmd;
   reg [23:0] addr;
@@ -28,6 +30,7 @@ module flash (
   wire ren = (state == addr_t) && (counter == 8'd23);
   wire [31:0] rdata;
   wire [31:0] raddr = {8'b0, addr[22:0], mosi};
+
   flash_cmd flash_cmd_i(
     .clock(sck),
     .valid(ren),
@@ -35,6 +38,21 @@ module flash (
     .addr(raddr),
     .data(rdata)
   );
+
+  reg [2:0] state, next;
+
+  always @(posedge sck or posedge reset) begin
+    if(reset) begin
+      state <= CMD;
+
+    end else begin
+      state <= next;
+
+      case(state)
+        
+      endcase
+    end
+  end
 
   always@(posedge sck or posedge reset) begin
     if (reset) state <= cmd_t;
@@ -88,13 +106,15 @@ module flash (
 
 endmodule
 
+
+
 import "DPI-C" function void flash_read(input int addr, output int data);
 
 module flash_cmd(
-  input             clock,
-  input             valid,
-  input       [7:0] cmd,
-  input      [31:0] addr,
+  input clock,
+  input valid,
+  input [7:0] cmd,
+  input [31:0] addr,
   output reg [31:0] data
 );
   always@(posedge clock) begin
