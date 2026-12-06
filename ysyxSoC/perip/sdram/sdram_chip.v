@@ -11,7 +11,7 @@ module sdram_chip(
   input [1:0]  ba,  // bank addr (储存体地址)
   input [1:0]  dqm,
   inout [15:0] dq
-  
+
 );
 
   reg [15:0] memory [0:3][0:8191][0:511];  
@@ -125,11 +125,11 @@ module sdram_chip(
     0	   0	    0	    0	    LOAD MODE REGISTER	    设置Mode寄存器        @@
 
 
-    burst_length = Mode_Reg[2:0];   // 要支持111, 整页burst
-    burst_type = Mode_Reg[3];   // 只承认0, 不然卡死
-    cas_latency = Mode_Reg[6:4];
-    op_mode = Mode_Reg[8:7];    // 只承认0, 不然卡死
-    burst_mode = Mode_Reg[9];   // 只承认0, 不然卡死
+    burst_length = Mode_Reg[2:0];   // 000：1 拍  001：2 拍  010：4 拍  011：8 拍  111：连续整页，仅支持顺序模式
+    burst_type = Mode_Reg[3];       // 只承认0   顺序递增，到突发块末尾后回绕
+    cas_latency = Mode_Reg[6:4];    // CL
+    op_mode = Mode_Reg[8:7];        // 只承认0   正常工作
+    burst_mode = Mode_Reg[9];       // 只承认0   读和写都按 [2:0] 指定的长度传输
 
 */
 
@@ -145,9 +145,6 @@ module sdram_chip(
             cas_counter <= Mode_Reg[6:4] - 3'd1;  
             cur_a <= a[8:0];
             cur_ba <= ba;
-            // ⭐ 强制单字访问: 颗粒每次 READ 只输出 1 个字就回 IDLE,
-            //    因为 AXI 控制器是"每个 beat 发一次 READ", 颗粒若自己再突发
-            //    就会和控制器抢总线/被丢命令 -> burst 数据部分错乱
             burst_counter <= 4'd1;
             dq_oe <= 1'b0;
             end 
@@ -164,12 +161,13 @@ module sdram_chip(
 
         READ_WAIT: begin
             if (cas_counter <= 3'd1) begin
-            dq_oe <= 1'b1;
-            dq_out <= memory[cur_ba][active_row[cur_ba]][cur_a];
-            cur_a <= cur_a + 9'd1;
-            burst_counter <= burst_counter - 4'd1;
+                dq_oe <= 1'b1;
+                dq_out <= memory[cur_ba][active_row[cur_ba]][cur_a];
+                cur_a <= cur_a + 9'd1;
+                burst_counter <= burst_counter - 4'd1;
+
             end else begin
-            cas_counter <= cas_counter - 3'd1;
+                cas_counter <= cas_counter - 3'd1;
             end
         end
 
