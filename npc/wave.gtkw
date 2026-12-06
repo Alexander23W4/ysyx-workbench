@@ -1,15 +1,13 @@
 [*]
 [*] GTKWave Analyzer v3.3.104 (w)1999-2020 BSI
-[*] Sun Dec  6 03:55:33 2026
+[*] Sun Dec  6 05:25:18 2026
 [*]
 [dumpfile] "/home/wang/ysyx-workbench/npc/wave.vcd"
-[dumpfile_mtime] "Sun Dec  6 03:46:06 2026"
-[dumpfile_size] 817739
 [savefile] "/home/wang/ysyx-workbench/npc/wave.gtkw"
-[timestart] 300
+[timestart] 63
 [size] 2072 1139
 [pos] -1 -1
-*-5.000000 405 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-4.000000 123 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] TOP.
 [treeopen] TOP.difftest_top.
 [treeopen] TOP.difftest_top.soc.
@@ -50,7 +48,6 @@ TOP.difftest_top.soc.asic.lspi.mspi.in_penable
 TOP.difftest_top.soc.asic.lspi.mspi.in_psel
 @22
 TOP.difftest_top.soc.asic.lspi.mspi.in_paddr[31:0]
-@23
 TOP.difftest_top.soc.asic.lspi.mspi.in_prdata[31:0]
 @28
 TOP.difftest_top.soc.asic.lspi.mspi.in_pready
@@ -77,5 +74,9 @@ TOP.difftest_top.soc.asic.lspi.mspi.spi_sck
 TOP.difftest_top.soc.asic.lspi.mspi.spi_ss[7:0]
 @28
 TOP.difftest_top.soc.asic.lspi.mspi.spi_ack
+@22
+TOP.difftest_top.soc.flash.counter[5:0]
+@29
+TOP.difftest_top.soc.flash.reset
 [pattern_trace] 1
 [pattern_trace] 0

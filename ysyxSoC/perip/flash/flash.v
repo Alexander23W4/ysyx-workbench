@@ -16,44 +16,49 @@ module flash (
   input  sck,
   input  ss,
   input  mosi,
-  output miso
+  output reg miso
 );
   wire reset = ss;
 
   localparam [2:0] CMD = 2'b00, ADDR = 2'b01, DATA = 2'b10;
 
-  reg [5:0] counter;
+  reg [6:0] counter;
   reg [7:0] cmd;
   reg [23:0] addr;
   reg [31:0] data;
 
-  wire [5:0] data_cnt = counter - 6'd32;
+  wire [6:0] data_cnt = counter - 7'd33;
   wire [31:0] data_m = data << data_cnt;
 
   reg [2:0] state, next;
 
-  always @(posedge sck or negedge reset) begin   // 因为ss是低有效, 所以判断negedge, 证明从没选上到选上了, 这是状态机才启动
+
+  always @(posedge sck or posedge reset) begin   // 因为ss是低有效, 所以判断negedge, 证明从没选上到选上了, 这是状态机才启动
     if(reset) begin
       state <= CMD;
       cmd <= 8'b0;
       addr <= 24'b0;
-      counter <= 6'b0;
+      counter <= 7'b0;
 
     end else begin
       state <= next;
 
       case(state)
         CMD: begin
-          cmd <= {cmd[6:0], mosi};
-          counter <= counter + 6'd1;
+          if(counter != 7'd8) begin
+            cmd <= {cmd[6:0], mosi};
+          end
+          counter <= counter + 7'd1;
         end
         ADDR: begin
-          addr <= {addr[22:0], mosi};
-          counter <= counter + 6'd1;
+          if(counter != 7'd32) begin
+            addr <= {addr[22:0], mosi};
+          end
+          counter <= counter + 7'd1;
         end
         DATA: begin   // MSB
-          if(counter != 6'd63) begin
-            counter <= counter + 6'd1;
+          if(counter != 7'd64) begin
+            counter <= counter + 7'd1;
           end
         end
       endcase
@@ -62,21 +67,22 @@ module flash (
 
   always @(*) begin
     next = state;
+    miso = 1'b0;
     
     case(state)
       CMD: begin    // MOSI发是MSB, 所以左移
-        if(counter == 6'd7) begin
+        if(counter == 7'd8) begin
           next = ADDR;
         end
       end
       ADDR: begin
-        if(counter == 6'd31) begin
+        if(counter == 7'd32) begin
           next = DATA;
         end
       end
       DATA: begin
         flash_read({8'b0, addr}, data);
-        mosi = data_m[31];
+        miso = data_m[31];
       end
     endcase
   end
