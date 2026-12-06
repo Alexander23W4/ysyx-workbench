@@ -2060,7 +2060,7 @@ module ysyx_26040135_AXI_LSU (
 
 // 状态
     typedef enum logic [2:0]{ 
-        IDLE, AR, R, AW, W, B
+        IDLE, AR, R, AW, B
     } state_t;
     state_t state, next;
     reg aw_done, w_done;              // AW / W 是否已被从设备收下(两者可能不同拍完成)

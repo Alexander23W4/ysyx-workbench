@@ -241,8 +241,7 @@ wire [SDRAM_DATA_W-1:0] sdram_data_in_w;
 reg                    refresh_q;    // refresh
 
 reg [SDRAM_BANKS-1:0]  row_open_q;    // 每一位表示对应 Bank 有没有打开 Row
-// ⭐ 字扩展: 多存 1 位片选, 否则 0xa0000000 和 0xa2000000 的 row/bank/col 完全相同,
-//    会被误判成"行命中"而跳过 ACTIVE, 读到另一对颗粒里的旧数据
+
 reg [SDRAM_ROW_W:0]    active_row_q[0:SDRAM_BANKS-1];   // 每个 Bank 当前打开的 {片选, row}
 
 reg  [STATE_W-1:0]     state_q;    // state
@@ -269,7 +268,8 @@ wire [SDRAM_ROW_W-1:0]  addr_col_w  = {{(SDRAM_ROW_W-SDRAM_COL_W){1'b0}}, ram_ad
 wire [SDRAM_ROW_W-1:0]  addr_row_w  = ram_addr_w[SDRAM_ROW_LSB+SDRAM_ROW_W-1:SDRAM_ROW_LSB];        // addr[25:13]
 wire [SDRAM_BANK_W-1:0] addr_bank_w = ram_addr_w[SDRAM_BANK_LSB+SDRAM_BANK_W-1:SDRAM_BANK_LSB];     // addr[12:11]
 
-assign sdram_sel_o = sdram_sel;
+reg sdram_sel_q;
+assign sdram_sel_o = sdram_sel_q;
 
 //-----------------------------------------------------------------
 // SDRAM State Machine
