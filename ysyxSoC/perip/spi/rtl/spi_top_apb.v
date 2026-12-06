@@ -165,8 +165,6 @@ module spi_top_apb #(
   assign spi_stb   = xip_busy ? xip_req   : (in_psel    && !xip_sel);
   assign spi_cyc   = xip_busy ? xip_req   : (in_penable && !xip_sel);
 
-  // 颗粒吐出来的是"低字节先出", 翻字节序
-  wire [31:0] rx_bswap = {spi_dat_o[7:0], spi_dat_o[15:8], spi_dat_o[23:16], spi_dat_o[31:24]};
 
   assign in_prdata  = xip_sel ? xip_rdata : spi_dat_o;
   assign in_pready  = xip_sel ? (in_psel && in_penable && (xip_ready || in_pwrite)) : spi_ack;
@@ -277,7 +275,7 @@ module spi_top_apb #(
         end
 
         S_UNSS: begin
-          xip_rdata <= rx_bswap;   // 由于用ack判断不严谨, 而spi_master回传寄存器读取值玩一个周期, 所以固定在这个周期读取RX周期要读的rdata
+          xip_rdata <= spi_dat_o;   // 由于用ack判断不严谨, 而spi_master回传寄存器读取值玩一个周期, 所以固定在这个周期读取RX周期要读的rdata
           xip_ready <= 1'b1;
         end
 
