@@ -77,7 +77,7 @@ module sdram_top_apb (
     .sdram_clk_o(sdram_clk),
     .sdram_cke_o(sdram_cke),
     .sdram_cs_o(sdram_cs),
-    .sdram_ras_o(sdram_ras),
+    .sdram_ras_o(sdram_ras), 
     .sdram_cas_o(sdram_cas),
     .sdram_we_o(sdram_we),
 
