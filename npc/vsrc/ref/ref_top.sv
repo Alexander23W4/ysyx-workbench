@@ -392,7 +392,8 @@ import "DPI-C" function void mem_write(input int addr, input int data, input int
             if      (addr >= 32'h0F00_0000 && addr <= 32'h0FFF_FFFF) check_addr = 1'b0;   // SRAM
             else if (addr >= 32'h3000_0000 && addr <= 32'h3FFF_FFFF) check_addr = 1'b0;   // Flash
             else if (addr >= 32'hA000_0000 && addr <= 32'hBFFF_FFFF) check_addr = 1'b0;   // SDRAM
-            else                                                    check_addr = 1'b1;   // 非法
+            else if (addr >= 32'h1000_0000 && addr <= 32'h1000_0fff) check_addr = 1'b0;   // UART
+            else                                                     check_addr = 1'b1;   // 非法
         end
     endfunction
 
