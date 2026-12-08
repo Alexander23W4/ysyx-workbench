@@ -91,7 +91,7 @@ endif
 
 # ------------------------------------------------------------------------------------------------------
 
-DIFF_TEST_ENABLE=0
+DIFF_TEST_ENABLE=1
 TRACE_ENABLE=0
 
 # ------------------------------------------------------------------------------------------------------
@@ -120,7 +120,7 @@ IMAGE ?= ../am-kernels/kernels/hello/build/hello-riscv32e-ysyxsoc
 
 # Features
 # 选择用多周期cpu还是架构cpu
-USE_M=0
+USE_M=1
 
 # config macro generation
 -include $(NPC_HOME)/scripts/config.mk 
