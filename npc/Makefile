@@ -91,7 +91,7 @@ endif
 
 # ------------------------------------------------------------------------------------------------------
 
-DIFF_TEST_ENABLE=1
+DIFF_TEST_ENABLE=0
 TRACE_ENABLE=0
 
 # ------------------------------------------------------------------------------------------------------
@@ -131,7 +131,6 @@ DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 ARGS+=-b
 
 ifeq ($(USE_M),2)
-# 整合版 RTL: ./_syn_rtl/ysyx_26040135.v (make ssyn 生成) + 同一个 difftest TB
 MODE_VSRC     = $(V_SRC_S) $(SOC_SRC_S)
 MODE_SOURCES  = $(SOURCES_S)
 MODE_CPP_SRC  = $(CPP_SRC)

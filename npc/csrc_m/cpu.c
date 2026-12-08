@@ -44,13 +44,11 @@ void exec_once(){
     clear_event_flag();
     
 
-
 #if TRACE_ENABLE
     trace();
 #endif
 
 #if DIFF_TEST_ENABLE
-
     if(diff_flag == 0){
         init_difftest(diff_so_file, ram, img_size, 1);
         diff_flag = 1;
