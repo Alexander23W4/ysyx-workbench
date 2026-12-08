@@ -49,7 +49,6 @@ void exec_once(){
 #endif
 
 #if DIFF_TEST_ENABLE
-    printf("HH\n");
     if(diff_flag == 0){
         init_difftest(diff_so_file, ram, img_size, 1);
         diff_flag = 1;
