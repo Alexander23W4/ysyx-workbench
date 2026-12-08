@@ -120,7 +120,7 @@ IMAGE ?= ../am-kernels/kernels/hello/build/hello-riscv32e-ysyxsoc
 
 # Features
 # 选择用多周期cpu还是架构cpu
-USE_M=1
+USE_M=0
 
 # config macro generation
 -include $(NPC_HOME)/scripts/config.mk 
@@ -131,7 +131,6 @@ DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 ARGS+=-b
 
 ifeq ($(USE_M),2)
-# 整合版 RTL: ./_syn_rtl/ysyx_26040135.v (make ssyn 生成) + 同一个 difftest TB
 MODE_VSRC     = $(V_SRC_S) $(SOC_SRC_S)
 MODE_SOURCES  = $(SOURCES_S)
 MODE_CPP_SRC  = $(CPP_SRC)
