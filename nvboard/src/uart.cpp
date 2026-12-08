@@ -8,7 +8,7 @@ static UART* uart = NULL;
 int16_t uart_divisor_cnt = 0;
 bool is_uart_rx_idle = true;
 
-// ⭐: 在这里设置 divisor, 修改 uart 接收数据的 波特率
+// ⭐: 在这里设置 divisor, 修改 uart 接收数据的 波特率     16 × ((DLM << 8) | DLL)  DLL=1, 所以这里divisor是16
 UART::UART(SDL_Renderer *rend, int cnt, int init_val, int ct, int x, int y, int w, int h):
     Component(rend, cnt, init_val, ct),
     tx_state(0), rx_state(0), divisor(16), need_update_gui(false) {
