@@ -36,7 +36,7 @@
 #define FLASH_SIZE (16 * 1024 * 1024)
 
 #define SDRAM_BASE 0xa0000000
-#define SDRAM_SIZE (32 * 1024 * 1024)
+#define SDRAM_SIZE (128 * 1024 * 1024)
 #define SRAM_BASE  0x0f000000
 #define SRAM_SIZE  (8 * 1024)
 
