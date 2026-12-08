@@ -11,6 +11,7 @@
 #include <rtthread.h>
 #include <am.h>
 #include <klib.h>
+#include <klib-macros.h>
 
 #define UART_DEFAULT_BAUDRATE 115200
 
@@ -36,32 +37,34 @@ static int _uart_putc(struct rt_serial_device *serial, char c) {
   return 1;
 }
 
-static int _uart_getc(struct rt_serial_device *serial) {
-  static const char *p = "help\ndate\nversion\nfree\nps\npwd\nls\nmemtrace\nmemcheck\nutest_list\n";
-  return (*p != '\0' ? *(p ++) : -1);
-}
-
 /*
   让rtthread完成默认串口操作后, 
-  调用io_read(AM_UART_RX)轮询 polling 串口的RX (接的是nvboard的RX, 读nvboard终端里输入的内容)
+  调用io_read(AM_UART_RX)访问串口的RX (接的是nvboard的RX, 读nvboard终端里输入的内容)
 */
-static int _uart_poll_rx(struct rt_serial_device *serial) {
-  if (ioe_read(AM_UART_CONFIG).present) {
-    while (1) {
-      char ch = ioe_read(AM_UART_RX).data;
-      if (ch == (char)-1) break;
-      putch(ch);
-      return ch;
-    }
+
+static int _uart_getc(struct rt_serial_device *serial) {
+  static const char *p = "help\ndate\nversion\nfree\nps\npwd\nls\nmemtrace\nmemcheck\nutest_list\n";
+
+  if (*p != '\0') {
+    return (uint8_t)*p++;    // 优先判断p有没有走完
   }
+
+  if (!io_read(AM_UART_CONFIG).present) {   // p走完之后如果有uart, 则调用一次io_read(AM_UART_RX)
+    return -1;
+  }
+
+  uint8_t ch = (uint8_t)io_read(AM_UART_RX).data;
+  return ch == 0xff ? -1 : ch;
 }
+
+
+
 
 const struct rt_uart_ops _uart_ops = {
   _uart_configure,
   _uart_control,
   _uart_putc,
   _uart_getc,
-  _uart_poll_rx,
   // TODO: add DMA support
   RT_NULL};
 
