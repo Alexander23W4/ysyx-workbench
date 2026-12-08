@@ -41,11 +41,27 @@ static int _uart_getc(struct rt_serial_device *serial) {
   return (*p != '\0' ? *(p ++) : -1);
 }
 
+/*
+  让rtthread完成默认串口操作后, 
+  调用io_read(AM_UART_RX)轮询 polling 串口的RX (接的是nvboard的RX, 读nvboard终端里输入的内容)
+*/
+static int _uart_poll_rx(struct rt_serial_device *serial) {
+  if (ioe_read(AM_UART_CONFIG).present) {
+    while (1) {
+      char ch = ioe_read(AM_UART_RX).data;
+      if (ch == (char)-1) break;
+      putch(ch);
+      return ch;
+    }
+  }
+}
+
 const struct rt_uart_ops _uart_ops = {
   _uart_configure,
   _uart_control,
   _uart_putc,
   _uart_getc,
+  _uart_poll_rx,
   // TODO: add DMA support
   RT_NULL};
 
@@ -70,6 +86,7 @@ int rt_hw_uart_init(void) {
       RT_CONSOLE_DEVICE_NAME,
       RT_DEVICE_FLAG_STREAM | RT_DEVICE_FLAG_RDWR | RT_DEVICE_FLAG_INT_RX,
       uart);
+
   return 0;
 }
 
