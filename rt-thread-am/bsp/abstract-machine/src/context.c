@@ -9,26 +9,30 @@
 
 #define STACK_SIZE 4096
 
-Context* current;
 Context* next;
-bool _store_current_context = false;
+// rt_hw_context_switch(from, to) 里的 from 是指向当前线程 sp 槽的指针。
+// yield 之后要把 trap 保存的现场写回这个槽, 否则调度器还是用旧的 thread->sp 恢复。
+static void **saved_sp_slot = NULL;
 
 // trap.S (__am_asm_trap) ->  __am_irq_handle -> ev_handler
 static Context* ev_handler(Event e, Context *c) {
   switch (e.event) {
     case EVENT_YIELD:    // event is ISA indenpendent
-    if(_store_current_context){
-      current = c;
-      _store_current_context = false;
-    }
-      c = next;  // switch to
-      break;
+      if (saved_sp_slot != NULL) {
+        *saved_sp_slot = c;      // 把当前线程的现场写回它自己的 sp 槽
+        saved_sp_slot = NULL;
+      }
+      return next;               // 切到目标线程的现场
 
     case EVENT_IRQ_TIMER: 
       break;
 
-    default: printf("Unhandled event ID = %d\n", e.event); assert(0);
-  }
+    default:
+      rt_kprintf("Unhandled event=%d mcause=0x%08x mepc=0x%08x ra=0x%08x\n",
+                e.event, (unsigned)c->mcause, (unsigned)c->mepc,
+                (unsigned)c->gpr[1]);
+      for (;;) {}
+    }
   return c;
 }
 
@@ -51,6 +55,7 @@ Similarly, we need to think about how to pass the two parameters to and from to 
 */
 
 void rt_hw_context_switch_to(rt_ubase_t to) {
+  saved_sp_slot = NULL;          // 首次切入, 没有需要保存的旧现场
   next = *(Context**)to;
   printf("yield1\n");
   yield();
@@ -79,8 +84,7 @@ void rt_hw_context_switch(rt_ubase_t from, rt_ubase_t to) {
 */
 
 void rt_hw_context_switch(rt_ubase_t from, rt_ubase_t to) {
-  current = *(Context**)from;   // from -> sp -> Context, so from/to is actually Context**
-  _store_current_context = true;
+  saved_sp_slot = (void**)from;  // from 是 &thread->sp, trap 现场要写回这里
   next = *(Context**)to;
   printf("yield2\n");
   yield();
