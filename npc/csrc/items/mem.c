@@ -67,8 +67,9 @@ extern "C" int32_t mem_read(int32_t addr) {
         switch (ui) {
             case 0:   // RBR / DLL
                 if (uart_lcr & 0x80) return uart_dll;
-                uart_lsr &= (uint8_t)~0x01u;   // 读 RBR 清 DR
-                return 0;                      // 没有接收数据
+                // RX 悬空为 0, 线上一直是 break: 读走 RBR 后接收器马上又收到 0,
+                // DR 会立刻重新置位, 所以这里保持 LSR 的 DR=1 不变
+                return 0;                      // 没有有效接收数据
             case 1: return (uart_lcr & 0x80) ? uart_dlm : uart_ier;
             case 2: return 0x01;               // IIR: 无中断
             case 3: return uart_lcr;
