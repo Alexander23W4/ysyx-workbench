@@ -50,8 +50,8 @@ void difftest_cmp(){
     // assert(0);
   } 
   else {
-    printf("DIFFTEST SAME!!\n");
-    difftest_abort_print();
+    // printf("DIFFTEST SAME!!\n");
+    // difftest_abort_print();
   }
 }
 
