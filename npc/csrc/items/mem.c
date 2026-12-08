@@ -21,8 +21,7 @@ void load_flash(const char *path) {
     long size = ftell(fp);
     fseek(fp, 0, SEEK_SET);
     if (size > (long)FLASH_SIZE) {
-        printf("[load_flash] warning: image is %ld byte(s), larger than %d B flash, truncated\n",
-               size, FLASH_SIZE);
+        printf("[load_flash] warning: image is %ld byte(s), larger than %d B flash, truncated\n", size, FLASH_SIZE);
     }
 
     size_t n = fread(flash, 1, FLASH_SIZE, fp);
