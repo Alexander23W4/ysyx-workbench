@@ -175,12 +175,12 @@ module axi4_delayer(
 
         out_rready = 1'b1;
 
-        in_rvalid  = 1'b0;
-        in_rdata   = 32'b0;
-        in_rresp   = 2'b00;
-        in_rlast   = 1'b0;
-
         if(out_rvalid && out_rlast) begin
+          in_rvalid = 1'b0;
+          in_rdata = 32'b0;
+          in_rresp = 2'b00;
+          in_rlast = 1'b0;
+
           next = DELAY;
         end
       end
@@ -188,10 +188,10 @@ module axi4_delayer(
       WRITE: begin
         out_bready = 1'b1;
 
-        in_bvalid  = 1'b0;
-        in_bresp   = 2'b00;
-
         if(out_bvalid) begin
+          in_bvalid  = 1'b0;
+          in_bresp   = 2'b00;
+          
           next = DELAY;
         end
       end
