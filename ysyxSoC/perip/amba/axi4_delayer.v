@@ -133,10 +133,11 @@ module axi4_delayer(
         end
       end
 
-      R_READ: begin
-        out_rready = 1'b1;      
+      R_READ: begin   
 
         if(out_rvalid && out_rlast) begin
+          out_rready = 1'b1;
+
           in_rvalid = 1'b0;
           in_rdata = 32'b0;
           in_rresp = 2'b00;
@@ -153,12 +154,14 @@ module axi4_delayer(
         in_rlast = 1'b0;
 
         if (r_counter == 32'b0) begin
-            in_rresp = rresp_save;
-            in_rdata = rdata_save;
-            in_rvalid = 1'b1;
-            in_rlast = 1'b1;
+          in_rresp = rresp_save;
+          in_rdata = rdata_save;
+          in_rvalid = 1'b1;
+          in_rlast = 1'b1;
 
+          if(in_rready) begin
             r_next = R_IDLE;
+          end
         end
       end
 
@@ -227,14 +230,15 @@ module axi4_delayer(
     case (w_state)
       W_IDLE: begin
         if (in_awvalid && out_awready && in_awaddr >= SDRAM_LOW && in_awaddr <= SDRAM_HIGH) begin
-            w_next = W_WRITE;
+          w_next = W_WRITE;
         end
       end
 
       W_WRITE: begin
-        out_bready = 1'b1;
 
         if (out_bvalid) begin
+          out_bready = 1'b1;
+
           in_bvalid = 1'b0;
           in_bresp = 2'b00;
 
@@ -247,10 +251,12 @@ module axi4_delayer(
         in_bresp = 2'b00;
 
         if (w_counter == 32'b0) begin
-            in_bresp = bresp_save;
-            in_bvalid = 1'b1;
-
+          in_bresp = bresp_save;
+          in_bvalid = 1'b1;
+          
+          if(in_bready) begin
             w_next = W_IDLE;
+          end
         end
       end
 
