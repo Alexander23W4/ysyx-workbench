@@ -51,7 +51,7 @@ void difftest_cmp(){
   } 
   else {
     // printf("DIFFTEST SAME!!\n");
-    // difftest_abort_print();
+    difftest_abort_print();
   }
 }
 
