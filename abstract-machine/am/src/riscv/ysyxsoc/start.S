@@ -1,5 +1,9 @@
+
+# ax的意思是 	Allocatable 需要分配空间, Executable 可执行
 .section fsbl, "ax"
+# 把 _fsbl 声明为全局符号, 让链接器和其他目标文件能够按名字引用 _fsbl, 比如在linker.ld中ENTRY(_fsbl)设置_fsbl为 ELF 入口
 .global _fsbl
+# 把 _fsbl 在 ELF 符号表中标记为函数（FUNC）
 .type _fsbl, @function
 
 _fsbl:
@@ -29,7 +33,7 @@ _fsbl:
 
 _start:
   la   sp, _stack_pointer      /* 栈: SRAM 末尾, 向下生长 */
-  mv   s0, zero
+  mv   s0, zero                /* 清零帧指针fp */
 
   /* ---------- 1. .text : flash LMA -> PSRAM VMA ---------- */
   la   a0, _text_lma
@@ -90,4 +94,5 @@ _boot_copy:
 4:
   ret
 
+# 把_start 符号的大小写进符号表
 .size _start, . - _start
