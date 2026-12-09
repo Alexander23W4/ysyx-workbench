@@ -7,6 +7,14 @@
 -> Process switch program for OS (the call back funcion of ecall), push & pull, switch
 */
 
+/*
+对于rtt的切换进程
+可以先设置ev_handler配置如何处理EVENT_YIELD也就是ecall
+然后__am_cte_init()  [调用cte_init]
+再创建几个进程rt_hw_stack_init()  [调用kcontext]
+然后在不同的进程里面插入 rt_hw_context_switch_to() 和 rt_hw_context_switch() 然后 yield()就ok了
+*/
+
 #define STACK_SIZE 4096
 
 Context* next;
@@ -57,7 +65,7 @@ Similarly, we need to think about how to pass the two parameters to and from to 
 void rt_hw_context_switch_to(rt_ubase_t to) {
   saved_sp_slot = NULL;          // 首次切入, 没有需要保存的旧现场
   next = *(Context**)to;
-  printf("yield1\n");
+  // printf("yield1\n");
   yield();
 }
 
@@ -86,7 +94,7 @@ void rt_hw_context_switch(rt_ubase_t from, rt_ubase_t to) {
 void rt_hw_context_switch(rt_ubase_t from, rt_ubase_t to) {
   saved_sp_slot = (void**)from;  // from 是 &thread->sp, trap 现场要写回这里
   next = *(Context**)to;
-  printf("yield2\n");
+  // printf("yield2\n");
   yield();
 }
 
@@ -137,7 +145,7 @@ static void wrapper(void *arg) {
 
 void (*wrapper_ptr)(void*) = wrapper;   // create a pointer to wrapper function
 
-// 直接占用栈底的一块地方存 wrapper 函数的参数
+// 这个函数用开开一个新线程, 直接占用栈底的一块地方存 wrapper 函数的参数
 rt_uint8_t *rt_hw_stack_init(void *tentry, void *parameter, rt_uint8_t *stack_addr, void *texit) {
   // Align
   uintptr_t stack_bottom = (uintptr_t)stack_addr;
@@ -156,6 +164,6 @@ rt_uint8_t *rt_hw_stack_init(void *tentry, void *parameter, rt_uint8_t *stack_ad
   return (rt_uint8_t*)context;
 }
 
-// bt    context    stack_bottom   stack_addr
+
 
 

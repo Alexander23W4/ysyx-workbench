@@ -14,7 +14,7 @@ Context* __am_irq_handle(Context *c) {
       default: ev.event = EVENT_ERROR; break;
     }
 
-    c = user_handler(ev, c);
+    c = user_handler(ev, c);   // 交给用户程序自行处理不同的exception(event), 并且决定跳转到哪一个进程
     assert(c != NULL);
   }
 
