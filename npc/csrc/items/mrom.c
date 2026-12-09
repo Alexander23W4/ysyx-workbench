@@ -1,16 +1,8 @@
 #include "../../include/_All.h"
 
 /*
-ysyxSoC 的 MROM 内容 + 装载逻辑。
+ysyxSoC 的 MROM 内容 + 装载逻辑
 
-⭐ MROM 在 RTL 里没有存储体, 它是 MROMHelper.v 通过 DPI-C 反过来问仿真环境要数据的:
-      import "DPI-C" function void mrom_read(input int raddr, output int rdata);
-   所以"把程序装进 MROM"这件事只能在这里做:
-     1. AM 生成 .bin (镜像第 0 字节 = 0x2000_0000)
-     2. load_mrom() 把 .bin 读进 mrom[]
-     3. mrom_read() 按 addr - MROM_BASE 返回对应字
-   SRAM 不需要在这里装: 它是 SoC 里真正的 RTL 存储器(mem_2048x32), 上电内容无意义,
-   只由 CPU 通过 AXI 自己写(栈/堆) —— 这也是"程序不能写全局变量"的原因。
 */
 
 uint8_t mrom[MROM_SIZE];
@@ -50,5 +42,3 @@ extern "C" void mrom_read(int32_t addr, int32_t *data) {
     }
 }
 
-// flash 那部分见 csrc/flash.c: flash.v 里的 flash_cmd 会 import flash_read() 这个
-// DPI-C 函数, 链接时需要它存在, 定义放在 flash.c。
