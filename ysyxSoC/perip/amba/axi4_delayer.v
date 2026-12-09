@@ -117,23 +117,6 @@ module axi4_delayer(
         default: ;
       endcase
 
-
-      if(state == WRITE) begin
-        // B 还没回来就继续攒(回来的那一拍不算), 回来了就开始泄(含回来的那一拍)
-        if(!b_received && !b_arriving) begin
-          write_counter <= write_counter + STEP;
-        end else if(write_counter != 0) begin
-          write_counter <= write_counter - 1'b1;
-        end
-
-        // 收 B
-        if(b_arriving) begin
-          b_received <= 1'b1;
-          bid_save   <= out_bid;
-          bresp_save <= out_bresp;
-        end
-      end
-
     end
   end
 
@@ -235,7 +218,7 @@ module axi4_delayer(
 
           next = IDLE; 
         end
-        
+
       end
 
       default: ;
