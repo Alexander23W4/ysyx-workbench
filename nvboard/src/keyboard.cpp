@@ -283,5 +283,6 @@ void kb_update() {
 }
 
 void kb_push_key(uint8_t scancode, bool is_keydown){
+  // printf("keykey, %d\n", scancode);
   kb->push_key(scancode, is_keydown);
 }
