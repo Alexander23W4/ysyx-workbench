@@ -36,7 +36,7 @@ void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
     .width = 0, .height = 0,
     .vmemsz = 0
   };
-  // 这里直接给 NVboard 的分辨率数据, 没有状态寄存器可以读取
+  // 这里直接给 NVboard 的分辨率数据, 因为没有状态寄存器可以读取
   cfg->height = 480;
   cfg->width = 640;
   cfg->vmemsz = cfg->height * cfg->width * sizeof(uint32_t);

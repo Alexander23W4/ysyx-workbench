@@ -35,7 +35,6 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *);
 typedef void (*handler_t)(void *buf);
 static void *lut[128] = {
   [AM_TIMER_CONFIG] = __am_timer_config,
-  // [AM_TIMER_RTC   ] = __am_timer_rtc,
   [AM_TIMER_UPTIME] = __am_timer_uptime,
 
   [AM_INPUT_CONFIG] = __am_input_config,
