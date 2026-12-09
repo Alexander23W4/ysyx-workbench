@@ -224,7 +224,6 @@ perf: clean_obj
 endif
 
 
-SYN_DST ?= ../yosys-sta1/example3
 
 SYN_SRCS = vsrc/ysyx_26040135.v \
            vsrc/pipeline/_IFU.v \
@@ -245,12 +244,13 @@ ssyn:
 	    cat $$f >> _syn_rtl/ysyx_26040135.v; \
 	    echo "" >> _syn_rtl/ysyx_26040135.v; \
 	done
-	@cp _syn_rtl/ysyx_26040135.v $(SYN_DST)/ysyx_26040135.v
+	@cp _syn_rtl/ysyx_26040135.v ../yosys-sta1/example3/ysyx_26040135.v
 	@cp -f _syn_rtl/ysyx_26040135.v ../yosys-sta1/_iverilog_sim/ysyx_26040135.v
 
 
 # ===================================================================================
 # CI支持:
+
 ci_clean:
 	rm -rf ./build
 
