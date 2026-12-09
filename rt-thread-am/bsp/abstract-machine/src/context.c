@@ -11,7 +11,7 @@
 对于rtt的切换进程
 可以先设置ev_handler配置如何处理EVENT_YIELD也就是ecall
 然后__am_cte_init()  [调用cte_init]
-再创建几个进程rt_hw_stack_init()  [调用kcontext]
+再创建几个进程rt_hw_stack_init(), 每个进程都有一个Context*句柄  [调用kcontext]
 然后在不同的进程里面插入 rt_hw_context_switch_to() 和 rt_hw_context_switch() 然后 yield()就ok了
 */
 
@@ -49,18 +49,8 @@ void __am_cte_init() {
 }
 
 
-/*
-The rt_ubase_t type is actually unsigned long (32 bits), and to and from are pointers to context pointer variables (secondary pointers).
 
-rt_hw_context_switch_to() is used to switch to the context pointed to by the context pointer variable pointed to by to, 
 
-and rt_hw_context_switch() also needs to write the current context pointer to the context pointer variable pointed to by from. 
-
-In order to switch, we can trigger a self-trap through yield(), 
-and then process to and from after identifying the EVENT_YIELD event in the event processing callback function ev_handler(). 
-
-Similarly, we need to think about how to pass the two parameters to and from to ev_handler(). 
-*/
 
 void rt_hw_context_switch_to(rt_ubase_t to) {
   saved_sp_slot = NULL;          // 首次切入, 没有需要保存的旧现场
@@ -69,30 +59,13 @@ void rt_hw_context_switch_to(rt_ubase_t to) {
   yield();
 }
 
-/*
-method for avoid using global variant for current & next process storage
+// from 是 &thread->sp, trap 现场要写回这里 
+// 先用saved_sp_slot指针指向from(用户程序存的旧进程的Context**), Context**不会变
+// 但是Context*是会随着每一次系统调用, trap重新在保存之后, 这个地址(栈上)就会变化
+//   (因为进程自己要用栈的, 每次调用栈顶(sp)都会变, trap把Context存到栈顶)
+// 这样event_handler就能够将新保存的Context*给到对应进程的Context**二级指针
 void rt_hw_context_switch(rt_ubase_t from, rt_ubase_t to) {
-    // 1. 定义局部变量 (存储在当前线程 A 的栈上)
-    struct rt_thread *self = rt_thread_self();
-    void *old_user_data = self->user_data; // 备份旧数据
-
-    // 2. 将 B 的指针存入 PCB (传递切换指令)
-    self->user_data = (void*)*(Context**)to;
-
-    // 3. 触发 trap，进入 CTE，进入 ev_handler
-    // 此时 CPU 会将当前寄存器压入 A 的栈，并跳转到操作系统
-    yield(); 
-
-    // --- 线程 A 被挂起，一直到它下次被调度回来 ---
-    // 4. 再次从 yield() 返回 (A 重新获得 CPU)
-    
-    // 5. 使用刚才定义的局部变量恢复现场
-    self->user_data = old_user_data; // 恢复之前的旧数据
-}
-*/
-
-void rt_hw_context_switch(rt_ubase_t from, rt_ubase_t to) {
-  saved_sp_slot = (void**)from;  // from 是 &thread->sp, trap 现场要写回这里
+  saved_sp_slot = (void**)from;  
   next = *(Context**)to;
   // printf("yield2\n");
   yield();
@@ -102,29 +75,8 @@ void rt_hw_context_switch_interrupt(void *context, rt_ubase_t from, rt_ubase_t t
   assert(0);
 }
 
-/*
-Its function is to create a context with entry tentry and parameter parameter     @@
-as the bottom of the stack with stack_addr as the bottom, and return the pointer of this context structure.  @@
 
-In addition, if the kernel thread corresponding to the context returns from tentry, texit is called,   XX
-and RT-Thread will ensure that the code will not return from texit.
 
-Note:
-
-The passed stack_addr may not have any alignment restrictions, so it is best to align it to sizeof(uintptr_t) before using it.  @@
-
-CTE's kcontext() requires that it cannot return from the entry point, so a new way is needed to support the texit function. 
-One way is to construct a wrapper function, let the wrapper function call tentry, and call texit after tentry returns,
-and then use this wrapper function as the real entry point of kcontext(). 
-
-However, this also requires us to pass the three parameters of tentry, parameter and texit to the wrapper function. 
-How should we solve this parameter-passing problem?
-
-mepc = wrapper function
-struct Parameters {*tentry, *parameter, *texit}, a0 = &Parameters
-in wrapper function: *tentry(*parameter); *texit();
-
-*/
 
 // parameter for wrapper function
 typedef struct {

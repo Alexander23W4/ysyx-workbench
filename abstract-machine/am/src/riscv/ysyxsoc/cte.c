@@ -4,6 +4,7 @@
 
 static Context* (*user_handler)(Event, Context*) = NULL;
 
+// 这里传入的Context是 打包好的 旧进程的Context
 Context* __am_irq_handle(Context *c) {
   if (user_handler) {
     Event ev = {0};
