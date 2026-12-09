@@ -97,7 +97,15 @@ static void wrapper(void *arg) {
 
 void (*wrapper_ptr)(void*) = wrapper;   // create a pointer to wrapper function
 
-// 这个函数用开开一个新线程, 直接占用栈底的一块地方存 wrapper 函数的参数
+
+
+/*
+这个函数用来开一个新线程, 直接占用栈底的一块地方存 wrapper 函数的参数
+
+这样可以在用户程序中获取当前的栈顶地址
+uintptr_t sp_now;
+asm volatile ("mv %0, sp" : "=r"(sp_now)); 
+*/
 rt_uint8_t *rt_hw_stack_init(void *tentry, void *parameter, rt_uint8_t *stack_addr, void *texit) {
   // Align
   uintptr_t stack_bottom = (uintptr_t)stack_addr;
@@ -112,6 +120,7 @@ rt_uint8_t *rt_hw_stack_init(void *tentry, void *parameter, rt_uint8_t *stack_ad
   // Align again
   stack_bottom  = ((uintptr_t)wagr) - (stack_bottom % sizeof(uintptr_t)); 
 
+  // 这里为每个进程额外开辟STACK_SIZE大小的栈
   Context* context = kcontext((Area) {(void*)(stack_bottom - STACK_SIZE), (void*)stack_bottom}, (void*)wrapper_ptr, (void*)wagr);
   return (rt_uint8_t*)context;
 }
