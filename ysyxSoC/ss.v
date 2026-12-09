@@ -69,6 +69,8 @@ module axi4_delayer(
   parameter SDRAM_LOW = 32'ha0000000, SDRAM_HIGH = 32'hbfffffff;
 
 
+
+
   localparam R_IDLE  = 2'b00, R_READ  = 2'b01, R_DELAY = 2'b10;
   reg [1:0]  r_state, r_next;
 
@@ -134,55 +136,58 @@ module axi4_delayer(
       R_READ: begin
         out_rready = 1'b1;      
 
-        if (out_rvalid && out_rlast)
-          r_next = R_DELAY;
+        if(out_rvalid && out_rlast) begin
+          in_rvalid = 1'b0;
+          in_rdata = 32'b0;
+          in_rresp = 2'b00;
+          in_rlast = 1'b0;
+
+          r_next = DELAY;
+        end
       end
 
       R_DELAY: begin
         in_rvalid = 1'b0;
+        in_rdata = 32'b0;
+        in_rresp = 2'b00;
+        in_rlast = 1'b0;
 
         if (r_counter == 32'b0) begin
-          in_rvalid = 1'b1;
-          in_rid    = r_rid;
-          in_rdata  = r_rdata;
-          in_rresp  = r_rresp;
-          in_rlast  = 1'b1;
+            in_rresp = rresp_save;
+            in_rdata = rdata_save;
+            in_rvalid = 1'b1;
+            in_rlast = 1'b1;
 
-          if (in_rready)
-            r_next = R_IDLE;
+            r_next = IDLE;
         end
       end
+
+      default: ;
     endcase
   end
 
+// ==============================================================================
 
-  // ------------------------------------------------------------------
-  // 写通道状态
-  // ------------------------------------------------------------------
   localparam W_IDLE  = 2'b00, W_WRITE = 2'b01, W_DELAY = 2'b10;
 
   reg [1:0]  w_state, w_next;
   reg [31:0] w_counter;
-  reg [1:0]  bresp;
-  reg [3:0]  bid;
+  reg [1:0]  bresp_save;
 
   always @(posedge clock or posedge reset) begin
     if (reset) begin
       w_state   <= W_IDLE;
       w_counter <= 32'b0;
-      w_bresp   <= 2'b0;
-      w_bid     <= 4'b0;
+
     end else begin
       w_state <= w_next;
 
       case (w_state)
-        W_IDLE:  w_counter <= 32'b0;
 
         W_WRITE: begin
           w_counter <= w_counter + (R - 1);
           if (out_bvalid) begin
-            w_bresp <= out_bresp;
-            w_bid   <= out_bid;
+            bresp_save <= out_bresp;
           end
         end
 
@@ -190,69 +195,65 @@ module axi4_delayer(
           if (w_counter != 32'b0)
             w_counter <= w_counter - 32'b1;
         end
+
+        default: ;
       endcase
     end
   end
 
 
-  // ------------------------------------------------------------------
-  // 组合逻辑: 写通道
-  // ------------------------------------------------------------------
   always @(*) begin
     w_next = w_state;
 
-    // 默认: 不接收新的 AW, 地址通道透传
-    in_awready  = 1'b0;
-    out_awvalid = 1'b0;
+    in_awready  = out_awready;
+    out_awvalid = in_awvalid;
     out_awid    = in_awid;
     out_awaddr  = in_awaddr;
     out_awlen   = in_awlen;
     out_awsize  = in_awsize;
     out_awburst = in_awburst;
 
-    // W 通道一直透传 (单拍写; 即使 AW 先到、W 后到也不会丢)
     in_wready  = out_wready;
     out_wvalid = in_wvalid;
     out_wdata  = in_wdata;
     out_wstrb  = in_wstrb;
     out_wlast  = in_wlast;
 
-    // 默认: B 通道透传
-    out_bready = in_bready;
-    in_bvalid  = out_bvalid;
+    out_bready = in_bready;   
+    in_bvalid  = out_bvalid;  //
     in_bid     = out_bid;
     in_bresp   = out_bresp;
 
     case (w_state)
       W_IDLE: begin
-        in_awready  = out_awready;
-        out_awvalid = in_awvalid;
-
-        if (in_awvalid && out_awready &&
-            in_awaddr >= SDRAM_LOW && in_awaddr <= SDRAM_HIGH)
-          w_next = W_WRITE;
+        if (in_awvalid && out_awready && in_awaddr >= SDRAM_LOW && in_awaddr <= SDRAM_HIGH) begin
+            w_next = W_WRITE;
+        end
       end
 
       W_WRITE: begin
-        out_bready = 1'b1;      // 收下 B
-        in_bvalid  = 1'b0;
+        out_bready = 1'b1;
 
         if (out_bvalid)
+          in_bvalid = 1'b0;
+          in_bresp = 2'b00;
+
           w_next = W_DELAY;
       end
 
       W_DELAY: begin
         in_bvalid = 1'b0;
+        in_bresp = 2'b00;
 
         if (w_counter == 32'b0) begin
-          in_bvalid = 1'b1;
-          in_bid    = w_bid;
-          in_bresp  = w_bresp;
+            in_bresp = bresp_save;
+            in_bvalid = 1'b1;
 
-          if (in_bready)
             w_next = W_IDLE;
         end
       end
+
+      default: ;
     endcase
   end
 
