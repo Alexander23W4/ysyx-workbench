@@ -3,14 +3,15 @@ ENTRY(_fsbl)
 /*
 ysyxSoC 专用链接脚本。
 
-⭐ 内存分工(按讲义"通过 bootloader 将程序加载到 PSRAM 中执行"):
-      flash 0x3000_0000  16MB   LMA: 整个镜像"烧"在这里, 复位后也从这里取第一条指令
-      psram 0x8000_0000   4MB   
+到这里.o和.a文件都准备就绪, 需要规定如何将他们融合成一个大.elf文件, 并且规定这个大文件的每个部分对应这个机器的的什么存储位置(LMA, VMA)
+比如riscv32e-ysyxsoc的am到这一步的section有 fsbl, ssbl, 若干 text rodata data bss, 或许还有某些用户程序会自己设定的段名(比如rtt的srodata等)
+
+⭐ 存储空间有:
+      flash 0x3000_0000  16MB   LMA
       sram  0x0f00_0000   8KB   栈
       sdram 0xa000_0000~0xbfff_ffff    仿真扩展后暂时有128MB  VMA: 程序本体(text/rodata/data/bss) + 堆
 
-⭐ _pmem_start / _sram_start / _entry_offset 由 LDFLAGS 的 --defsym 传入,
-   见 scripts/platform/ysyxsoc.mk。
+⭐ _pmem_start / _sram_start / _entry_offset 由 LDFLAGS 的 --defsym 传入, 见 scripts/platform/ysyxsoc.mk。
 
 ⭐ 这里的"."跟的都是VMA
 */
