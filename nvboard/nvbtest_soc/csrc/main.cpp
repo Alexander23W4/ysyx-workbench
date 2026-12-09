@@ -1,8 +1,5 @@
 // ysyxSoC + NVBoard 的仿真主程序
-//
-// 顶层 = ysyxSoC/build/ysyxSoCFull.v 里的 ysyxSoCFull (里面已经含了 CPU、UART16550、
-// PS/2、VGA、GPIO、SPI flash 模型、PSRAM/SDRAM 颗粒模型)。
-// 我们只做三件事: 把程序烧进 flash、每个时钟周期喂一次 NVBoard、翻转时钟。
+// 把程序烧进仿真flash, 每个时钟周期 update一次NVBoard, 翻转时钟。
 
 #include <nvboard.h>
 #include <verilated.h>
