@@ -76,6 +76,7 @@ bool ioe_init() {
   return true;
 }
 
+// 用户程序会调用再上一层的封装 io_read 和 io_write, 在 <klib-macros.h>中
 void ioe_read (int reg, void *buf) { ((handler_t)lut[reg])(buf); }
 void ioe_write(int reg, void *buf) { ((handler_t)lut[reg])(buf); }
 
@@ -85,3 +86,4 @@ void ioe_write(int reg, void *buf) { ((handler_t)lut[reg])(buf); }
     ioe_read(reg, &__io_param); \
     __io_param; })
 */
+

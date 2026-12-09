@@ -46,9 +46,7 @@ module apb_delayer(
   input         out_pslverr
 );
 
-  parameter SDRAM_PERIOD = 100;
-  parameter CPU_PERIOD   = 1000;
-  parameter R = CPU_PERIOD / SDRAM_PERIOD;
+  parameter R = 10;
   parameter SDRAM_LOW = 32'ha0000000, SDRAM_HIGH = 32'hbfffffff;   
 
   localparam IDLE = 2'b00, COUNT = 2'b01, DELAY = 2'b10;
@@ -61,12 +59,14 @@ module apb_delayer(
 
   always @(posedge clock or posedge reset) begin
     if(reset) begin
+      state <= IDLE;
       delay_counter <= 32'b0;
-      state         <= IDLE;
+      
     end else begin
       state <= next;
+
       if(state == COUNT) begin
-        delay_counter <= delay_counter + R;
+        delay_counter <= delay_counter + R - 1;   // 计算仿真操作时间, 每个仿真周期*(R-1) -> 模拟真实延时
         if(out_pready) begin
           prdata_save  <= out_prdata;       
           pslverr_save <= out_pslverr;
@@ -76,6 +76,7 @@ module apb_delayer(
       if(state == DELAY && delay_counter != 32'b0) begin
         delay_counter <= delay_counter - 32'b1;
       end
+
     end
   end
 
@@ -103,7 +104,7 @@ module apb_delayer(
       end
 
       COUNT: begin
-        // 还在等 SDRAM 返回, 期间绝对不能给 Master ready
+        // 还在等 SDRAM 返回, 把sdram的out_pready掩盖掉
         in_pready = 1'b0;
         if(out_pready) begin
           next = DELAY;
@@ -111,7 +112,7 @@ module apb_delayer(
       end
 
       DELAY: begin
-        // ⭐ SDRAM 已经回过了, 必须把请求撤掉: 此时 Master 还举着 psel/penable (因为还没看到 in_pready), 如果继续旁路出去, SDRAM 会被重复访问一次.
+        // SDRAM 已经回过out_pready了, 但是master还在发enable, 掩盖掉
         out_psel    = 1'b0;
         out_penable = 1'b0;
 

@@ -42,6 +42,7 @@ int main(int argc, char **argv) {
     printf("  例如: %s ../../am-kernels/tests/am-tests/build/amtest-riscv32e-ysyxsoc.bin\n", argv[0]);
     return 1;
   }
+  
   load_flash(argv[1]);
 
   nvboard_bind_all_pins(&dut);   // 按 constr/top.nxdc 把引脚接上
@@ -50,9 +51,6 @@ int main(int argc, char **argv) {
   do_reset(20);
 
   while (!Verilated::gotFinish()) {
-    // ⭐ 一个时钟周期调一次 nvboard_update(), 顺序和 nvboard/example/csrc/main.cpp 一致。
-    //    NVBoard 的 VGA 模型在 VGA_BLANK_N(vga_valid) 为高时才取一个像素,
-    //    PS/2 键盘按 CLK_NUM 翻转 ps2_clk, 串口终端的收发也都在这里面。
     nvboard_update();
     single_cycle();
   }
