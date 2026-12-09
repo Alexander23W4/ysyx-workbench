@@ -1,4 +1,5 @@
 
+
 module axi4_delayer(
   input         clock,
   input         reset,
@@ -64,64 +65,51 @@ module axi4_delayer(
   input  [1:0]  out_bresp
 );
 
-
-
   parameter R = 10;
-  parameter SDRAM_LOW = 32'ha0000000, SDRAM_HIGH = 32'hbfffffff;   
+  parameter SDRAM_LOW = 32'ha0000000, SDRAM_HIGH = 32'hbfffffff;
 
-  localparam IDLE = 2'b00, READ = 2'b01, WRITE = 2'b10, DELAY = 2'b11;
-  reg [1:0] state, next;
 
-  reg [31:0] counter;
-  reg [1:0]  rresp_save;            
-  reg [1:0]  bresp_save;
+
+
+  localparam R_IDLE  = 2'b00, R_READ  = 2'b01, R_DELAY = 2'b10;
+  reg [1:0]  r_state, r_next;
+
+  reg [31:0] r_counter;
   reg [31:0] rdata_save;
-
-  reg io;   // 这周期是读还是写  0 read, 1 write
-
+  reg [1:0]  rresp_save;
 
   always @(posedge clock or posedge reset) begin
-    if(reset) begin
-      state <= IDLE;
-
-      counter <= 32'b0;
+    if (reset) begin
+      r_state <= R_IDLE;
+      r_counter <= 32'b0;
 
     end else begin
-      state <= next;
+      r_state <= r_next;
 
-      case(state) 
+      case (r_state)
 
-        READ: begin
-          counter <= counter + R - 1;
-          io <= 1'b0;
-          if(out_rvalid && out_rlast) begin
+        R_READ: begin
+          r_counter <= r_counter + (R - 1);
+
+          if (out_rvalid && out_rlast) begin
             rresp_save <= out_rresp;
             rdata_save <= out_rdata;
           end
         end
 
-        WRITE: begin
-          counter <= counter + R - 1;
-          io <= 1'b1;
-          if(out_bvalid) begin
-            bresp_save <= out_bresp;
-          end
-         end
-
-        DELAY: begin
-          if(counter != 0) begin
-            counter <= counter - 32'b1;
-          end
+        R_DELAY: begin
+          if (r_counter != 32'b0)
+            r_counter <= r_counter - 32'b1;
         end
 
         default: ;
       endcase
-
     end
   end
 
+
   always @(*) begin
-    next = state;
+    r_next = r_state;
 
     in_arready  = out_arready;
     out_arvalid = in_arvalid;
@@ -137,6 +125,88 @@ module axi4_delayer(
     in_rdata   = out_rdata;   //
     in_rresp   = out_rresp;   //
     in_rlast   = out_rlast;   //
+
+    case (r_state)
+      R_IDLE: begin
+        if (in_arvalid && out_arready && in_araddr >= SDRAM_LOW && in_araddr <= SDRAM_HIGH) begin
+          r_next = R_READ;
+        end
+      end
+
+      R_READ: begin   
+
+        if(out_rvalid && out_rlast) begin
+          out_rready = 1'b1;
+
+          in_rvalid = 1'b0;
+          in_rdata = 32'b0;
+          in_rresp = 2'b00;
+          in_rlast = 1'b0;
+
+          r_next = R_DELAY;
+        end
+      end
+
+      R_DELAY: begin
+        in_rvalid = 1'b0;
+        in_rdata = 32'b0;
+        in_rresp = 2'b00;
+        in_rlast = 1'b0;
+
+        if (r_counter == 32'b0) begin
+          in_rresp = rresp_save;
+          in_rdata = rdata_save;
+          in_rvalid = 1'b1;
+          in_rlast = 1'b1;
+
+          if(in_rready) begin
+            r_next = R_IDLE;
+          end
+        end
+      end
+
+      default: ;
+    endcase
+  end
+
+// ==============================================================================
+
+  localparam W_IDLE  = 2'b00, W_WRITE = 2'b01, W_DELAY = 2'b10;
+
+  reg [1:0]  w_state, w_next;
+  reg [31:0] w_counter;
+  reg [1:0]  bresp_save;
+
+  always @(posedge clock or posedge reset) begin
+    if (reset) begin
+      w_state   <= W_IDLE;
+      w_counter <= 32'b0;
+
+    end else begin
+      w_state <= w_next;
+
+      case (w_state)
+
+        W_WRITE: begin
+          w_counter <= w_counter + (R - 1);
+          if (out_bvalid) begin
+            bresp_save <= out_bresp;
+          end
+        end
+
+        W_DELAY: begin
+          if (w_counter != 32'b0)
+            w_counter <= w_counter - 32'b1;
+        end
+
+        default: ;
+      endcase
+    end
+  end
+
+
+  always @(*) begin
+    w_next = w_state;
 
     in_awready  = out_awready;
     out_awvalid = in_awvalid;
@@ -157,73 +227,41 @@ module axi4_delayer(
     in_bid     = out_bid;
     in_bresp   = out_bresp;
 
-    case (state)
-      IDLE: begin
-        if(in_arvalid && in_araddr >= SDRAM_LOW && in_araddr <= SDRAM_HIGH) begin
-          if(out_arready) begin
-            next = READ;
-          end
-        end
-        else if(in_awvalid && in_awaddr >= SDRAM_LOW && in_awaddr <= SDRAM_HIGH) begin
-          if(out_awready) begin
-            next = WRITE;
-          end
+    case (w_state)
+      W_IDLE: begin
+        if (in_awvalid && out_awready && in_awaddr >= SDRAM_LOW && in_awaddr <= SDRAM_HIGH) begin
+          w_next = W_WRITE;
         end
       end
 
-      READ: begin
+      W_WRITE: begin
 
-        out_rready = 1'b1;
+        if (out_bvalid) begin
+          out_bready = 1'b1;
 
-        if(out_rvalid && out_rlast) begin
-          in_rvalid = 1'b0;
-          in_rdata = 32'b0;
-          in_rresp = 2'b00;
-          in_rlast = 1'b0;
+          in_bvalid = 1'b0;
+          in_bresp = 2'b00;
 
-          next = DELAY;
+          w_next = W_DELAY;
         end
       end
 
-      WRITE: begin
-        out_bready = 1'b1;
-
-        if(out_bvalid) begin
-          in_bvalid  = 1'b0;
-          in_bresp   = 2'b00;
-          
-          next = DELAY;
-        end
-      end
-
-      DELAY: begin
-        in_rvalid = 1'b0;
-        in_rdata = 32'b0;
-        in_rresp = 2'b00;
-        in_rlast = 1'b0;
-        
+      W_DELAY: begin
         in_bvalid = 1'b0;
         in_bresp = 2'b00;
 
-        if(counter == 32'b0) begin
-          if(io) begin
-            in_bresp = bresp_save;
-            in_bvalid = 1'b1;
-          end else begin
-            in_rresp = rresp_save;
-            in_rdata = rdata_save;
-            in_rvalid = 1'b1;
-            in_rlast = 1'b1;
+        if (w_counter == 32'b0) begin
+          in_bresp = bresp_save;
+          in_bvalid = 1'b1;
+          
+          if(in_bready) begin
+            w_next = W_IDLE;
           end
-
-          next = IDLE; 
         end
-
       end
 
       default: ;
     endcase
   end
-
 
 endmodule

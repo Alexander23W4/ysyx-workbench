@@ -107,8 +107,8 @@ CROSS_COMPILE ?= riscv64-linux-gnu-
 # ⭐ 波形(make trace)相关
 
 WAVE_FILE  ?= wave.vcd
-WAVE_START ?= 55000
-WAVE_END   ?= 57000
+WAVE_START ?= 1664000
+WAVE_END   ?= 1665000
 WAVE_HALF_PERIOD ?= 1
 
 GTKW_FILE  ?= wave.gtkw
