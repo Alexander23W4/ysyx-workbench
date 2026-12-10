@@ -51,19 +51,16 @@ make ARCH=riscv32e-ysyxSoC run
 
 Makefile链
 
-klib  3个am(trm ioe, cte, linker.ld)
+klib  +  2个am(trm ioe, cte, linker.ld)
 
-跑通并熟悉3x debug工具链, 能够熟练使用
+跑通并熟悉3x debug工具链, 能够熟练使用(trace, gdb, difftest, wave), 清楚怎么用不同的环境和工具交叉定位bug
 
-nvboard配置
+ysyxsoc  nemu和npc的代码  npc-C代码
 
-ysyxsoc ram.v  iverilog_top.v  nemu和npc的代码  npc-C代码
-
-软实力: 会读汇编(debug的时候, 在某条指令出错, 要直到这个指令是什么意思)  
+软实力: 会读汇编(debug的时候, 在某条指令出错, 要知道这个指令是什么意思)  
        会看报错(Make报错, C环境报错, RTL语法报错)
 
 ⭐: 动态task
-拷过来的ysyx_workbench 要把名字改成 InternalDependent_ysyx-workbench 原来的IDyw 要改一下名字避免冲突
 
 必须要拉取测试一下是否能够正常运行, 模拟一下上述过程
 
