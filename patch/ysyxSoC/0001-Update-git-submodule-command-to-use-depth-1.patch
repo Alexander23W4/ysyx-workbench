@@ -1,7 +1,7 @@
 From b95e45d412e08fd556822d8aa4f29fc524738160 Mon Sep 17 00:00:00 2001
 From: Yanglin Xun <xunyl2025@shanghaitech.edu.cn>
 Date: Fri, 23 Oct 2026 14:57:31 +0800
-Subject: [PATCH] Update git submodule command to use depth 1
+Subject: [PATCH 1/2] Update git submodule command to use depth 1
 
 rocket-chip/dependency/chisel is HUGE. And consume a lots of time. Use shallow clone instead
 ---
