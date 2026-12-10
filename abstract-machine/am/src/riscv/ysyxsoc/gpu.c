@@ -8,10 +8,6 @@ VGA	   0x2100_0000~0x211f_ffff
 
 ysyxSoC/perip/vga/vga_top_apb.v   VGA控制器
 
-关于帧缓冲, 目前你可以暂时使用SRAM等简单存储器的方式来实现. 
-但需要注意, 在真实情况中, 这种实现方案的成本较高: 以上文提到的640x480分辨率为例, 如果每个像素占4字节, 将需要1.17MB的SRAM, 这将占用不少的流片面积
-接入NVBoard, 绑定相关引脚
-
 
 ⭐: 
 review 一下, guest 是这样调用 AM 的 API 的:
@@ -40,7 +36,7 @@ void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
     .width = 0, .height = 0,
     .vmemsz = 0
   };
-  // 这里直接给 NVboard 的分辨率数据, 没有状态寄存器可以读取
+  // 这里直接给 NVboard 的分辨率数据, 因为没有状态寄存器可以读取
   cfg->height = 480;
   cfg->width = 640;
   cfg->vmemsz = cfg->height * cfg->width * sizeof(uint32_t);

@@ -2500,7 +2500,7 @@ module ysyx_26040135_AXI_ICACHE (
 
                     if (mbus_rlast) begin
                         valid[current_index] <= 1'b1;
-                        tag[current_index]   <= current_tag;
+                        tag[current_index] <= current_tag;
                     end
                 end else begin
                     rresp_save <= mbus_rresp;

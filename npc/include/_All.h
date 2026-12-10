@@ -14,8 +14,6 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#include "config.h"
-
 #include "log.h"
 
 /*
@@ -129,7 +127,6 @@ void end_process();
 
 void main_loop();
 
-void exec_once();
 
 void tick();
 void ref_tick();    

@@ -5,7 +5,7 @@
 PS/2 键盘译码。
 
 硬件 (ysyxSoC/perip/ps2/ps2_top_apb.v) 只把 PS/2 收到的**原始扫描码字节**丢到
-0x1001_1000, 不做任何翻译, 读走即清, 没有新按键时读出 0。
+0x1001_1000, 不做任何翻译, 读走即清, 没有新按键时读出 0
 
 一个按键事件可能由 1~3 个字节组成 (PS/2 扫描码集 2):
     按下普通键 : <make>             例如 A 按下      = 1C
@@ -17,12 +17,14 @@ PS/2 键盘译码。
     E0   -> 记住"下一个是扩展码", 它本身不是按键事件
     F0   -> 记住"下一个是松开",   它本身不是按键事件
     其它 -> 一个 make code, 配合上面两个标志查表得到 AM 键盘码
+
 E0/F0 可能落在两次 ioe_read 之间, 所以两个标志必须是静态的。
 
-扫描码表对照 nvboard/src/at_scancode.h (NVBoard 发的就是这套)。
+扫描码表对照 nvboard/src/at_scancode.h 
+nvboard把他收到的键入转化成scancode, ysyxsoc的ps2_master读取, 这边再译码scancode到 AM_KEY
 */
 
-// ---- PS/2 扫描码集 2 的普通 make code -> AM 键盘码 ----
+// PS/2 扫描码集 2 的普通 make code -> AM 键盘码 ----
 static const uint32_t keymap[0x84] = {
   [0x01] = AM_KEY_F9,
   [0x03] = AM_KEY_F5,
@@ -96,7 +98,7 @@ static const uint32_t keymap[0x84] = {
   // 0x77 NumLock / 0x7E ScrollLock / 小键盘这些 AM 没有对应键, 保持 0(AM_KEY_NONE)
 };
 
-// ---- 带 E0 前缀的扩展 make code -> AM 键盘码 ----
+// 带 E0 前缀的扩展 make code -> AM 键盘码 ----
 static const uint32_t keymap_ext[0x84] = {
   [0x11] = AM_KEY_RALT,
   [0x14] = AM_KEY_RCTRL,
@@ -113,7 +115,7 @@ static const uint32_t keymap_ext[0x84] = {
   [0x7D] = AM_KEY_PAGEUP,
 };
 
-// ⭐ 译码函数: 把一个 make code 翻译成 AM 键盘码, 不认识的键返回 AM_KEY_NONE
+// 译码函数: 把一个 make code 翻译成 AM 键盘码, 不认识的键返回 AM_KEY_NONE
 static uint32_t scancode2am(uint8_t code, bool extended) {
   if (code >= 0x84) return AM_KEY_NONE;
   return extended ? keymap_ext[code] : keymap[code];

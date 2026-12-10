@@ -9,11 +9,6 @@
 #     platform/nemu.mk
 # -include $(addprefix $(DST_DIR)/, $(addsuffix .d, $(basename $(SRCS))))
 
-# Makefile for AbstractMachine Kernels and Libraries
-
-# Makefile standard structure: Check  Targets  Flags  Method(.mk)  
-# operation: target oriented operation      command oriented operation
-
 # ----------------------------------------------------------------------------------------------------
 # ifeq   
 # findstring  
@@ -22,7 +17,7 @@
 # shell
 # nodir(remove dir, leave only file name)
 
-# e.g.
+# e.g.用户程序传入这些
 # NAME = dummy
 # SRCS = tests/dummy.c
 # ARCH= minirv-npc 
@@ -42,7 +37,7 @@
 # ARCH_H := arch/riscv.h
 
 # ---------------------------------------------------------------------------------------------------------------------------
-# run 命令是在具体的platform那里定义的, nemu, npc都有自己的make run定义
+# run 命令是在具体的platform那里定义的, nemu, npc都有自己的 make run定义
 
 ### *Get a more readable version of this Makefile* by `make html` (requires python-markdown)
 html:

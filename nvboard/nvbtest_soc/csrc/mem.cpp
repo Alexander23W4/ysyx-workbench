@@ -47,5 +47,5 @@ extern "C" void flash_read(int addr, int *data) {
 extern "C" void mrom_read(int addr, int *data) {
   uint32_t off = ((uint32_t)addr - MROM_BASE) & ~3u;
   if (off + 4 <= MROM_SIZE) memcpy(data, &mrom[off], 4);
-  else                      *data = 0;   // 越界读回 0, 不要回 ebreak, 免得掩盖真正的错误
+  else  *data = 0;   // 越界读回 0, 不要回 ebreak, 免得掩盖真正的错误
 }

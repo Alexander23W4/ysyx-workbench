@@ -36,6 +36,7 @@ SECTIONS {
 }
 INSERT BEFORE .data;    
 
+
 SECTIONS {
   .bss.extra : {
     . = ALIGN(8);

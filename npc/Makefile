@@ -91,7 +91,7 @@ endif
 
 # ------------------------------------------------------------------------------------------------------
 
-DIFF_TEST_ENABLE=1
+DIFF_TEST_ENABLE=0
 TRACE_ENABLE=0
 
 # ------------------------------------------------------------------------------------------------------
@@ -120,7 +120,7 @@ IMAGE ?= ../am-kernels/kernels/hello/build/hello-riscv32e-ysyxsoc
 
 # Features
 # 选择用多周期cpu还是架构cpu
-USE_M=0
+USE_M=1
 
 # config macro generation
 -include $(NPC_HOME)/scripts/config.mk 
@@ -159,15 +159,26 @@ MODE_VSRC_DIR = ./vsrc
 TOP_MODULE   := difftest_top
 endif
 
+
+ifeq ($(USE_M),1)
+TRACE_CFLAGS = -CFLAGS '-DPC_ITRACE_FILE=\"$(NPC_HOME)/build_rsrc/pc_itrace.txt\"' \
+               -CFLAGS '-DBTRACE_FILE=\"$(NPC_HOME)/build_rsrc/btrace.txt\"' \
+               -CFLAGS '-DI_RING_BUF_LOGFILE=\"$(NPC_HOME)/build_rsrc/i_ring_buf_log.txt\"'
+else
+TRACE_CFLAGS =
+endif
+
 # ------------------------------------------------------------------------------------------------------
 
 ifeq ($(origin AM_SRCS), undefined)
 trace: clean_obj
 	@echo "================================= TRACE (NPC) ====================================="
 	@echo "[TRACE] IMAGE = $(IMAGE)"
+	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) $(WAVE_GEN_FLAG) \
 	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) \
 	-CFLAGS "-DWAVE_TRACE=1 $(DIFF_DEFINE) $(MODE_INC_DIRS)" \
+	$(TRACE_CFLAGS) \
 	--LDFLAGS "-lcapstone -lreadline -lSDL2"
 	WAVE_FILE=$(WAVE_FILE) WAVE_START=$(WAVE_START) WAVE_END=$(WAVE_END) WAVE_HALF_PERIOD=$(WAVE_HALF_PERIOD) \
 	$(OBJ_DIR)/Vtop $(ARGS)
@@ -177,13 +188,17 @@ endif
 
 
 fasts:
+	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
 	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_INC) -CFLAGS "$(DIFF_DEFINE)" \
+	$(TRACE_CFLAGS) \
 	--LDFLAGS "-lcapstone -lreadline -lSDL2"
 
 npc-gdb:
+	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
 	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_GDB_INC) -CFLAGS "$(DIFF_DEFINE)" \
+	$(TRACE_CFLAGS) \
 	--LDFLAGS "-lcapstone -lreadline -lSDL2"
 
 static:
@@ -224,7 +239,6 @@ perf: clean_obj
 endif
 
 
-SYN_DST ?= ../yosys-sta1/example3
 
 SYN_SRCS = vsrc/ysyx_26040135.v \
            vsrc/pipeline/_IFU.v \
@@ -245,12 +259,13 @@ ssyn:
 	    cat $$f >> _syn_rtl/ysyx_26040135.v; \
 	    echo "" >> _syn_rtl/ysyx_26040135.v; \
 	done
-	@cp _syn_rtl/ysyx_26040135.v $(SYN_DST)/ysyx_26040135.v
+	@cp _syn_rtl/ysyx_26040135.v ../yosys-sta1/example3/ysyx_26040135.v
 	@cp -f _syn_rtl/ysyx_26040135.v ../yosys-sta1/_iverilog_sim/ysyx_26040135.v
 
 
 # ===================================================================================
 # CI支持:
+
 ci_clean:
 	rm -rf ./build
 

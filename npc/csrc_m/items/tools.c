@@ -126,6 +126,7 @@ void error_handler(){
 void final_check(){
     #if TRACE_ENABLE
         i_ring_buf_logout(&ring);
+        printf("FILL IRING_BUF\n");
     #endif
     if(Status == NPC_QUIT){
         printf("%s", ANSI_FMT("\n[QUIT]\n", ANSI_FG_YELLOW));

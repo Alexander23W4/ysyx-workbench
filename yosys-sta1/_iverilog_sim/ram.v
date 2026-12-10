@@ -55,7 +55,7 @@ module ysyx_26040135_AXI_RAM #(
         rd_word = { mem[(a + 3) & MASK], mem[(a + 2) & MASK], mem[(a + 1) & MASK], mem[a] };
     endfunction
 
-    // ======================= 读通道 =======================
+    // 读通道
     localparam R_IDLE = 1'b0, R_DATA = 1'b1;
     reg        rstate;
     reg [31:0] raddr_q;
@@ -110,7 +110,7 @@ module ysyx_26040135_AXI_RAM #(
     assign bus_rid   = 4'h0;
     assign bus_rresp = 2'h0;
 
-    // ======================= 写通道: AW / W 各自独立 =======================
+    // 写通道
     reg aw_done, w_done;
     reg [31:0] waddr_q, wdata_q;
     reg [3:0]  wstrb_q;
@@ -128,8 +128,6 @@ module ysyx_26040135_AXI_RAM #(
             wstrb_q    <= 4'h0;
         end else begin
             if (bus_awvalid && bus_awready) begin
-                // ⭐ 写也要按字对齐: LSU 已经把数据按 addr[1:0] 移位并给出 wstrb,
-                //    这里若再用未对齐地址写, 会把偏移算两次 -> 字节写到错地方
                 waddr_q <= {bus_awaddr[31:2], 2'b00};   // 只对齐低 2 位, 高位保留(要用来判断 UART)
                 aw_done <= 1'b1;
             end
