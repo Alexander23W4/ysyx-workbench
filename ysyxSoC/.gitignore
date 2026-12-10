@@ -1,10 +1,9 @@
-/mill
 /out
+/build
 *.class
 *.log
 patch/firtool/
 
-  
 
 
 
