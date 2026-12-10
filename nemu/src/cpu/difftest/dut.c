@@ -184,7 +184,7 @@ void difftest_step(vaddr_t pc, vaddr_t npc) {  // dut->pc, dut->dnpc
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);  // 这个其实把 REF 内部的 reg_env(CPU_state) 复制到这里的 ref_r
 
   checkregs(&ref_r, pc);     // 比较 ref_r 和 dut_reg_env
-  // difftest_abort_print(&ref_r);    // If wanna print each circle comparison result
+  difftest_abort_print(&ref_r);    // If wanna print each circle comparison result
 }
 #else
 void init_difftest(char *ref_so_file, long img_size, int port) { }
