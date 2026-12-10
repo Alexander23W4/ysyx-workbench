@@ -37,7 +37,7 @@ SECTIONS {
   . = _pmem_start + _entry_offset;   /* flash: 复位 PC 指的就在这里 */
   .fsbl : {
     _boot_start = .;
-    KEEP(*(fsbl))      /* ⭐ 入口段必须 KEEP, 否则 --gc-sections 会把它当垃圾删掉 */
+    *(fsbl)    
     _boot_end = .;
   } > flash AT> flash
 
