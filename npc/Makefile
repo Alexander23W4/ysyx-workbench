@@ -159,15 +159,26 @@ MODE_VSRC_DIR = ./vsrc
 TOP_MODULE   := difftest_top
 endif
 
+
+ifeq ($(USE_M),1)
+TRACE_CFLAGS = -CFLAGS '-DPC_ITRACE_FILE=\"$(NPC_HOME)/build_rsrc/pc_itrace.txt\"' \
+               -CFLAGS '-DBTRACE_FILE=\"$(NPC_HOME)/build_rsrc/btrace.txt\"' \
+               -CFLAGS '-DI_RING_BUF_LOGFILE=\"$(NPC_HOME)/build_rsrc/i_ring_buf_log.txt\"'
+else
+TRACE_CFLAGS =
+endif
+
 # ------------------------------------------------------------------------------------------------------
 
 ifeq ($(origin AM_SRCS), undefined)
 trace: clean_obj
 	@echo "================================= TRACE (NPC) ====================================="
 	@echo "[TRACE] IMAGE = $(IMAGE)"
+	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) $(WAVE_GEN_FLAG) \
 	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) \
 	-CFLAGS "-DWAVE_TRACE=1 $(DIFF_DEFINE) $(MODE_INC_DIRS)" \
+	$(TRACE_CFLAGS) \
 	--LDFLAGS "-lcapstone -lreadline -lSDL2"
 	WAVE_FILE=$(WAVE_FILE) WAVE_START=$(WAVE_START) WAVE_END=$(WAVE_END) WAVE_HALF_PERIOD=$(WAVE_HALF_PERIOD) \
 	$(OBJ_DIR)/Vtop $(ARGS)
@@ -177,13 +188,17 @@ endif
 
 
 fasts:
+	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
 	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_INC) -CFLAGS "$(DIFF_DEFINE)" \
+	$(TRACE_CFLAGS) \
 	--LDFLAGS "-lcapstone -lreadline -lSDL2"
 
 npc-gdb:
+	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
 	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_GDB_INC) -CFLAGS "$(DIFF_DEFINE)" \
+	$(TRACE_CFLAGS) \
 	--LDFLAGS "-lcapstone -lreadline -lSDL2"
 
 static:
