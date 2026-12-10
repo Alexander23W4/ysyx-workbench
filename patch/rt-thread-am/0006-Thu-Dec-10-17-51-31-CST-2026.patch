@@ -1,0 +1,310 @@
+From 736d5c4ec6e882bfeefa1032d08c47c2c8d8eabf Mon Sep 17 00:00:00 2001
+From: "UB22.04Wang" <2842wang6843w@gmail.com>
+Date: Thu, 10 Dec 2026 17:51:31 +0800
+Subject: [PATCH 6/6] Thu Dec 10 17:51:31 CST 2026
+
+---
+ bsp/abstract-machine/Makefile             |   4 +
+ bsp/abstract-machine/extra.ld             |   1 +
+ bsp/abstract-machine/integrate-am-apps.py |   4 +-
+ bsp/abstract-machine/src/context.c        | 111 ++++++++--------------
+ bsp/abstract-machine/src/init.c           |   1 +
+ bsp/abstract-machine/src/uart.c           |  22 ++++-
+ 6 files changed, 72 insertions(+), 71 deletions(-)
+
+diff --git a/bsp/abstract-machine/Makefile b/bsp/abstract-machine/Makefile
+index b4f11e68e..342313dcb 100644
+--- a/bsp/abstract-machine/Makefile
++++ b/bsp/abstract-machine/Makefile
+@@ -8,16 +8,20 @@ NAME = rtthread
+ SRCS = $(shell find src -name "*.c")
+ CFLAGS += -DHAVE_CCONFIG_H -D__RTTHREAD__
+ CFLAGS += -Wno-nonnull-compare
++
+ # ⭐ extra.ld 里的 .data.extra / .bss.extra 是靠 INSERT 插进去的, 没有写加载区域。
+ #    ysyxSoC 是 "VMA 在 SDRAM / LMA 在 flash" 的方案, 那些段会 LMA 落错地方、
+ #    还会把后续段的 LMA 偏移弄乱; 所以 ysyxsoc 干脆不用 extra 脚本,
+ #    那几条输入段直接写进了 linker-ysyxsoc.ld 的 .data / .bss 里。
+ #    别的 ARCH(没有 MEMORY 区域)继续用 extra.ld。
++
+ ifneq (,$(findstring ysyxsoc,$(ARCH)))
+ # nothing: see linker-ysyxsoc.ld
+ else
+ LDFLAGS += -T extra.ld
+ endif
++
++# 加-的include允许文件缺失
+ -include $(FILE_MK)
+ -include $(AM_APPS_MK)
+ include $(AM_HOME)/Makefile
+diff --git a/bsp/abstract-machine/extra.ld b/bsp/abstract-machine/extra.ld
+index 4eaa29fa9..e06d8424c 100644
+--- a/bsp/abstract-machine/extra.ld
++++ b/bsp/abstract-machine/extra.ld
+@@ -36,6 +36,7 @@ SECTIONS {
+ }
+ INSERT BEFORE .data;    
+ 
++
+ SECTIONS {
+   .bss.extra : {
+     . = ALIGN(8);
+diff --git a/bsp/abstract-machine/integrate-am-apps.py b/bsp/abstract-machine/integrate-am-apps.py
+index 8968df387..45147257f 100644
+--- a/bsp/abstract-machine/integrate-am-apps.py
++++ b/bsp/abstract-machine/integrate-am-apps.py
+@@ -94,7 +94,8 @@ static void am_app_start_wrapper(const char *app_name, void *app_main, int argc,
+   memcpy(am_apps_data.start, am_apps_data_content, am_apps_data.end - am_apps_data.start);
+   memset(am_apps_bss.start, 0, am_apps_bss.end - am_apps_bss.start);
+   heap = am_apps_heap;
+-  void *args[2] = { app_main, (argc >= 2 ? argv[1] : "") };
++  const char *default_args = strcmp(app_name, "microbench") == 0 ? "test" : "";
++  void *args[2] = { app_main, (void *)(argc >= 2 ? argv[1] : default_args) };
+   rt_thread_t tid = rt_thread_create(app_name, am_app_start_thread, args, 0x4000, 0, 20);
+   rt_thread_startup(tid);
+ }
+@@ -111,3 +112,4 @@ for app in app_dir_list:
+     integrate(app)
+ am_app_mk_fp.close()
+ am_app_c_fp.close()
++
+diff --git a/bsp/abstract-machine/src/context.c b/bsp/abstract-machine/src/context.c
+index 880307e6b..114e12536 100644
+--- a/bsp/abstract-machine/src/context.c
++++ b/bsp/abstract-machine/src/context.c
+@@ -7,28 +7,40 @@
+ -> Process switch program for OS (the call back funcion of ecall), push & pull, switch
+ */
+ 
++/*
++对于rtt的切换进程
++可以先设置ev_handler配置如何处理EVENT_YIELD也就是ecall
++然后__am_cte_init()  [调用cte_init]
++再创建几个进程rt_hw_stack_init(), 每个进程都有一个Context*句柄  [调用kcontext]
++然后在不同的进程里面插入 rt_hw_context_switch_to() 和 rt_hw_context_switch() 然后 yield()就ok了
++*/
++
+ #define STACK_SIZE 4096
+ 
+-Context* current;
+ Context* next;
+-bool _store_current_context = false;
++// rt_hw_context_switch(from, to) 里的 from 是指向当前线程 sp 槽的指针。
++// yield 之后要把 trap 保存的现场写回这个槽, 否则调度器还是用旧的 thread->sp 恢复。
++static void **saved_sp_slot = NULL;
+ 
+ // trap.S (__am_asm_trap) ->  __am_irq_handle -> ev_handler
+ static Context* ev_handler(Event e, Context *c) {
+   switch (e.event) {
+     case EVENT_YIELD:    // event is ISA indenpendent
+-    if(_store_current_context){
+-      current = c;
+-      _store_current_context = false;
+-    }
+-      c = next;  // switch to
+-      break;
++      if (saved_sp_slot != NULL) {
++        *saved_sp_slot = c;      // 把当前线程的现场写回它自己的 sp 槽
++        saved_sp_slot = NULL;
++      }
++      return next;               // 切到目标线程的现场
+ 
+     case EVENT_IRQ_TIMER: 
+       break;
+ 
+-    default: printf("Unhandled event ID = %d\n", e.event); assert(0);
+-  }
++    default:
++      rt_kprintf("Unhandled event=%d mcause=0x%08x mepc=0x%08x ra=0x%08x\n",
++                e.event, (unsigned)c->mcause, (unsigned)c->mepc,
++                (unsigned)c->gpr[1]);
++      for (;;) {}
++    }
+   return c;
+ }
+ 
+@@ -37,52 +49,25 @@ void __am_cte_init() {
+ }
+ 
+ 
+-/*
+-The rt_ubase_t type is actually unsigned long (32 bits), and to and from are pointers to context pointer variables (secondary pointers).
+-
+-rt_hw_context_switch_to() is used to switch to the context pointed to by the context pointer variable pointed to by to, 
+-
+-and rt_hw_context_switch() also needs to write the current context pointer to the context pointer variable pointed to by from. 
+ 
+-In order to switch, we can trigger a self-trap through yield(), 
+-and then process to and from after identifying the EVENT_YIELD event in the event processing callback function ev_handler(). 
+ 
+-Similarly, we need to think about how to pass the two parameters to and from to ev_handler(). 
+-*/
+ 
+ void rt_hw_context_switch_to(rt_ubase_t to) {
++  saved_sp_slot = NULL;          // 首次切入, 没有需要保存的旧现场
+   next = *(Context**)to;
+-  printf("yield1\n");
++  // printf("yield1\n");
+   yield();
+ }
+ 
+-/*
+-method for avoid using global variant for current & next process storage
+-void rt_hw_context_switch(rt_ubase_t from, rt_ubase_t to) {
+-    // 1. 定义局部变量 (存储在当前线程 A 的栈上)
+-    struct rt_thread *self = rt_thread_self();
+-    void *old_user_data = self->user_data; // 备份旧数据
+-
+-    // 2. 将 B 的指针存入 PCB (传递切换指令)
+-    self->user_data = (void*)*(Context**)to;
+-
+-    // 3. 触发 trap，进入 CTE，进入 ev_handler
+-    // 此时 CPU 会将当前寄存器压入 A 的栈，并跳转到操作系统
+-    yield(); 
+-
+-    // --- 线程 A 被挂起，一直到它下次被调度回来 ---
+-    // 4. 再次从 yield() 返回 (A 重新获得 CPU)
+-    
+-    // 5. 使用刚才定义的局部变量恢复现场
+-    self->user_data = old_user_data; // 恢复之前的旧数据
+-}
+-*/
+-
++// from 是 &thread->sp, trap 现场要写回这里 
++// 先用saved_sp_slot指针指向from(用户程序存的旧进程的Context**), Context**不会变
++// 但是Context*是会随着每一次系统调用, trap重新在保存之后, 这个地址(栈上)就会变化
++//   (因为进程自己要用栈的, 每次调用栈顶(sp)都会变, trap把Context存到栈顶)
++// 这样event_handler就能够将新保存的Context*给到对应进程的Context**二级指针
+ void rt_hw_context_switch(rt_ubase_t from, rt_ubase_t to) {
+-  current = *(Context**)from;   // from -> sp -> Context, so from/to is actually Context**
+-  _store_current_context = true;
++  saved_sp_slot = (void**)from;  
+   next = *(Context**)to;
+-  printf("yield2\n");
++  // printf("yield2\n");
+   yield();
+ }
+ 
+@@ -90,29 +75,8 @@ void rt_hw_context_switch_interrupt(void *context, rt_ubase_t from, rt_ubase_t t
+   assert(0);
+ }
+ 
+-/*
+-Its function is to create a context with entry tentry and parameter parameter     @@
+-as the bottom of the stack with stack_addr as the bottom, and return the pointer of this context structure.  @@
+-
+-In addition, if the kernel thread corresponding to the context returns from tentry, texit is called,   XX
+-and RT-Thread will ensure that the code will not return from texit.
+-
+-Note:
+-
+-The passed stack_addr may not have any alignment restrictions, so it is best to align it to sizeof(uintptr_t) before using it.  @@
+-
+-CTE's kcontext() requires that it cannot return from the entry point, so a new way is needed to support the texit function. 
+-One way is to construct a wrapper function, let the wrapper function call tentry, and call texit after tentry returns,
+-and then use this wrapper function as the real entry point of kcontext(). 
+-
+-However, this also requires us to pass the three parameters of tentry, parameter and texit to the wrapper function. 
+-How should we solve this parameter-passing problem?
+ 
+-mepc = wrapper function
+-struct Parameters {*tentry, *parameter, *texit}, a0 = &Parameters
+-in wrapper function: *tentry(*parameter); *texit();
+ 
+-*/
+ 
+ // parameter for wrapper function
+ typedef struct {
+@@ -133,7 +97,15 @@ static void wrapper(void *arg) {
+ 
+ void (*wrapper_ptr)(void*) = wrapper;   // create a pointer to wrapper function
+ 
+-// 直接占用栈底的一块地方存 wrapper 函数的参数
++
++
++/*
++这个函数用来开一个新线程, 直接占用栈底的一块地方存 wrapper 函数的参数
++
++这样可以在用户程序中获取当前的栈顶地址
++uintptr_t sp_now;
++asm volatile ("mv %0, sp" : "=r"(sp_now)); 
++*/
+ rt_uint8_t *rt_hw_stack_init(void *tentry, void *parameter, rt_uint8_t *stack_addr, void *texit) {
+   // Align
+   uintptr_t stack_bottom = (uintptr_t)stack_addr;
+@@ -148,10 +120,11 @@ rt_uint8_t *rt_hw_stack_init(void *tentry, void *parameter, rt_uint8_t *stack_ad
+   // Align again
+   stack_bottom  = ((uintptr_t)wagr) - (stack_bottom % sizeof(uintptr_t)); 
+ 
++  // 这里为每个进程额外开辟STACK_SIZE大小的栈
+   Context* context = kcontext((Area) {(void*)(stack_bottom - STACK_SIZE), (void*)stack_bottom}, (void*)wrapper_ptr, (void*)wagr);
+   return (rt_uint8_t*)context;
+ }
+ 
+-// bt    context    stack_bottom   stack_addr
++
+ 
+ 
+diff --git a/bsp/abstract-machine/src/init.c b/bsp/abstract-machine/src/init.c
+index 93e271154..aca357286 100644
+--- a/bsp/abstract-machine/src/init.c
++++ b/bsp/abstract-machine/src/init.c
+@@ -65,3 +65,4 @@ int main() {
+   entry();
+   return 0;
+ }
++
+diff --git a/bsp/abstract-machine/src/uart.c b/bsp/abstract-machine/src/uart.c
+index e4eb86689..91fef7258 100644
+--- a/bsp/abstract-machine/src/uart.c
++++ b/bsp/abstract-machine/src/uart.c
+@@ -11,6 +11,7 @@
+ #include <rtthread.h>
+ #include <am.h>
+ #include <klib.h>
++#include <klib-macros.h>
+ 
+ #define UART_DEFAULT_BAUDRATE 115200
+ 
+@@ -36,11 +37,29 @@ static int _uart_putc(struct rt_serial_device *serial, char c) {
+   return 1;
+ }
+ 
++/*
++  让rtthread完成默认串口操作后, 
++  调用io_read(AM_UART_RX)访问串口的RX (接的是nvboard的RX, 读nvboard终端里输入的内容)
++*/
++
+ static int _uart_getc(struct rt_serial_device *serial) {
+   static const char *p = "help\ndate\nversion\nfree\nps\npwd\nls\nmemtrace\nmemcheck\nutest_list\n";
+-  return (*p != '\0' ? *(p ++) : -1);
++
++  if (*p != '\0') {
++    return (uint8_t)*p++;    // 优先判断p有没有走完
++  }
++
++  if (!io_read(AM_UART_CONFIG).present) {   // p走完之后如果有uart, 则调用一次io_read(AM_UART_RX)
++    return -1;
++  }
++
++  uint8_t ch = (uint8_t)io_read(AM_UART_RX).data;
++  return ch == 0xff ? -1 : ch;
+ }
+ 
++
++
++
+ const struct rt_uart_ops _uart_ops = {
+   _uart_configure,
+   _uart_control,
+@@ -70,6 +89,7 @@ int rt_hw_uart_init(void) {
+       RT_CONSOLE_DEVICE_NAME,
+       RT_DEVICE_FLAG_STREAM | RT_DEVICE_FLAG_RDWR | RT_DEVICE_FLAG_INT_RX,
+       uart);
++
+   return 0;
+ }
+ 
+-- 
+2.34.1
+

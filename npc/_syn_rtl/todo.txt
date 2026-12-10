@@ -51,9 +51,9 @@ make ARCH=riscv32e-ysyxSoC run
 
 Makefile链
 
-klib  +  2个am(trm ioe, cte, linker.ld)
+klib @  +  2个am(trm, ioe, cte, linker.ld)
 
-跑通并熟悉3x debug工具链, 能够熟练使用(trace, gdb, difftest, wave), 清楚怎么用不同的环境和工具交叉定位bug
+跑通并熟悉3x debug工具链, 能够熟练使用(trace, gdb, difftest, wave), 清楚怎么用不同的环境和工具交叉定位bug @
 
 ysyxsoc  nemu和npc的代码  npc-C代码
 
