@@ -1,4 +1,5 @@
 ENTRY(_fsbl)
+# 整个系统启动从_fsbl开始, 设置为ENTRY
 
 /*
 ysyxSoC 专用链接脚本。
