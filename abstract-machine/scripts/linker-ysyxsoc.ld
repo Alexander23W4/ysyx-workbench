@@ -30,7 +30,9 @@ MEMORY {
   sdram : ORIGIN = 0xa0000000, LENGTH = 128M
 }
 
+# Sections, .ld文件的职责之一就是把这些sections组织起来
 SECTIONS {
+
 /* ⭐: FSBL  */
   . = _pmem_start + _entry_offset;   /* flash: 复位 PC 指的就在这里 */
   .fsbl : {
@@ -40,9 +42,9 @@ SECTIONS {
   } > flash AT> flash
 
 
+  . = ORIGIN(sdram);
 
 /* ⭐: SSBL  */
-  . = ORIGIN(sdram);
   .ssbl : {
     _ssbl_start = .;
     *(ssbl)
@@ -61,15 +63,17 @@ SECTIONS {
     . = ALIGN(4); 
   } > sdram AT> flash
 
+  _text_lma   = LOADADDR(.text);
+
+
   .rodata : {
     _rodata_start = .;
     *(.rodata*)
-    *(.srodata*)               /* 把srodata加进来 */
+    *(.srodata*)               
     _rodata_end = .;
     . = ALIGN(4); 
   } > sdram AT> flash
 
-  _text_lma   = LOADADDR(.text);
   _rodata_lma = LOADADDR(.rodata);
 
 
@@ -87,7 +91,8 @@ SECTIONS {
         且起始地址 4 字节对齐, 否则 start.S 里的 lw 搬运会非对齐陷入。 */
 
   .data : {
-    _data_start = .;     
+    _data_start = .;   
+      
     *(.data*)
     *(.sdata*)            
     *(.sdata2*)
@@ -156,13 +161,9 @@ SECTIONS {
   _heap_start = ALIGN(4);
   _heap_end   = ORIGIN(sdram) + LENGTH(sdram);
 
-
-
-
+# 定义_stack_pointer指向栈底, 用来初始化sp
   _stack_pointer = ORIGIN(sram) + LENGTH(sram);
   _stack_top     = ORIGIN(sram);
-  end = _stack_pointer;
-  _end = _stack_pointer;
 
 }
 
