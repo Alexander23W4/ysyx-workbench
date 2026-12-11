@@ -41,70 +41,30 @@ EXE=$(OBJ_DIR)/V$(TOP_MODULE)
 
 PERIP_SRC = -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
 
-
-# ------------------------------------------------------------------------------------------------------
-# Verilator basic setup
-# for WARNING_IGNORE_FLAG : -Wno-xxx
-VERILATOR=verilator
-WAVE_GEN=gtkwave
-CPP_FLAGS=--cc --exe --build
-DEFAULT_FLAGS=-Wall -j --timescale "1ns/1ns" --no-timing --autoflush
-WARNING_IGNORE_FLAG=-Wno-UNUSEDSIGNAL -Wno-DECLFILENAME -Wno-VARHIDDEN -Wno-fatal -Wno-TIMESCALEMOD -Wno-MULTITOP
-STATIC_CHECK_FLAG=--lint-only
-WAVE_GEN_FLAG=--trace
-TOP_FLAG=--top-module
-TOP_PREFIX=--prefix Vtop
-TOP_SEL=$(TOP_FLAG) $(TOP_MODULE)
-
-# Include search paths for verilator (vsrc and perip RTL includes)
-INCLUDE_PATHS=-I./vsrc -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
-
 # ------------------------------------------------------------------------------------------------------
 
+# 需要Makefile传入RTL/仿真环境的参数
 ICACHE_LINE_BYTES ?= 16
 ICACHE_LINE_AMT   ?= 8
+SIM = 1
+DIFF_TEST_ENABLE=0
 
-# 传进verilator
+
 DEFAULT_FLAGS += -DICACHE_LINE_BYTES=$(ICACHE_LINE_BYTES) -DICACHE_LINE_AMT=$(ICACHE_LINE_AMT)
 
-
-SIM = 1
 ifneq ($(SIM),0)
 DEFAULT_FLAGS += -DSIM
 endif
-
-# ------------------------------------------------------------------------------------------------------
-
-DIFF_TEST_ENABLE=0
 
 DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 
 # ------------------------------------------------------------------------------------------------------
 
+USE_M=0
 
 NPC_EXE=$(NPC_HOME)/obj_dir/Vtop
 ARGS=$(IMAGE).bin
-
-# ------------------------------------------------------------------------------------------------------
-# ⭐ 波形(make trace)相关
-
-WAVE_FILE  ?= wave.vcd
-WAVE_START ?= 1664000
-WAVE_END   ?= 1665000
-WAVE_HALF_PERIOD ?= 1
-
-GTKW_FILE  ?= wave.gtkw
-RC_FILE=./trace.rc
-
-IMAGE ?= ../am-kernels/kernels/hello/build/hello-riscv32e-ysyxsoc
-
-# ------------------------------------------------------------------------------------------------------
-
-# Features
-# 选择用多周期cpu还是架构cpu
-USE_M=0
-
-# other args dilivery
+# 其他args, 这里给多周期cpu的verilator环境传-b
 ARGS+=-b
 
 ifeq ($(USE_M),2)
@@ -148,21 +108,22 @@ endif
 
 # ------------------------------------------------------------------------------------------------------
 
-ifeq ($(origin AM_SRCS), undefined)
-trace: clean_obj
-	@echo "================================= TRACE (NPC) ====================================="
-	@echo "[TRACE] IMAGE = $(IMAGE)"
-	@mkdir -p $(NPC_HOME)/build_rsrc
-	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) $(WAVE_GEN_FLAG) \
-	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) \
-	-CFLAGS "-DWAVE_TRACE=1 $(DIFF_DEFINE) $(MODE_INC_DIRS)" \
-	$(TRACE_CFLAGS) \
-	--LDFLAGS "-lcapstone -lreadline -lSDL2"
-	WAVE_FILE=$(WAVE_FILE) WAVE_START=$(WAVE_START) WAVE_END=$(WAVE_END) WAVE_HALF_PERIOD=$(WAVE_HALF_PERIOD) \
-	$(OBJ_DIR)/Vtop $(ARGS)
-	@python3 ./scripts/gtkw_persist.py $(WAVE_FILE) $(GTKW_FILE)
-	$(WAVE_GEN) $(WAVE_FILE) $(GTKW_FILE) $(RC_FILE) -7
-endif
+# Verilator basic setup
+# for WARNING_IGNORE_FLAG : -Wno-xxx
+
+VERILATOR=verilator
+WAVE_GEN=gtkwave
+CPP_FLAGS=--cc --exe --build
+DEFAULT_FLAGS=-Wall -j --timescale "1ns/1ns" --no-timing --autoflush
+WARNING_IGNORE_FLAG=-Wno-UNUSEDSIGNAL -Wno-DECLFILENAME -Wno-VARHIDDEN -Wno-fatal -Wno-TIMESCALEMOD -Wno-MULTITOP
+STATIC_CHECK_FLAG=--lint-only
+WAVE_GEN_FLAG=--trace
+TOP_FLAG=--top-module
+TOP_PREFIX=--prefix Vtop
+TOP_SEL=$(TOP_FLAG) $(TOP_MODULE)
+
+# Include search paths for verilator (vsrc and perip RTL includes)
+INCLUDE_PATHS=-I./vsrc -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
 
 
 fasts:
@@ -192,6 +153,32 @@ clean_npc:
 
 clean_obj:
 	rm -rf $(OBJ_DIR)
+
+
+# debug波形
+WAVE_FILE  ?= wave.vcd
+WAVE_START ?= 1664000
+WAVE_END   ?= 1665000
+WAVE_HALF_PERIOD ?= 1
+
+GTKW_FILE  ?= wave.gtkw
+RC_FILE=./trace.rc
+
+ifeq ($(origin AM_SRCS), undefined)
+trace: clean_obj
+	@echo "================================= TRACE (NPC) ====================================="
+	@echo "[TRACE] IMAGE = $(IMAGE)"
+	@mkdir -p $(NPC_HOME)/build_rsrc
+	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) $(WAVE_GEN_FLAG) \
+	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) \
+	-CFLAGS "-DWAVE_TRACE=1 $(DIFF_DEFINE) $(MODE_INC_DIRS)" \
+	$(TRACE_CFLAGS) \
+	--LDFLAGS "-lcapstone -lreadline -lSDL2"
+	WAVE_FILE=$(WAVE_FILE) WAVE_START=$(WAVE_START) WAVE_END=$(WAVE_END) WAVE_HALF_PERIOD=$(WAVE_HALF_PERIOD) \
+	$(OBJ_DIR)/Vtop $(ARGS)
+	@python3 ./scripts/gtkw_persist.py $(WAVE_FILE) $(GTKW_FILE)
+	$(WAVE_GEN) $(WAVE_FILE) $(GTKW_FILE) $(RC_FILE) -7
+endif
 
 
 # perf, 仅用于多周期cpu

@@ -27,7 +27,7 @@ CFLAGS += -DMAINARGS_MAX_LEN=$(MAINARGS_MAX_LEN) -DMAINARGS_PLACEHOLDER=$(MAINAR
 
 # ========================================================================================================
 
-NVBOARD_ENABLE ?= 1
+NVBOARD_ENABLE ?= 0
 
 # 把 ysyxSoC 接进 NVBoard 的那个仿真工程(顶层 ysyxSoCFull)
 NVBOARD_HOME ?= $(AM_HOME)/../nvboard
@@ -48,9 +48,6 @@ update-npc:
 	$(MAKE) -C $(NPC_HOME) clean_npc 
 	$(MAKE) -C $(NPC_HOME) fasts -B
 	cp $(IMAGE).txt $(NPC_HOME)/build_rsrc/
-ifeq ($(DIFF_TEST_ENABLE),1)
-	$(MAKE) -C $(NEMU_HOME)
-endif
 
 
 
