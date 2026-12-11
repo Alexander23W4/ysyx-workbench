@@ -76,16 +76,14 @@ endif
 # ------------------------------------------------------------------------------------------------------
 
 DIFF_TEST_ENABLE=0
-TRACE_ENABLE=0
+
+DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 
 # ------------------------------------------------------------------------------------------------------
 
 
 NPC_EXE=$(NPC_HOME)/obj_dir/Vtop
 ARGS=$(IMAGE).bin
-
-# make perf 要自己去编 AM 那边的 benchmark, 需要一个交叉编译器前缀
-CROSS_COMPILE ?= riscv64-linux-gnu-
 
 # ------------------------------------------------------------------------------------------------------
 # ⭐ 波形(make trace)相关
@@ -105,11 +103,6 @@ IMAGE ?= ../am-kernels/kernels/hello/build/hello-riscv32e-ysyxsoc
 # Features
 # 选择用多周期cpu还是架构cpu
 USE_M=0
-
-# config macro generation
--include $(NPC_HOME)/scripts/config.mk 
-
-DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 
 # other args dilivery
 ARGS+=-b
@@ -144,6 +137,7 @@ TOP_MODULE   := difftest_top
 endif
 
 
+# branschsim, cachesim, trace的文件都用多周期cpu的verilator环境生成
 ifeq ($(USE_M),1)
 TRACE_CFLAGS = -CFLAGS '-DPC_ITRACE_FILE=\"$(NPC_HOME)/build_rsrc/pc_itrace.txt\"' \
                -CFLAGS '-DBTRACE_FILE=\"$(NPC_HOME)/build_rsrc/btrace.txt\"' \
@@ -201,6 +195,8 @@ clean_obj:
 
 
 # perf, 仅用于多周期cpu
+# make perf 要自己去编 AM 那边的 benchmark, 需要一个交叉编译器前缀
+CROSS_COMPILE ?= riscv64-linux-gnu-
 PERF_BENCH    ?= ../am-kernels/benchmarks/microbench
 PERF_MAINARGS ?= test
 PERF_NAME     ?= $(notdir $(PERF_BENCH))
