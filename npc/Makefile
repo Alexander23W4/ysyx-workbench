@@ -1,10 +1,10 @@
 
 SOC_SRC = ../ysyxSoC/build/ysyxSoCFull.v
 $(SOC_SRC):
-	$(MAKE) -C ../ysyxSoC verilog
+	$(MAKE) -C ../ysyxSoC -B verilog
 
 SOURCES = $(SOC_SRC)
-SOURCES += $(filter-out ./vsrc/dpi-f.sv \$(shell find ./vsrc -type f \( -name "*.v" -o -name "*.sv" \) | sort))
+SOURCES += $(filter-out ./vsrc/dpi-f.sv,$(shell find ./vsrc -type f \( -name "*.v" -o -name "*.sv" \) | sort))
 SOURCES += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
 CPP_SRC = $(shell find ./csrc -type f \( -name "*.c" -o -name "*.cpp" \) -print)
 INC_DIRS   =-I./include -I./include/sub
@@ -14,7 +14,7 @@ GDB_INC_SOURCES=-CFLAGS "-g $(INC_DIRS)"
 
 
 SOURCES_M = $(SOC_SRC)
-SOURCES_M += $(filter-out ./vsrc_m/dpi-f.sv, \$(shell find ./vsrc_m -type f \( -name "*.v" -o -name "*.sv" \) | sort))
+SOURCES_M += $(filter-out ./vsrc_m/dpi-f.sv,$(shell find ./vsrc_m -type f \( -name "*.v" -o -name "*.sv" \) | sort))
 SOURCES_M += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
 CPP_SRC_M = $(shell find ./csrc_m -type f \( -name "*.c" -o -name "*.cpp" \) -print)
 INC_DIRS_M =-I./include_m -I./include_m/sub
@@ -32,6 +32,7 @@ SOURCES_S += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv")
 
 # 注意这里是不带-CFLAGS的-I, 应对的是rtl代码里面的`include, 而带-CFLAGS对应的是c文件的#include头文件
 # 即便SOURCES用find递归搜索../ysyxSoC/perip路径已经包含了下面这些文件, 但是还是要显式包含
+# 由于同样`include的dpi-f.sv是写的完整的相对路径`include "vsrc/dpi-f.sv", 所以不需要-I额外传递
 PERIP_SRC = -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
 
 USE_M=0
@@ -121,19 +122,19 @@ ARGS=$(IMAGE).bin
 ARGS+=-b
 
 
-fasts:
+fasts: $(SOC_SRC)
 	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
 	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_INC) -CFLAGS "$(DIFF_DEFINE)" $(TRACE_CFLAGS) \
 	$(LINK_FLAGS)
 
-npc-gdb:
+npc-gdb: $(SOC_SRC)
 	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
 	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_GDB_INC) -CFLAGS "$(DIFF_DEFINE)" $(TRACE_CFLAGS) \
 	$(LINK_FLAGS)
 
-static:
+static: $(SOC_SRC)
 	$(VERILATOR) $(STATIC_CHECK_FLAG) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) $(INCLUDE_PATHS) \
 		$(filter-out $(MODE_VSRC_DIR)/dpi-f.sv,$(MODE_SOURCES)) 
 
@@ -236,7 +237,7 @@ verilog: ci_clean ssyn
 IVERILOG        ?= iverilog
 VVP             ?= vvp
 
-# iverilog用riscv32e-npc的am环境编译的代码, 这里传入 NPC-SIM, 让cpu从复位到0x80000000
+# iverilog用riscv32e-npc的am环境编译的代码, 全部不集成soc, 所以这里传入 NPC-SIM, 让cpu从复位到0x80000000
 IVERILOG_FLAGS  ?= -g2012 -Wall -DNPC_SIM
 
 TOP             ?= top
