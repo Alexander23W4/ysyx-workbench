@@ -161,7 +161,7 @@ GTKW_FILE  ?= wave.gtkw
 RC_FILE=./trace.rc
 
 ifeq ($(origin AM_SRCS), undefined)
-trace: clean_obj
+trace: clean_obj $(SOC_TOP)
 	@echo "================================= TRACE (NPC) ====================================="
 	@echo "[TRACE] IMAGE = $(IMAGE)"
 	@mkdir -p $(NPC_HOME)/build_rsrc
@@ -238,6 +238,7 @@ IVERILOG        ?= iverilog
 VVP             ?= vvp
 
 # iverilog用riscv32e-npc的am环境编译的代码, 全部不集成soc, 所以这里传入 NPC-SIM, 让cpu从复位到0x80000000
+# 这里也不会传SIM, 所以不会verilator仿真相关的rtl代码(性能计数器等)不会触发
 IVERILOG_FLAGS  ?= -g2012 -Wall -DNPC_SIM
 
 TOP             ?= top
