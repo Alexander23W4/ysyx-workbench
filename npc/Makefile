@@ -96,17 +96,18 @@ DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 
 # Verilator basic setup
 # for WARNING_IGNORE_FLAG : -Wno-xxx
+# --cc	把 Verilog RTL 转换成 C++ 仿真模型。
+# --exe	生成用于构建可执行程序的规则，把生成的模型和你提供的 C++ 源文件一起编译、链接. main.cpp 提供 main()
+# --build	让 Verilator 自动调用 make，实际完成编译和链接
+# --prefix是给生成的 C++ 模型和构建产物命名, 所有的仿真顶层统一命名为Vtop
 
 VERILATOR=verilator
-WAVE_GEN=gtkwave
 CPP_FLAGS=--cc --exe --build
 DEFAULT_FLAGS=-Wall -j --timescale "1ns/1ns" --no-timing --autoflush
+TOP_SEL=--top-module $(TOP_MODULE)
+TOP_PREFIX=--prefix Vtop
 WARNING_IGNORE_FLAG=-Wno-UNUSEDSIGNAL -Wno-DECLFILENAME -Wno-VARHIDDEN -Wno-fatal -Wno-TIMESCALEMOD -Wno-MULTITOP
 STATIC_CHECK_FLAG=--lint-only
-WAVE_GEN_FLAG=--trace
-TOP_FLAG=--top-module
-TOP_PREFIX=--prefix Vtop
-TOP_SEL=$(TOP_FLAG) $(TOP_MODULE)
 
 # Include search paths for verilator (vsrc and perip RTL includes)
 INCLUDE_PATHS=-I./vsrc -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
@@ -149,6 +150,9 @@ clean_obj:
 
 
 # debug波形
+WAVE_GEN_FLAG=--trace
+WAVE_GEN=gtkwave
+
 WAVE_FILE  ?= wave.vcd
 WAVE_START ?= 1664000
 WAVE_END   ?= 1665000
