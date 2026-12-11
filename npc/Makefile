@@ -32,13 +32,6 @@ GDB_INC_SOURCES_S=-CFLAGS "-g $(INC_DIRS)"
 
 
 
-
-TOP_MODULE=$(basename $(notdir $(V_SRC)))
-OBJ_DIR=./obj_dir
-
-EXE=$(OBJ_DIR)/V$(TOP_MODULE)
-
-
 PERIP_SRC = -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
 
 # ------------------------------------------------------------------------------------------------------
@@ -61,11 +54,6 @@ DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 # ------------------------------------------------------------------------------------------------------
 
 USE_M=0
-
-NPC_EXE=$(NPC_HOME)/obj_dir/Vtop
-ARGS=$(IMAGE).bin
-# 其他args, 这里给多周期cpu的verilator环境传-b
-ARGS+=-b
 
 ifeq ($(USE_M),2)
 MODE_VSRC     = $(V_SRC_S) $(SOC_SRC_S)
@@ -124,6 +112,12 @@ TOP_SEL=$(TOP_FLAG) $(TOP_MODULE)
 
 # Include search paths for verilator (vsrc and perip RTL includes)
 INCLUDE_PATHS=-I./vsrc -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
+OBJ_DIR=./obj_dir
+
+NPC_EXE=$(NPC_HOME)/obj_dir/Vtop
+ARGS=$(IMAGE).bin
+# 其他args, 这里给多周期cpu的verilator环境传-b
+ARGS+=-b
 
 
 fasts:
@@ -227,7 +221,7 @@ ssyn:
 	@cp -f _syn_rtl/ysyx_26040135.v ../yosys-sta1/_iverilog_sim/ysyx_26040135.v
 
 
-# ===================================================================================
+# =====================================================================================================
 # CI支持:
 
 ci_clean:
