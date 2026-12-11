@@ -1,8 +1,10 @@
 
-V_SRC   = ./vsrc/difftest_top.v
 SOC_SRC = ../ysyxSoC/build/ysyxSoCFull.v
-SOURCES = $(filter-out ./vsrc/dpi-f.sv ./vsrc/difftest_top.v, \
-            $(shell find ./vsrc -type f \( -name "*.v" -o -name "*.sv" \) | sort))
+$(SOC_SRC):
+	$(MAKE) -C ../ysyxSoC verilog
+
+SOURCES = $(SOC_SRC)
+SOURCES += $(filter-out ./vsrc/dpi-f.sv \$(shell find ./vsrc -type f \( -name "*.v" -o -name "*.sv" \) | sort))
 SOURCES += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
 CPP_SRC = $(shell find ./csrc -type f \( -name "*.c" -o -name "*.cpp" \) -print)
 INC_DIRS   =-I./include -I./include/sub
@@ -11,9 +13,8 @@ GDB_INC_SOURCES=-CFLAGS "-g $(INC_DIRS)"
 
 
 
-V_SRC_M = $(SOC_SRC)
-SOURCES_M = $(filter-out ./vsrc_m/dpi-f.sv, \
-              $(shell find ./vsrc_m -type f \( -name "*.v" -o -name "*.sv" \) | sort))
+SOURCES_M = $(SOC_SRC)
+SOURCES_M += $(filter-out ./vsrc_m/dpi-f.sv, \$(shell find ./vsrc_m -type f \( -name "*.v" -o -name "*.sv" \) | sort))
 SOURCES_M += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
 CPP_SRC_M = $(shell find ./csrc_m -type f \( -name "*.c" -o -name "*.cpp" \) -print)
 INC_DIRS_M =-I./include_m -I./include_m/sub
@@ -22,9 +23,9 @@ GDB_INC_SOURCES_M=-CFLAGS "-g $(INC_DIRS_M)"
 
 
 
-V_SRC_S   = ./vsrc/difftest_top.v
-SOC_SRC_S = ../ysyxSoC/build/ysyxSoCFull.v
-SOURCES_S = ./_syn_rtl/ysyx_26040135.v
+SOURCES_S = $(SOC_SRC)
+SOURCES_S += ./_syn_rtl/ysyx_26040135.v
+SOURCES_S += ./vsrc/difftest_top.v
 SOURCES_S += $(shell find ./vsrc/ref -type f \( -name "*.v" -o -name "*.sv" \) | sort)
 SOURCES_S += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv")
 INC_SOURCES_S=-CFLAGS "$(INC_DIRS)"
@@ -37,7 +38,6 @@ PERIP_SRC = -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
 USE_M=0
 
 ifeq ($(USE_M),2)
-MODE_VSRC     = $(V_SRC_S) $(SOC_SRC_S)
 MODE_SOURCES  = $(SOURCES_S)
 MODE_CPP_SRC  = $(CPP_SRC)
 MODE_INC      = $(INC_SOURCES_S)
@@ -46,7 +46,6 @@ MODE_GDB_INC  = $(GDB_INC_SOURCES_S)
 MODE_VSRC_DIR = ./_syn_rtl
 TOP_MODULE   := difftest_top
 else ifeq ($(USE_M),1)
-MODE_VSRC     = $(V_SRC_M)
 MODE_SOURCES  = $(SOURCES_M)
 MODE_CPP_SRC  = $(CPP_SRC_M)
 MODE_INC      = $(INC_SOURCES_M)
@@ -55,7 +54,6 @@ MODE_GDB_INC  = $(GDB_INC_SOURCES_M)
 MODE_VSRC_DIR = ./vsrc_m
 TOP_MODULE   := ysyxSoCFull
 else
-MODE_VSRC     = $(V_SRC) $(SOC_SRC)
 MODE_SOURCES  = $(SOURCES)
 MODE_CPP_SRC  = $(CPP_SRC)
 MODE_INC      = $(INC_SOURCES)
@@ -94,7 +92,7 @@ DIFF_TEST_ENABLE=0
 # --top-module 的作用是把这个选择显式写下来，尤其是输入里有多个候选顶层时
 # --no-timing	关闭 Verilog 的延迟调度支持，比如 #5 这样的延迟
 # --autoflush	RTL 每次执行 $display 或 $fdisplay 后立即刷新输出缓冲
-# --prefix是给生成的 C++ 模型和构建产物命名, 所有的仿真顶层统一命名为Vtop
+# --prefix是给生成的 C++ 模型和构建产物命名, 所有的仿真使用的C++模型类统一命名为Vtop
 
 VERILATOR=verilator
 CPP_FLAGS=--cc --exe --build
@@ -125,22 +123,21 @@ ARGS+=-b
 fasts:
 	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
-	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_INC) -CFLAGS "$(DIFF_DEFINE)" \
+	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_INC) -CFLAGS "$(DIFF_DEFINE)" \
 	$(TRACE_CFLAGS) \
 	--LDFLAGS "-lcapstone -lreadline -lSDL2"
 
 npc-gdb:
 	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
-	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_GDB_INC) -CFLAGS "$(DIFF_DEFINE)" \
+	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_GDB_INC) -CFLAGS "$(DIFF_DEFINE)" \
 	$(TRACE_CFLAGS) \
 	--LDFLAGS "-lcapstone -lreadline -lSDL2"
 
 static:
 	$(VERILATOR) $(STATIC_CHECK_FLAG) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) \
 		$(INCLUDE_PATHS) \
-		$(filter-out $(MODE_VSRC_DIR)/dpi-f.sv,$(MODE_SOURCES)) \
-		$(MODE_VSRC)
+		$(filter-out $(MODE_VSRC_DIR)/dpi-f.sv,$(MODE_SOURCES)) 
 
 
 clean_npc:
@@ -170,7 +167,7 @@ trace: clean_obj
 	@echo "[TRACE] IMAGE = $(IMAGE)"
 	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) $(WAVE_GEN_FLAG) \
-	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) \
+	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) \
 	-CFLAGS "-DWAVE_TRACE=1 $(DIFF_DEFINE) $(MODE_INC_DIRS)" \
 	$(TRACE_CFLAGS) \
 	--LDFLAGS "-lcapstone -lreadline -lSDL2"
