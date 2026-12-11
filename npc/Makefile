@@ -1,39 +1,36 @@
 
-# pipeline处理器为了兼容difftest, 固定设置difftest_top.v为顶层
-
 V_SRC   = ./vsrc/difftest_top.v
 SOC_SRC = ../ysyxSoC/build/ysyxSoCFull.v
-
-V_SRC_M = $(SOC_SRC)
-
 SOURCES = $(filter-out ./vsrc/dpi-f.sv ./vsrc/difftest_top.v, \
             $(shell find ./vsrc -type f \( -name "*.v" -o -name "*.sv" \) | sort))
+SOURCES += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
+CPP_SRC = $(shell find ./csrc -type f \( -name "*.c" -o -name "*.cpp" \) -print)
+INC_DIRS   =-I./include -I./include/sub
+INC_SOURCES=-CFLAGS "$(INC_DIRS)"
+GDB_INC_SOURCES=-CFLAGS "-g $(INC_DIRS)"
 
+
+
+V_SRC_M = $(SOC_SRC)
 SOURCES_M = $(filter-out ./vsrc_m/dpi-f.sv, \
               $(shell find ./vsrc_m -type f \( -name "*.v" -o -name "*.sv" \) | sort))
+SOURCES_M += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
+CPP_SRC_M = $(shell find ./csrc_m -type f \( -name "*.c" -o -name "*.cpp" \) -print)
+INC_DIRS_M =-I./include_m -I./include_m/sub
+INC_SOURCES_M=-CFLAGS "$(INC_DIRS_M)"
+GDB_INC_SOURCES_M=-CFLAGS "-g $(INC_DIRS_M)"
 
-# ------------------------------------------------------------------------------------------------------
+
 
 V_SRC_S   = ./vsrc/difftest_top.v
 SOC_SRC_S = ../ysyxSoC/build/ysyxSoCFull.v
-V_SRC_M_S = $(SOC_SRC_S)
-
 SOURCES_S = ./_syn_rtl/ysyx_26040135.v
-# difftest 参考模型(ref_top 等)与 TB 共用
 SOURCES_S += $(shell find ./vsrc/ref -type f \( -name "*.v" -o -name "*.sv" \) | sort)
 SOURCES_S += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv")
-ALL_SOURCES_S := $(SOURCES_S)
+INC_SOURCES_S=-CFLAGS "$(INC_DIRS)"
+GDB_INC_SOURCES_S=-CFLAGS "-g $(INC_DIRS)"
 
 
-SOURCES += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
-SOURCES_M += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
-
-ALL_SOURCES := $(shell find ./vsrc -type f \( -name "*.sv" -o -name "*.v" \) -print)
-
-
-# 这里是用find递归搜索 ./csrc 下面所有的.c和.cpp文件
-CPP_SRC = $(shell find ./csrc -type f \( -name "*.c" -o -name "*.cpp" \) -print)
-CPP_SRC_M = $(shell find ./csrc_m -type f \( -name "*.c" -o -name "*.cpp" \) -print)
 
 
 TOP_MODULE=$(basename $(notdir $(V_SRC)))
@@ -41,19 +38,6 @@ OBJ_DIR=./obj_dir
 
 EXE=$(OBJ_DIR)/V$(TOP_MODULE)
 
-
-# 需要的头文件路径写在这里
-# 注意: -CFLAGS 的内容不能再拼进另一个 -CFLAGS 里(会变成 g++ 的非法参数),
-#       所以把"头文件目录"和"-CFLAGS"分开, trace 目标只拼目录
-INC_DIRS   =-I./include -I./include/sub
-INC_DIRS_M =-I./include_m -I./include_m/sub
-
-INC_SOURCES=-CFLAGS "$(INC_DIRS)"
-GDB_INC_SOURCES=-CFLAGS "-g $(INC_DIRS)"
-INC_SOURCES_M=-CFLAGS "$(INC_DIRS_M)"
-GDB_INC_SOURCES_M=-CFLAGS "-g $(INC_DIRS_M)"
-INC_SOURCES_S=-CFLAGS "$(INC_DIRS)"
-GDB_INC_SOURCES_S=-CFLAGS "-g $(INC_DIRS)"
 
 PERIP_SRC = -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
 
@@ -206,9 +190,6 @@ static:
 		$(INCLUDE_PATHS) \
 		$(filter-out $(MODE_VSRC_DIR)/dpi-f.sv,$(MODE_SOURCES)) \
 		$(MODE_VSRC)
-
-lintall:
-	@$(VERILATOR) $(STATIC_CHECK_FLAG) $(ALL_SOURCES) -Wno-MULTITOP
 
 
 clean_npc:
