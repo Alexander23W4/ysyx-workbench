@@ -91,7 +91,8 @@ DIFF_TEST_ENABLE=0
 # --top-module 的作用是把这个选择显式写下来，尤其是输入里有多个候选顶层时
 # --no-timing	关闭 Verilog 的延迟调度支持，比如 #5 这样的延迟
 # --autoflush	RTL 每次执行 $display 或 $fdisplay 后立即刷新输出缓冲
-# --prefix是给生成的 C++ 模型和构建产物命名, 所有的仿真使用的C++模型类统一命名为Vtop
+# --prefix 是给rtl生成的 C++ 模型命名, 所有的仿真使用的C++模型类统一命名为Vtop
+# --LDFLAGS 这里让链接器链接verilator仿真环境里面用到的系统仓库, Capstone, Readline
 
 VERILATOR=verilator
 CPP_FLAGS=--cc --exe --build
@@ -99,6 +100,7 @@ DEFAULT_FLAGS=-Wall -j --timescale "1ns/1ns" --no-timing --autoflush
 TOP_SEL=--top-module $(TOP_MODULE)
 TOP_PREFIX=--prefix Vtop
 WARNING_IGNORE_FLAG=-Wno-UNUSEDSIGNAL -Wno-DECLFILENAME -Wno-VARHIDDEN -Wno-fatal -Wno-TIMESCALEMOD -Wno-MULTITOP
+LINK_FLAGS=--LDFLAGS "-lcapstone -lreadline"
 STATIC_CHECK_FLAG=--lint-only
 
 # Include search paths for verilator (vsrc and perip RTL includes)
@@ -122,20 +124,17 @@ ARGS+=-b
 fasts:
 	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
-	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_INC) -CFLAGS "$(DIFF_DEFINE)" \
-	$(TRACE_CFLAGS) \
-	--LDFLAGS "-lcapstone -lreadline -lSDL2"
+	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_INC) -CFLAGS "$(DIFF_DEFINE)" $(TRACE_CFLAGS) \
+	$(LINK_FLAGS)
 
 npc-gdb:
 	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
-	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_GDB_INC) -CFLAGS "$(DIFF_DEFINE)" \
-	$(TRACE_CFLAGS) \
-	--LDFLAGS "-lcapstone -lreadline -lSDL2"
+	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_GDB_INC) -CFLAGS "$(DIFF_DEFINE)" $(TRACE_CFLAGS) \
+	$(LINK_FLAGS)
 
 static:
-	$(VERILATOR) $(STATIC_CHECK_FLAG) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) \
-		$(INCLUDE_PATHS) \
+	$(VERILATOR) $(STATIC_CHECK_FLAG) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) $(INCLUDE_PATHS) \
 		$(filter-out $(MODE_VSRC_DIR)/dpi-f.sv,$(MODE_SOURCES)) 
 
 
