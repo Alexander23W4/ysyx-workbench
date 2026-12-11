@@ -34,25 +34,6 @@ GDB_INC_SOURCES_S=-CFLAGS "-g $(INC_DIRS)"
 
 PERIP_SRC = -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
 
-# ------------------------------------------------------------------------------------------------------
-
-# 需要Makefile传入RTL/仿真环境的参数
-ICACHE_LINE_BYTES ?= 16
-ICACHE_LINE_AMT   ?= 8
-SIM = 1
-DIFF_TEST_ENABLE=0
-
-
-DEFAULT_FLAGS += -DICACHE_LINE_BYTES=$(ICACHE_LINE_BYTES) -DICACHE_LINE_AMT=$(ICACHE_LINE_AMT)
-
-ifneq ($(SIM),0)
-DEFAULT_FLAGS += -DSIM
-endif
-
-DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
-
-# ------------------------------------------------------------------------------------------------------
-
 USE_M=0
 
 ifeq ($(USE_M),2)
@@ -93,6 +74,23 @@ TRACE_CFLAGS = -CFLAGS '-DPC_ITRACE_FILE=\"$(NPC_HOME)/build_rsrc/pc_itrace.txt\
 else
 TRACE_CFLAGS =
 endif
+
+# ------------------------------------------------------------------------------------------------------
+
+# 需要Makefile传入RTL/仿真环境的参数
+ICACHE_LINE_BYTES ?= 16
+ICACHE_LINE_AMT   ?= 8
+SIM = 1
+DIFF_TEST_ENABLE=0
+
+
+DEFAULT_FLAGS += -DICACHE_LINE_BYTES=$(ICACHE_LINE_BYTES) -DICACHE_LINE_AMT=$(ICACHE_LINE_AMT)
+
+ifneq ($(SIM),0)
+DEFAULT_FLAGS += -DSIM
+endif
+
+DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 
 # ------------------------------------------------------------------------------------------------------
 
@@ -149,6 +147,7 @@ clean_obj:
 	rm -rf $(OBJ_DIR)
 
 
+
 # debug波形
 WAVE_FILE  ?= wave.vcd
 WAVE_START ?= 1664000
@@ -197,7 +196,7 @@ perf: clean_obj
 endif
 
 
-
+# 整合cpu, 并且同步到几个地方.  供综合, iverilog仿真和CI测试使用
 SYN_SRCS = vsrc/ysyx_26040135.v \
            vsrc/pipeline/_IFU.v \
            vsrc/pipeline/_IDU.v \
