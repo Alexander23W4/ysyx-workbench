@@ -45,7 +45,11 @@ $(SRC_AUTO_BIND): $(NXDC_FILES)
 
 
 # ---- RTL: ysyxSoCFull(顶层) + NPC CPU + ysyxSoC 的各个外设 ----
-VSRCS  = $(YSYXSOC)/build/ysyxSoCFull.v
+SOC_TOP=$(YSYXSOC)/build/ysyxSoCFull.v
+$(SOC_TOP):
+	$(MAKE) -C $(YSYXSOC) -B verilog
+
+VSRCS  = $(SOC_TOP)
 VSRCS += $(NPC)/build/ysyx_26040135.v
 VSRCS += $(shell find $(YSYXSOC)/perip -type f \( -name "*.v" -o -name "*.sv" \))
 
@@ -64,13 +68,14 @@ INCFLAGS = $(addprefix -I, $(INC_PATH)) \
            -I$(NPC) \
            -I$(YSYXSOC)/perip/uart16550/rtl \
            -I$(YSYXSOC)/perip/spi/rtl
+
 CXXFLAGS += $(INCFLAGS) -DTOP_NAME="\"V$(TOPNAME)\""
 
 # 因为要用npc/build的整合版本cpu, 所以要重新跑 npc 的 make verilog 构建
 syn_npc:
 	$(MAKE) -C $(NPC) verilog
 
-$(BIN): syn_npc $(VSRCS) $(CSRCS) $(NVBOARD_ARCHIVE)
+$(BIN): syn_npc $(VSRCS) $(CSRCS) $(NVBOARD_ARCHIVE) $(SOC_TOP)
 	@rm -rf $(OBJ_DIR)
 	$(VERILATOR) $(VERILATOR_CFLAGS) \
 		--top-module $(TOPNAME) \
@@ -82,11 +87,6 @@ $(BIN): syn_npc $(VSRCS) $(CSRCS) $(NVBOARD_ARCHIVE)
 all: default
 
 run: $(BIN)
-	@test -f "$(IMAGE)" || { \
-		echo "找不到程序镜像: $(IMAGE)"; \
-		echo "先构建一个, 例如:"; \
-		echo "  cd $(ROOT)/am-kernels/tests/am-tests && make ARCH=riscv32e-ysyxsoc mainargs=k insert-arg"; \
-		exit 1; }
 	$^ $(IMAGE)
 
 clean:

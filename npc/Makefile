@@ -1,146 +1,51 @@
 
-# pipeline处理器为了兼容difftest, 固定设置difftest_top.v为顶层
+SOC_TOP = ../ysyxSoC/build/ysyxSoCFull.v
+$(SOC_TOP):
+	$(MAKE) -C ../ysyxSoC -B verilog
 
-V_SRC   = ./vsrc/difftest_top.v
-SOC_SRC = ../ysyxSoC/build/ysyxSoCFull.v
-
-V_SRC_M = $(SOC_SRC)
-
-SOURCES = $(filter-out ./vsrc/dpi-f.sv ./vsrc/difftest_top.v, \
-            $(shell find ./vsrc -type f \( -name "*.v" -o -name "*.sv" \) | sort))
-
-SOURCES_M = $(filter-out ./vsrc_m/dpi-f.sv, \
-              $(shell find ./vsrc_m -type f \( -name "*.v" -o -name "*.sv" \) | sort))
-
-# ------------------------------------------------------------------------------------------------------
-
-V_SRC_S   = ./vsrc/difftest_top.v
-SOC_SRC_S = ../ysyxSoC/build/ysyxSoCFull.v
-V_SRC_M_S = $(SOC_SRC_S)
-
-SOURCES_S = ./_syn_rtl/ysyx_26040135.v
-# difftest 参考模型(ref_top 等)与 TB 共用
-SOURCES_S += $(shell find ./vsrc/ref -type f \( -name "*.v" -o -name "*.sv" \) | sort)
-SOURCES_S += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv")
-ALL_SOURCES_S := $(SOURCES_S)
-
-
+SOURCES = $(SOC_TOP)
+SOURCES += $(filter-out ./vsrc/dpi-f.sv,$(shell find ./vsrc -type f \( -name "*.v" -o -name "*.sv" \) | sort))
 SOURCES += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
-SOURCES_M += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
-
-ALL_SOURCES := $(shell find ./vsrc -type f \( -name "*.sv" -o -name "*.v" \) -print)
-
-
-# 这里是用find递归搜索 ./csrc 下面所有的.c和.cpp文件
 CPP_SRC = $(shell find ./csrc -type f \( -name "*.c" -o -name "*.cpp" \) -print)
-CPP_SRC_M = $(shell find ./csrc_m -type f \( -name "*.c" -o -name "*.cpp" \) -print)
-
-
-TOP_MODULE=$(basename $(notdir $(V_SRC)))
-OBJ_DIR=./obj_dir
-
-EXE=$(OBJ_DIR)/V$(TOP_MODULE)
-
-
-# 需要的头文件路径写在这里
-# 注意: -CFLAGS 的内容不能再拼进另一个 -CFLAGS 里(会变成 g++ 的非法参数),
-#       所以把"头文件目录"和"-CFLAGS"分开, trace 目标只拼目录
 INC_DIRS   =-I./include -I./include/sub
-INC_DIRS_M =-I./include_m -I./include_m/sub
-
 INC_SOURCES=-CFLAGS "$(INC_DIRS)"
 GDB_INC_SOURCES=-CFLAGS "-g $(INC_DIRS)"
+
+
+
+SOURCES_M = $(SOC_TOP)
+SOURCES_M += $(filter-out ./vsrc_m/dpi-f.sv,$(shell find ./vsrc_m -type f \( -name "*.v" -o -name "*.sv" \) | sort))
+SOURCES_M += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
+CPP_SRC_M = $(shell find ./csrc_m -type f \( -name "*.c" -o -name "*.cpp" \) -print)
+INC_DIRS_M =-I./include_m -I./include_m/sub
 INC_SOURCES_M=-CFLAGS "$(INC_DIRS_M)"
 GDB_INC_SOURCES_M=-CFLAGS "-g $(INC_DIRS_M)"
-INC_SOURCES_S=-CFLAGS "$(INC_DIRS)"
-GDB_INC_SOURCES_S=-CFLAGS "-g $(INC_DIRS)"
 
+
+
+SOURCES_S = $(SOC_TOP)
+SOURCES_S += ./_syn_rtl/ysyx_26040135.v
+SOURCES_S += ./vsrc/difftest_top.v
+SOURCES_S += $(shell find ./vsrc/ref -type f \( -name "*.v" -o -name "*.sv" \) | sort)
+SOURCES_S += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv")
+
+
+# 注意这里是不带-CFLAGS的-I, 应对的是rtl代码里面的`include, 而带-CFLAGS对应的是c文件的#include头文件
+# 即便SOURCES用find递归搜索../ysyxSoC/perip路径已经包含了下面这些文件, 但是还是要显式包含
+# 由于同样`include的dpi-f.sv是写的完整的相对路径`include "vsrc/dpi-f.sv", 所以不需要-I额外传递
 PERIP_SRC = -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
 
-
-# ------------------------------------------------------------------------------------------------------
-# Verilator basic setup
-# for WARNING_IGNORE_FLAG : -Wno-xxx
-VERILATOR=verilator
-WAVE_GEN=gtkwave
-CPP_FLAGS=--cc --exe --build
-DEFAULT_FLAGS=-Wall -j --timescale "1ns/1ns" --no-timing --autoflush
-WARNING_IGNORE_FLAG=-Wno-UNUSEDSIGNAL -Wno-DECLFILENAME -Wno-VARHIDDEN -Wno-fatal -Wno-TIMESCALEMOD -Wno-MULTITOP
-STATIC_CHECK_FLAG=--lint-only
-WAVE_GEN_FLAG=--trace
-TOP_FLAG=--top-module
-TOP_PREFIX=--prefix Vtop
-TOP_SEL=$(TOP_FLAG) $(TOP_MODULE)
-
-# Include search paths for verilator (vsrc and perip RTL includes)
-INCLUDE_PATHS=-I./vsrc -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
-
-# ------------------------------------------------------------------------------------------------------
-
-ICACHE_LINE_BYTES ?= 16
-ICACHE_LINE_AMT   ?= 8
-
-# 传进verilator
-DEFAULT_FLAGS += -DICACHE_LINE_BYTES=$(ICACHE_LINE_BYTES) -DICACHE_LINE_AMT=$(ICACHE_LINE_AMT)
-
-
-SIM = 1
-ifneq ($(SIM),0)
-DEFAULT_FLAGS += -DSIM
-endif
-
-# ------------------------------------------------------------------------------------------------------
-
-DIFF_TEST_ENABLE=0
-TRACE_ENABLE=0
-
-# ------------------------------------------------------------------------------------------------------
-
-
-NPC_EXE=$(NPC_HOME)/obj_dir/Vtop
-ARGS=$(IMAGE).bin
-
-# make perf 要自己去编 AM 那边的 benchmark, 需要一个交叉编译器前缀
-CROSS_COMPILE ?= riscv64-linux-gnu-
-
-# ------------------------------------------------------------------------------------------------------
-# ⭐ 波形(make trace)相关
-
-WAVE_FILE  ?= wave.vcd
-WAVE_START ?= 1664000
-WAVE_END   ?= 1665000
-WAVE_HALF_PERIOD ?= 1
-
-GTKW_FILE  ?= wave.gtkw
-RC_FILE=./trace.rc
-
-IMAGE ?= ../am-kernels/kernels/hello/build/hello-riscv32e-ysyxsoc
-
-# ------------------------------------------------------------------------------------------------------
-
-# Features
-# 选择用多周期cpu还是架构cpu
-USE_M=1
-
-# config macro generation
--include $(NPC_HOME)/scripts/config.mk 
-
-DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
-
-# other args dilivery
-ARGS+=-b
+USE_M=0
 
 ifeq ($(USE_M),2)
-MODE_VSRC     = $(V_SRC_S) $(SOC_SRC_S)
 MODE_SOURCES  = $(SOURCES_S)
 MODE_CPP_SRC  = $(CPP_SRC)
-MODE_INC      = $(INC_SOURCES_S)
+MODE_INC      = $(INC_SOURCES)
 MODE_INC_DIRS = $(INC_DIRS)
-MODE_GDB_INC  = $(GDB_INC_SOURCES_S)
+MODE_GDB_INC  = $(GDB_INC_SOURCES)
 MODE_VSRC_DIR = ./_syn_rtl
 TOP_MODULE   := difftest_top
 else ifeq ($(USE_M),1)
-MODE_VSRC     = $(V_SRC_M)
 MODE_SOURCES  = $(SOURCES_M)
 MODE_CPP_SRC  = $(CPP_SRC_M)
 MODE_INC      = $(INC_SOURCES_M)
@@ -149,7 +54,6 @@ MODE_GDB_INC  = $(GDB_INC_SOURCES_M)
 MODE_VSRC_DIR = ./vsrc_m
 TOP_MODULE   := ysyxSoCFull
 else
-MODE_VSRC     = $(V_SRC) $(SOC_SRC)
 MODE_SOURCES  = $(SOURCES)
 MODE_CPP_SRC  = $(CPP_SRC)
 MODE_INC      = $(INC_SOURCES)
@@ -160,6 +64,7 @@ TOP_MODULE   := difftest_top
 endif
 
 
+# branschsim, cachesim, trace的文件都用多周期cpu的verilator环境生成
 ifeq ($(USE_M),1)
 TRACE_CFLAGS = -CFLAGS '-DPC_ITRACE_FILE=\"$(NPC_HOME)/build_rsrc/pc_itrace.txt\"' \
                -CFLAGS '-DBTRACE_FILE=\"$(NPC_HOME)/build_rsrc/btrace.txt\"' \
@@ -170,45 +75,68 @@ endif
 
 # ------------------------------------------------------------------------------------------------------
 
-ifeq ($(origin AM_SRCS), undefined)
-trace: clean_obj
-	@echo "================================= TRACE (NPC) ====================================="
-	@echo "[TRACE] IMAGE = $(IMAGE)"
-	@mkdir -p $(NPC_HOME)/build_rsrc
-	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) $(WAVE_GEN_FLAG) \
-	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) \
-	-CFLAGS "-DWAVE_TRACE=1 $(DIFF_DEFINE) $(MODE_INC_DIRS)" \
-	$(TRACE_CFLAGS) \
-	--LDFLAGS "-lcapstone -lreadline -lSDL2"
-	WAVE_FILE=$(WAVE_FILE) WAVE_START=$(WAVE_START) WAVE_END=$(WAVE_END) WAVE_HALF_PERIOD=$(WAVE_HALF_PERIOD) \
-	$(OBJ_DIR)/Vtop $(ARGS)
-	@python3 ./scripts/gtkw_persist.py $(WAVE_FILE) $(GTKW_FILE)
-	$(WAVE_GEN) $(WAVE_FILE) $(GTKW_FILE) $(RC_FILE) -7
+# 需要Makefile传入RTL/仿真环境的参数
+ICACHE_LINE_BYTES ?= 16
+ICACHE_LINE_AMT   ?= 8
+SIM = 1
+DIFF_TEST_ENABLE=0
+
+# ------------------------------------------------------------------------------------------------------
+
+# Verilator basic setup
+# for WARNING_IGNORE_FLAG : -Wno-xxx
+# --cc	把 Verilog RTL 转换成 C++ 仿真模型。
+# --exe	生成用于构建可执行程序的规则，把生成的模型和你提供的 C++ 源文件一起编译、链接. main.cpp 提供 main()
+# --build	让 Verilator 自动调用 make，实际完成编译和链接
+# Verilator 需要确定从哪个 RTL 模块开始搭建仿真模型. 如果输入里只有一个没被其他模块实例化的模块，它可以自动把那个模块当顶层
+# --top-module 的作用是把这个选择显式写下来，尤其是输入里有多个候选顶层时
+# --no-timing	关闭 Verilog 的延迟调度支持，比如 #5 这样的延迟
+# --autoflush	RTL 每次执行 $display 或 $fdisplay 后立即刷新输出缓冲
+# --prefix 是给rtl生成的 C++ 模型命名, 所有的仿真使用的C++模型类统一命名为Vtop
+# --LDFLAGS 这里让链接器链接verilator仿真环境里面用到的系统仓库, Capstone, Readline
+
+VERILATOR=verilator
+CPP_FLAGS=--cc --exe --build
+DEFAULT_FLAGS=-Wall -j --timescale "1ns/1ns" --no-timing --autoflush
+TOP_SEL=--top-module $(TOP_MODULE)
+TOP_PREFIX=--prefix Vtop
+WARNING_IGNORE_FLAG=-Wno-UNUSEDSIGNAL -Wno-DECLFILENAME -Wno-VARHIDDEN -Wno-fatal -Wno-TIMESCALEMOD -Wno-MULTITOP
+LINK_FLAGS=--LDFLAGS "-lcapstone -lreadline"
+STATIC_CHECK_FLAG=--lint-only
+
+# Include search paths for verilator (vsrc and perip RTL includes)
+INCLUDE_PATHS=-I./vsrc -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
+OBJ_DIR=./obj_dir
+
+DEFAULT_FLAGS += -DICACHE_LINE_BYTES=$(ICACHE_LINE_BYTES) -DICACHE_LINE_AMT=$(ICACHE_LINE_AMT)
+
+ifneq ($(SIM),0)
+DEFAULT_FLAGS += -DSIM
 endif
 
+DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 
-fasts:
+NPC_EXE=$(NPC_HOME)/obj_dir/Vtop
+ARGS=$(IMAGE).bin
+# 其他args, 这里给多周期cpu的verilator环境传-b
+ARGS+=-b
+
+
+fasts: $(SOC_TOP)
 	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
-	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_INC) -CFLAGS "$(DIFF_DEFINE)" \
-	$(TRACE_CFLAGS) \
-	--LDFLAGS "-lcapstone -lreadline -lSDL2"
+	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_INC) -CFLAGS "$(DIFF_DEFINE)" $(TRACE_CFLAGS) \
+	$(LINK_FLAGS)
 
-npc-gdb:
+npc-gdb: $(SOC_TOP)
 	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
-	$(PERIP_SRC) $(MODE_VSRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_GDB_INC) -CFLAGS "$(DIFF_DEFINE)" \
-	$(TRACE_CFLAGS) \
-	--LDFLAGS "-lcapstone -lreadline -lSDL2"
+	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_GDB_INC) -CFLAGS "$(DIFF_DEFINE)" $(TRACE_CFLAGS) \
+	$(LINK_FLAGS)
 
-static:
-	$(VERILATOR) $(STATIC_CHECK_FLAG) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) \
-		$(INCLUDE_PATHS) \
-		$(filter-out $(MODE_VSRC_DIR)/dpi-f.sv,$(MODE_SOURCES)) \
-		$(MODE_VSRC)
-
-lintall:
-	@$(VERILATOR) $(STATIC_CHECK_FLAG) $(ALL_SOURCES) -Wno-MULTITOP
+static: $(SOC_TOP)
+	$(VERILATOR) $(STATIC_CHECK_FLAG) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) $(INCLUDE_PATHS) \
+		$(filter-out $(MODE_VSRC_DIR)/dpi-f.sv,$(MODE_SOURCES)) 
 
 
 clean_npc:
@@ -219,7 +147,39 @@ clean_obj:
 	rm -rf $(OBJ_DIR)
 
 
+
+# debug波形
+WAVE_GEN_FLAG=--trace
+WAVE_GEN=gtkwave
+
+WAVE_FILE  ?= wave.vcd
+WAVE_START ?= 1664000
+WAVE_END   ?= 1665000
+WAVE_HALF_PERIOD ?= 1
+
+GTKW_FILE  ?= wave.gtkw
+RC_FILE=./trace.rc
+
+ifeq ($(origin AM_SRCS), undefined)
+trace: clean_obj $(SOC_TOP)
+	@echo "================================= TRACE (NPC) ====================================="
+	@echo "[TRACE] IMAGE = $(IMAGE)"
+	@mkdir -p $(NPC_HOME)/build_rsrc
+	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) $(WAVE_GEN_FLAG) \
+	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) \
+	-CFLAGS "-DWAVE_TRACE=1 $(DIFF_DEFINE) $(MODE_INC_DIRS)" \
+	$(TRACE_CFLAGS) \
+	--LDFLAGS "-lcapstone -lreadline -lSDL2"
+	WAVE_FILE=$(WAVE_FILE) WAVE_START=$(WAVE_START) WAVE_END=$(WAVE_END) WAVE_HALF_PERIOD=$(WAVE_HALF_PERIOD) \
+	$(OBJ_DIR)/Vtop $(ARGS)
+	@python3 ./scripts/gtkw_persist.py $(WAVE_FILE) $(GTKW_FILE)
+	$(WAVE_GEN) $(WAVE_FILE) $(GTKW_FILE) $(RC_FILE) -7
+endif
+
+
 # perf, 仅用于多周期cpu
+# make perf 要自己去编 AM 那边的 benchmark, 需要一个交叉编译器前缀
+CROSS_COMPILE ?= riscv64-linux-gnu-
 PERF_BENCH    ?= ../am-kernels/benchmarks/microbench
 PERF_MAINARGS ?= test
 PERF_NAME     ?= $(notdir $(PERF_BENCH))
@@ -239,7 +199,7 @@ perf: clean_obj
 endif
 
 
-
+# 整合cpu, 并且同步到几个地方.  供综合, iverilog仿真和CI测试使用
 SYN_SRCS = vsrc/ysyx_26040135.v \
            vsrc/pipeline/_IFU.v \
            vsrc/pipeline/_IDU.v \
@@ -263,7 +223,7 @@ ssyn:
 	@cp -f _syn_rtl/ysyx_26040135.v ../yosys-sta1/_iverilog_sim/ysyx_26040135.v
 
 
-# ===================================================================================
+# =====================================================================================================
 # CI支持:
 
 ci_clean:
@@ -277,6 +237,8 @@ verilog: ci_clean ssyn
 IVERILOG        ?= iverilog
 VVP             ?= vvp
 
+# iverilog用riscv32e-npc的am环境编译的代码, 全部不集成soc, 所以这里传入 NPC-SIM, 让cpu从复位到0x80000000
+# 这里也不会传SIM, 所以不会verilator仿真相关的rtl代码(性能计数器等)不会触发
 IVERILOG_FLAGS  ?= -g2012 -Wall -DNPC_SIM
 
 TOP             ?= top
@@ -296,16 +258,17 @@ iverilog: verilog
 	@mkdir -p build/result
 	@python3 scripts/bin2hex.py $(IMG) $(HEX)
 
-# make -C npc sim-iverilog IMG=xxx
+# make -C npc sim-iverilog IMG=xxx   这里输入的IMG是用riscv32e-npc的am环境生成的, 程序起始地址是0x80000000, 
 sim-iverilog: iverilog
 	$(IVERILOG) $(IVERILOG_FLAGS) -Ptop.MEM_FILE='"$(HEX)"' -o ./build/result/npc.vvp -s $(TOP) $(IVERILOG_SRCS) ysyx_26040135.v
 	$(VVP) ./build/result/npc.vvp
 
-
+# 在执行网表仿真之前, 先更新网表
 netlist: iverilog
 	@cp -f build/ysyx_26040135.v $(YOSYS_HOME)/example3/ysyx_26040135.v
 	@$(MAKE) -C $(YOSYS_HOME) syn IVERILOG_SYN=3
 
+# 如果用户使用sim-iverilog-netlist的时候没给NETLIST, 则调用构建目标"netlist"来生成
 ifeq ($(origin NETLIST),command line)
 NETLIST_DEP := iverilog
 else

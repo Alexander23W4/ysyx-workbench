@@ -31,9 +31,9 @@ $(V_FILE_FINAL): $(SCALA_FILES)
 	@grep -q 'sdram_sel' $@ || sed -i \
 	    -e 's|^\(  inout  \[31:0\] sdram_bundle_dq\)\([[:space:]].*\)$$|\1,\2\n  output        sdram_bundle_sel|' \
 	    -e 's|^\(    \.sdram_dq[[:space:]]*(sdram_bundle_dq)\)$$|\1,\n    .sdram_sel        (sdram_bundle_sel)|' \
-	    -e 's|^\(  output \[3:0\] sdram_dqm,[[:space:]].*\)$$|\1\n  output        sdram_sel,|' \
+	    -e 's|^\(  output \[3:0\]  sdram_dqm,\)\([[:space:]].*\)$$|\1\2\n  output        sdram_sel,|' \
 	    -e 's|^\(    \.sdram_bundle_dq[[:space:]]*(sdram_dq)\)$$|\1,\n    .sdram_bundle_sel      (sdram_sel)|' \
-	    -e 's|^\(  wire \[3:0\]  _asic_sdram_dqm;.*\)$$|\1\n  wire        _asic_sdram_sel;|' \
+	    -e 's|^\(  wire \[3:0\] _asic_sdram_dqm;.*\)$$|\1\n  wire        _asic_sdram_sel;|' \
 	    -e 's|^\(    \.sdram_dq   (_dq_wire),\)$$|\1\n    .sdram_sel  (_asic_sdram_sel),|' \
 	    -e 's|^\(    \.dq  (_dq_wire)\)$$|\1,\n    .sel (_asic_sdram_sel)|' $@
 
