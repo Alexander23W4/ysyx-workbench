@@ -28,11 +28,10 @@ SOURCES_S += ./_syn_rtl/ysyx_26040135.v
 SOURCES_S += ./vsrc/difftest_top.v
 SOURCES_S += $(shell find ./vsrc/ref -type f \( -name "*.v" -o -name "*.sv" \) | sort)
 SOURCES_S += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv")
-INC_SOURCES_S=-CFLAGS "$(INC_DIRS)"
-GDB_INC_SOURCES_S=-CFLAGS "-g $(INC_DIRS)"
 
 
-
+# 注意这里是不带-CFLAGS的-I, 应对的是rtl代码里面的`include, 而带-CFLAGS对应的是c文件的#include头文件
+# 即便SOURCES用find递归搜索../ysyxSoC/perip路径已经包含了下面这些文件, 但是还是要显式包含
 PERIP_SRC = -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
 
 USE_M=0
@@ -40,9 +39,9 @@ USE_M=0
 ifeq ($(USE_M),2)
 MODE_SOURCES  = $(SOURCES_S)
 MODE_CPP_SRC  = $(CPP_SRC)
-MODE_INC      = $(INC_SOURCES_S)
+MODE_INC      = $(INC_SOURCES)
 MODE_INC_DIRS = $(INC_DIRS)
-MODE_GDB_INC  = $(GDB_INC_SOURCES_S)
+MODE_GDB_INC  = $(GDB_INC_SOURCES)
 MODE_VSRC_DIR = ./_syn_rtl
 TOP_MODULE   := difftest_top
 else ifeq ($(USE_M),1)
