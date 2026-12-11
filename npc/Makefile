@@ -83,15 +83,6 @@ ICACHE_LINE_AMT   ?= 8
 SIM = 1
 DIFF_TEST_ENABLE=0
 
-
-DEFAULT_FLAGS += -DICACHE_LINE_BYTES=$(ICACHE_LINE_BYTES) -DICACHE_LINE_AMT=$(ICACHE_LINE_AMT)
-
-ifneq ($(SIM),0)
-DEFAULT_FLAGS += -DSIM
-endif
-
-DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
-
 # ------------------------------------------------------------------------------------------------------
 
 # Verilator basic setup
@@ -99,6 +90,10 @@ DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 # --cc	把 Verilog RTL 转换成 C++ 仿真模型。
 # --exe	生成用于构建可执行程序的规则，把生成的模型和你提供的 C++ 源文件一起编译、链接. main.cpp 提供 main()
 # --build	让 Verilator 自动调用 make，实际完成编译和链接
+# Verilator 需要确定从哪个 RTL 模块开始搭建仿真模型. 如果输入里只有一个没被其他模块实例化的模块，它可以自动把那个模块当顶层
+# --top-module 的作用是把这个选择显式写下来，尤其是输入里有多个候选顶层时
+# --no-timing	关闭 Verilog 的延迟调度支持，比如 #5 这样的延迟
+# --autoflush	RTL 每次执行 $display 或 $fdisplay 后立即刷新输出缓冲
 # --prefix是给生成的 C++ 模型和构建产物命名, 所有的仿真顶层统一命名为Vtop
 
 VERILATOR=verilator
@@ -112,6 +107,14 @@ STATIC_CHECK_FLAG=--lint-only
 # Include search paths for verilator (vsrc and perip RTL includes)
 INCLUDE_PATHS=-I./vsrc -I../ysyxSoC/perip/uart16550/rtl -I../ysyxSoC/perip/spi/rtl
 OBJ_DIR=./obj_dir
+
+DEFAULT_FLAGS += -DICACHE_LINE_BYTES=$(ICACHE_LINE_BYTES) -DICACHE_LINE_AMT=$(ICACHE_LINE_AMT)
+
+ifneq ($(SIM),0)
+DEFAULT_FLAGS += -DSIM
+endif
+
+DIFF_DEFINE = -DDIFFTEST=$(DIFF_TEST_ENABLE)
 
 NPC_EXE=$(NPC_HOME)/obj_dir/Vtop
 ARGS=$(IMAGE).bin
