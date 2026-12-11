@@ -1,9 +1,9 @@
 
-SOC_SRC = ../ysyxSoC/build/ysyxSoCFull.v
-$(SOC_SRC):
+SOC_TOP = ../ysyxSoC/build/ysyxSoCFull.v
+$(SOC_TOP):
 	$(MAKE) -C ../ysyxSoC -B verilog
 
-SOURCES = $(SOC_SRC)
+SOURCES = $(SOC_TOP)
 SOURCES += $(filter-out ./vsrc/dpi-f.sv,$(shell find ./vsrc -type f \( -name "*.v" -o -name "*.sv" \) | sort))
 SOURCES += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
 CPP_SRC = $(shell find ./csrc -type f \( -name "*.c" -o -name "*.cpp" \) -print)
@@ -13,7 +13,7 @@ GDB_INC_SOURCES=-CFLAGS "-g $(INC_DIRS)"
 
 
 
-SOURCES_M = $(SOC_SRC)
+SOURCES_M = $(SOC_TOP)
 SOURCES_M += $(filter-out ./vsrc_m/dpi-f.sv,$(shell find ./vsrc_m -type f \( -name "*.v" -o -name "*.sv" \) | sort))
 SOURCES_M += $(shell find ../ysyxSoC/perip -name "*.v" -o -name "*.sv") 
 CPP_SRC_M = $(shell find ./csrc_m -type f \( -name "*.c" -o -name "*.cpp" \) -print)
@@ -23,7 +23,7 @@ GDB_INC_SOURCES_M=-CFLAGS "-g $(INC_DIRS_M)"
 
 
 
-SOURCES_S = $(SOC_SRC)
+SOURCES_S = $(SOC_TOP)
 SOURCES_S += ./_syn_rtl/ysyx_26040135.v
 SOURCES_S += ./vsrc/difftest_top.v
 SOURCES_S += $(shell find ./vsrc/ref -type f \( -name "*.v" -o -name "*.sv" \) | sort)
@@ -122,19 +122,19 @@ ARGS=$(IMAGE).bin
 ARGS+=-b
 
 
-fasts: $(SOC_SRC)
+fasts: $(SOC_TOP)
 	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
 	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_INC) -CFLAGS "$(DIFF_DEFINE)" $(TRACE_CFLAGS) \
 	$(LINK_FLAGS)
 
-npc-gdb: $(SOC_SRC)
+npc-gdb: $(SOC_TOP)
 	@mkdir -p $(NPC_HOME)/build_rsrc
 	$(VERILATOR) $(CPP_FLAGS) $(DEFAULT_FLAGS) $(TOP_SEL) $(TOP_PREFIX) $(WARNING_IGNORE_FLAG) \
 	$(PERIP_SRC) $(MODE_SOURCES) $(MODE_CPP_SRC) $(MODE_GDB_INC) -CFLAGS "$(DIFF_DEFINE)" $(TRACE_CFLAGS) \
 	$(LINK_FLAGS)
 
-static: $(SOC_SRC)
+static: $(SOC_TOP)
 	$(VERILATOR) $(STATIC_CHECK_FLAG) $(DEFAULT_FLAGS) $(WARNING_IGNORE_FLAG) $(INCLUDE_PATHS) \
 		$(filter-out $(MODE_VSRC_DIR)/dpi-f.sv,$(MODE_SOURCES)) 
 

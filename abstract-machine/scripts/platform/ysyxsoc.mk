@@ -38,12 +38,12 @@ NVBOARD_EXE = $(NVBOARD_SIM_HOME)/build/$(NVBOARD_TOP)
 -include $(NPC_HOME)/Makefile
 -include $(NVBOARD_HOME)/Makefile
 
-update-nvboard:
+update-nvboard: $(SOC_TOP)
 	@echo "===================================== Update NVBoard ====================================="
 	$(MAKE) -C $(NVBOARD_SIM_HOME) $(if $(IMAGE),IMAGE=$(abspath $(IMAGE).bin))
 
 
-update-npc:
+update-npc: $(SOC_TOP)
 	@echo "===================================== Update NPC ====================================="
 	$(MAKE) -C $(NPC_HOME) clean_npc 
 	$(MAKE) -C $(NPC_HOME) fasts -B
