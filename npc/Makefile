@@ -236,6 +236,7 @@ verilog: ci_clean ssyn
 IVERILOG        ?= iverilog
 VVP             ?= vvp
 
+# iverilog用riscv32e-npc的am环境编译的代码, 这里传入 NPC-SIM, 让cpu从复位到0x80000000
 IVERILOG_FLAGS  ?= -g2012 -Wall -DNPC_SIM
 
 TOP             ?= top
@@ -255,7 +256,7 @@ iverilog: verilog
 	@mkdir -p build/result
 	@python3 scripts/bin2hex.py $(IMG) $(HEX)
 
-# make -C npc sim-iverilog IMG=xxx
+# make -C npc sim-iverilog IMG=xxx   这里输入的IMG是用riscv32e-npc的am环境生成的, 程序起始地址是0x80000000, 
 sim-iverilog: iverilog
 	$(IVERILOG) $(IVERILOG_FLAGS) -Ptop.MEM_FILE='"$(HEX)"' -o ./build/result/npc.vvp -s $(TOP) $(IVERILOG_SRCS) ysyx_26040135.v
 	$(VVP) ./build/result/npc.vvp
