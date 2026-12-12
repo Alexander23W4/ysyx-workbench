@@ -21,6 +21,9 @@ VERILATOR_CFLAGS += -MMD --build -cc \
 				-Wno-UNUSEDSIGNAL -Wno-DECLFILENAME -Wno-VARHIDDEN \
 				-Wno-TIMESCALEMOD -Wno-MULTITOP -Wno-fatal
 
+# dpi-f.sv 的 DPI 导出 (check_halt / difftest_read_gpr) 在 CPU 的 `ifdef SIM 里
+VERILATOR_CFLAGS += -DSIM
+
 
 BUILD_DIR = ./build
 OBJ_DIR = $(BUILD_DIR)/obj_dir

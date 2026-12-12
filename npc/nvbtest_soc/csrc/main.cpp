@@ -3,11 +3,13 @@
 
 #include <nvboard.h>
 #include <verilated.h>
+#include "svdpi.h"
 
 #include "VysyxSoCFull.h"
 
 #include <cstdio>
 #include <cstdlib>
+#include <cassert>
 
 // csrc/mem.cpp 提供 (DPI-C)
 void load_flash(const char *path);
@@ -35,12 +37,15 @@ int main(int argc, char **argv) {
   Verilated::commandArgs(argc, argv);
 
   if (argc < 2) {
-    printf("用法: %s <程序镜像.bin>\n", argv[0]);
-    printf("  例如: %s ../../am-kernels/tests/am-tests/build/amtest-riscv32e-ysyxsoc.bin\n", argv[0]);
+    printf("[NVTEST_SOC: main.cpp] lack bin file.\n");
     return 1;
   }
-  
+
   load_flash(argv[1]);
+
+  svScope cpu_scope = svGetScopeFromName("TOP.ysyxSoCFull.asic.cpu.cpu");
+  assert(cpu_scope != NULL);
+  svSetScope(cpu_scope);
 
   nvboard_bind_all_pins(&dut);   // 按 constr/top.nxdc 把引脚接上
   nvboard_init();
@@ -50,6 +55,17 @@ int main(int argc, char **argv) {
   while (!Verilated::gotFinish()) {
     nvboard_update();
     single_cycle();
+
+    int endprog = 0;
+    dut.check_halt(&endprog);
+    if (endprog) {
+      int gprs[16] = {0}, pc = 0;
+      dut.difftest_read_gpr(gprs, &pc);
+
+      if (gprs[10] == 0) printf("HIT GOOD TRAP\n");
+      else               printf("HIT BAD TRAP\n");
+      break;
+    }
   }
 
   dut.final();
