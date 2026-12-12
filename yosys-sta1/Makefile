@@ -5,7 +5,7 @@ SHELL := /bin/bash
 SIM=0
 
 IVERILOG_SYN=3
-SYN_GEN_VECTOR_SIGNAL=0
+SYN_GEN_VECTOR_SIGNAL ?= 1
 
 ifeq ($(IVERILOG_SYN),0)
 EXAMPLE_DIR=$(PROJ_PATH)/example
@@ -18,9 +18,6 @@ EXAMPLE_DIR=$(PROJ_PATH)/final_syn_rtl
 endif
 
 
-# 必须用 oss-cad-suite 的 yosys(>=0.48); 系统自带 0.9 不支持 dfflibmap -dont_use / clockgate
-# 需要 yosys >= 0.48 (oss-cad-suite); 用 PATH 里的 yosys 即可
-# 若系统自带的是 0.9, 请把 oss-cad-suite/bin 放到 PATH 前面, 或显式 make YOSYS=/path/to/yosys
 YOSYS ?= $(shell command -v yosys || echo yosys)
 
 O ?= $(PROJ_PATH)/result
