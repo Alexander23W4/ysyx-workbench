@@ -2634,3 +2634,85 @@ internal 合计 = 9.0208e-03 W
   u_xbar     3.0244e-05  ( 0.34%)
   idu        2.6877e-05  ( 0.30%)
   wbu        2.0610e-07  ( 0.00%)
+
+
+
+
+## 5.0.0
+
++------------------------------------------------------------------------------------------------------+--------------------------+------------+------------+---------------+-------+-------+-----------+
+| Endpoint                                                                                             | Clock Group              | Delay Type | Path Delay | Path Required | CPPR  | Slack | Freq(MHz) |
++------------------------------------------------------------------------------------------------------+--------------------------+------------+------------+---------------+-------+-------+-----------+
+| bus_icache_araddr_29__reg_p:D                                                                        | core_clock               | max        | 0.788r     | 1.962         | 0.000 | 1.174 | 1210.280  |
+| bus_icache_araddr_29__reg_p:D                                                                        | core_clock               | max        | 0.788r     | 1.962         | 0.000 | 1.174 | 1210.280  |
+| fetch_addr_1__reg_p:D                                                                                | core_clock               | max        | 0.776f     | 1.955         | 0.000 | 1.179 | 1218.227  |
+| fetch_addr_1__reg_p:D                                                                                | core_clock               | max        | 0.776f     | 1.955         | 0.000 | 1.179 | 1218.227  |
+| bus_icache_araddr_10__reg_p:D                                                                        | core_clock               | max        | 0.776f     | 1.955         | 0.000 | 1.179 | 1218.227  |
+| idu.ifu_exception_1_reg_p_E_$_AND__Y_A_$_AND__Y_A_$_ANDNOT__A_Y_$_AND__A_Y_$_AND__B_Y_CLKGATE_X1_E:E | **clock_gating_default** | max        | 0.724r     | 1.947         | 0.000 | 1.224 | NA        |
+| idu.ifu_exception_0_reg_p_E_CLKGATE_X1_E:E                                                           | **clock_gating_default** | max        | 0.724r     | 1.947         | 0.000 | 1.224 | NA        |
+| idu.ifu_exception_1_reg_p_E_CLKGATE_X1_E:E                                                           | **clock_gating_default** | max        | 0.724r     | 1.947         | 0.000 | 1.224 | NA        |
+| ifu.flush_save_reg_p_E_CLKGATE_X1_E:E                                                                | **clock_gating_default** | max        | 0.707r     | 1.948         | 0.000 | 1.241 | NA        |
+| idu.ifu_exception_1_reg_p_E_$_AND__Y_A_$_AND__Y_A_$_ANDNOT__A_Y_$_AND__B_Y_CLKGATE_X1_E:E            | **clock_gating_default** | max        | 0.705r     | 1.950         | 0.000 | 1.245 | NA        |
+| exu.pc_next_dft_2__reg_p:D                                                                           | core_clock               | min        | 0.063r     | 0.006         | 0.000 | 0.057 | NA        |
+| exu.pc_next_dft_2__reg_p:D                                                                           | core_clock               | min        | 0.063r     | 0.006         | 0.000 | 0.057 | NA        |
+| u_clint.mtime_0__reg_p:D                                                                             | core_clock               | min        | 0.066r     | 0.006         | 0.000 | 0.060 | NA        |
+| exu.mcycle_0__reg_p:D                                                                                | core_clock               | min        | 0.066r     | 0.006         | 0.000 | 0.060 | NA        |
+| exu.pc_next_dft_2__reg_p:D                                                                           | core_clock               | min        | 0.064f     | 0.002         | 0.000 | 0.062 | NA        |
+| GPR.wen_r_$_AND__Y_B_$_OR__Y_A_$_ANDNOT__B_Y_$_ANDNOT__A_1_Y_CLKGATE_X1_E:E                          | **clock_gating_default** | min        | 0.084f     | -0.016        | 0.000 | 0.099 | NA        |
+| GPR.wen_r_$_AND__Y_B_$_OR__Y_B_$_ANDNOT__B_2_A_$_ANDNOT__A_2_Y_CLKGATE_X1_E:E                        | **clock_gating_default** | min        | 0.084f     | -0.016        | 0.000 | 0.099 | NA        |
+| GPR.wen_r_$_AND__Y_B_$_OR__Y_B_$_ANDNOT__B_A_$_ANDNOT__Y_B_$_ORNOT__A_Y_$_NOR__B_Y_CLKGATE_X1_E:E    | **clock_gating_default** | min        | 0.084f     | -0.016        | 0.000 | 0.099 | NA        |
+| GPR.wen_r_$_AND__Y_B_$_OR__Y_B_$_ANDNOT__B_1_A_$_ANDNOT__Y_B_$_NOR__A_Y_CLKGATE_X1_E:E               | **clock_gating_default** | min        | 0.084f     | -0.016        | 0.000 | 0.099 | NA        |
+| GPR.wen_r_$_AND__Y_B_$_OR__Y_B_$_ANDNOT__B_A_$_ANDNOT__Y_B_$_ORNOT__A_Y_$_NOR__B_Y_CLKGATE_X1_E:E    | **clock_gating_default** | min        | 0.105r     | 0.001         | 0.000 | 0.104 | NA        |
++------------------------------------------------------------------------------------------------------+--------------------------+------------+------------+---------------+-------+-------+-----------+
+
+
++---------------+----------------+--------------+---------------+-------------+-----------+
+| combinational | 4.469e-03      | 0.000e+00    | 2.451e-04     | 4.714e-03   | (50.110%) |
+| sequential    | 4.552e-03      | 0.000e+00    | 1.411e-04     | 4.694e-03   | (49.890%) |
++---------------+----------------+--------------+---------------+-------------+-----------+
+Net Switch Power   ==    0.000e+00 (0.000%)
+Cell Internal Power   ==    9.022e-03 (95.896%)
+Cell Leakage Power   ==    3.861e-04 (4.104%)
+Total Power   ==  9.408e-03 W
+
+
+      180   143.64   BUF_X1
+        1     6.65   BUF_X16
+       60    63.84   BUF_X2
+       19   35.378   BUF_X4
+        6   20.748   BUF_X8
+        4    3.192   CLKBUF_X1
+        1     1.33   CLKBUF_X3
+       60   207.48   CLKGATE_X1
+      830   4415.6   DFFR_X1
+       13    69.16   DFFS_X1
+     2018 9.13E+03   DFF_X1
+
+   Chip area for module '\ysyx_26040135': 23801.946000
+     of which used for sequential elements: 13610.156000 (57.18%)
+
+
+总单元: 11204
+  exu        cells= 4164 ( 37.2%)  dff=534
+  u_icache   cells= 3082 ( 27.5%)  dff=1238
+  GPR        cells= 1495 ( 13.3%)  dff=624
+  ifu        cells= 1027 (  9.2%)  dff=162
+  (top)      cells=  688 (  6.1%)  dff=70
+  lsu        cells=  387 (  3.5%)  dff=113
+  u_clint    cells=  274 (  2.4%)  dff=97
+  idu        cells=   47 (  0.4%)  dff=19
+  u_xbar     cells=   39 (  0.3%)  dff=4
+  wbu        cells=    1 (  0.0%)  dff=0
+
+
+internal 合计 = 9.0220e-03 W
+  u_icache   3.3879e-03  (37.55%)
+  exu        2.4367e-03  (27.01%)
+  ifu        1.0034e-03  (11.12%)
+  GPR        9.9578e-04  (11.04%)
+  (top)      5.1123e-04  ( 5.67%)
+  lsu        3.1617e-04  ( 3.50%)
+  u_clint    3.1042e-04  ( 3.44%)
+  idu        3.2059e-05  ( 0.36%)
+  u_xbar     2.8242e-05  ( 0.31%)
+  wbu        2.0610e-07  ( 0.00%)
