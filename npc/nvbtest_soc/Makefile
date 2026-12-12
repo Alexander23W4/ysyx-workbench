@@ -7,19 +7,12 @@
 #   make            # 编译
 #   make run        # 跑 [IMAGE=...]
 
-# NVBOARD_HOME: NVBoard 源码目录 提供 nvboard.a / nvboard.h
-NVBOARD_HOME ?= $(abspath ../../nvboard)
-export NVBOARD_HOME
 
 TOPNAME = ysyxSoCFull
 NXDC_FILES = constr/top.nxdc
 
-ROOT    = $(abspath ../..)
-YSYXSOC = $(ROOT)/ysyxSoC
-NPC     = $(ROOT)/npc
+YSYXSOC = ../../ysyxSoC
 
-
-IMAGE ?= $(ROOT)/am-kernels/tests/am-tests/build/amtest-riscv32e-ysyxsoc.bin
 
 VERILATOR = verilator
 VERILATOR_CFLAGS += -MMD --build -cc \
@@ -50,7 +43,7 @@ $(SOC_TOP):
 	$(MAKE) -C $(YSYXSOC) -B verilog
 
 VSRCS  = $(SOC_TOP)
-VSRCS += $(NPC)/build/ysyx_26040135.v
+VSRCS += $(NPC_HOME)/build/ysyx_26040135.v
 VSRCS += $(shell find $(YSYXSOC)/perip -type f \( -name "*.v" -o -name "*.sv" \))
 
 
@@ -65,7 +58,7 @@ include $(NVBOARD_HOME)/scripts/nvboard.mk
 
 # verilator 的 include 路径:
 INCFLAGS = $(addprefix -I, $(INC_PATH)) \
-           -I$(NPC) \
+           -I$(NPC_HOME) \
            -I$(YSYXSOC)/perip/uart16550/rtl \
            -I$(YSYXSOC)/perip/spi/rtl
 
@@ -73,7 +66,7 @@ CXXFLAGS += $(INCFLAGS) -DTOP_NAME="\"V$(TOPNAME)\""
 
 # 因为要用npc/build的整合版本cpu, 所以要重新跑 npc 的 make verilog 构建
 syn_npc:
-	$(MAKE) -C $(NPC) verilog
+	$(MAKE) -C $(NPC_HOME) verilog
 
 $(BIN): syn_npc $(VSRCS) $(CSRCS) $(NVBOARD_ARCHIVE) $(SOC_TOP)
 	@rm -rf $(OBJ_DIR)

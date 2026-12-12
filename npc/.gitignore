@@ -1,12 +1,12 @@
-/obj_dir
+obj_dir/
 /temp
 /build_rsrc
 /*.txt
 /*.log
 /*.bin
 /*.vcd
-/build
+build/
 **/*.vvp
 /_my_tools/branchsim/result/
 /_my_tools/cachesim/result/
-/result/
+result/
