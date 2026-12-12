@@ -260,7 +260,7 @@ iverilog: verilog
 
 # make -C npc sim-iverilog IMG=xxx   这里输入的IMG是用riscv32e-npc的am环境生成的, 程序起始地址是0x80000000, 
 sim-iverilog: iverilog
-	$(IVERILOG) $(IVERILOG_FLAGS) -Ptop.MEM_FILE='"$(HEX)"' -o ./build/result/npc.vvp -s $(TOP) $(IVERILOG_SRCS) ysyx_26040135.v
+	$(IVERILOG) $(IVERILOG_FLAGS) -Ptop.MEM_FILE='"$(HEX)"' -o ./build/result/npc.vvp -s $(TOP) $(IVERILOG_SRCS) ./build/ysyx_26040135.v
 	$(VVP) ./build/result/npc.vvp
 
 # 在执行网表仿真之前, 先更新网表
@@ -277,8 +277,7 @@ endif
 
 # make -C npc sim-iverilog-netlist IMG=xxx [NETLIST=yyy] [CELLS=zzz]
 sim-iverilog-netlist: $(NETLIST_DEP)
-	$(IVERILOG) $(IVERILOG_FLAGS) -Ptop.MEM_FILE='"$(HEX)"' -o ./build/result/npc.vvp -s $(TOP) $(IVERILOG_NETLIST_SRCS) \
-		$(NETLIST) $(CELLS)
+	$(IVERILOG) $(IVERILOG_FLAGS) -Ptop.MEM_FILE='"$(HEX)"' -o ./build/result/npc.vvp -s $(TOP) $(IVERILOG_NETLIST_SRCS) $(NETLIST) $(CELLS)
 	$(VVP) ./build/result/npc.vvp
 
 
