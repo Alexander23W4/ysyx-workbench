@@ -21,8 +21,10 @@ VERILATOR_CFLAGS += -MMD --build -cc \
 				-Wno-UNUSEDSIGNAL -Wno-DECLFILENAME -Wno-VARHIDDEN \
 				-Wno-TIMESCALEMOD -Wno-MULTITOP -Wno-fatal
 
-# dpi-f.sv 的 DPI 导出 (check_halt / difftest_read_gpr) 在 CPU 的 `ifdef SIM 里
 VERILATOR_CFLAGS += -DSIM
+
+# CI测试的时候, 开启下面这一行, 避免uart的tx(tfifo)里面的$write()也向stdout输出造成和CI的nvboard环境重复输出
+VERILATOR_CFLAGS += -DNVBOARD_UART_STDIO
 
 
 BUILD_DIR = ./build
