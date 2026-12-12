@@ -1,7 +1,7 @@
 
 SOC_TOP = ../ysyxSoC/build/ysyxSoCFull.v
 $(SOC_TOP):
-	$(MAKE) -C ../ysyxSoC -B verilog
+	$(MAKE) -C ../ysyxSoC verilog
 
 SOURCES = $(SOC_TOP)
 SOURCES += $(filter-out ./vsrc/dpi-f.sv,$(shell find ./vsrc -type f \( -name "*.v" -o -name "*.sv" \) | sort))

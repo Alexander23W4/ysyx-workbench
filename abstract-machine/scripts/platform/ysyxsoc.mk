@@ -38,7 +38,7 @@ NVBOARD_EXE = $(NVBOARD_SIM_HOME)/build/ysyxSoCFull
 
 update-nvboard: 
 	@echo "===================================== Update NVBoard ====================================="
-	$(MAKE) -C $(NVBOARD_SIM_HOME) $(if $(IMAGE),IMAGE=$(abspath $(IMAGE).bin))
+	$(MAKE) -C $(NVBOARD_SIM_HOME) $(if $(IMAGE),IMAGE=$(abspath $(IMAGE).bin)) -B
 
 
 update-npc: 

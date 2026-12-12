@@ -43,7 +43,7 @@ $(SRC_AUTO_BIND): $(NXDC_FILES)
 # ---- RTL: ysyxSoCFull(顶层) + NPC CPU + ysyxSoC 的各个外设 ----
 SOC_TOP=$(YSYXSOC)/build/ysyxSoCFull.v
 $(SOC_TOP):
-	$(MAKE) -C $(YSYXSOC) -B verilog
+	$(MAKE) -C $(YSYXSOC) verilog
 
 VSRCS  = $(SOC_TOP)
 VSRCS += $(NPC_HOME)/build/ysyx_26040135.v
