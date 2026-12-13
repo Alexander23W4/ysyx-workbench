@@ -73,3 +73,5 @@ assign flag = (cnt == 4'd2) && (mode == 2'b01);
 
 # 注意这种写法case(1'b1)... 这样综合出来就优先级mux, 相当于if琏, 正常的case(sig)是常规mux
 慎用case(1'b1), 如果不是intentionally需要一个优先级mux的逻辑, 就不要这样写rtl
+
+# exu里面, 算数计算符号一定不要乱用(x, +, >>这一类), 随便一用就是多很多面积, 应该用从电路方面考虑且复用

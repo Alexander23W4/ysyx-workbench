@@ -221,7 +221,7 @@ module ysyx_26040135(
 // 引出到verilator顶层的信号写在这里
 `ifdef SIM
     wire [32*16-1:0] dbg_reg;   
-    wire [31:0] _mstatus, _mepc, _mcause, _mtvec, _mcycle, _mcycleh, _mvendorid, _marchid; 
+    wire [31:0] _mstatus, _mepc, _mcause, _mtvec, _mcycle, _mcycleh;
     wire [31:0] _pc;
     wire [31:0] _instr;
     
@@ -258,11 +258,6 @@ module ysyx_26040135(
     wire [31:0] fetch_addr;
     wire icache_flush;
 
-    wire bt_valid;
-    wire [31:0] b_pc;
-    wire [31:0] b_target;
-    wire taken;
-
     wire ifu_exception_0, ifu_exception_1;
 
     wire flush;  
@@ -285,7 +280,6 @@ module ysyx_26040135(
 
     wire [4:0] rd, rs1, rs2;
     wire [31:0] imm;
-    wire taken_de;
 
 `ifdef SIM
     wire [31:0] instr_de;
@@ -399,12 +393,6 @@ module ysyx_26040135(
 
         .cbi(compulsory_branch_instrs),
 
-        .bt_valid(bt_valid),
-        .b_pc(b_pc),
-        .b_target(b_target),
-
-        .taken(taken),
-
         .exception_0(ifu_exception_0),
         .exception_1(ifu_exception_1)
     ); 
@@ -424,9 +412,6 @@ module ysyx_26040135(
         .fence_i(fence_i),
 
         .rd(rd), .rs1(rs1), .rs2(rs2), .imm(imm),
-
-        .taken(taken),
-        .taken_out(taken_de),
 
         .ifu_exception_0(ifu_exception_0),
         .ifu_exception_1(ifu_exception_1),
@@ -476,11 +461,6 @@ ysyx_26040135_EXU exu (
 
     .ren(ren),
 
-    .taken(taken_de),
-    .bt_valid(bt_valid),
-    .b_pc(b_pc),
-    .b_target(b_target),
-
     .icache_flush(icache_flush)
 
 `ifdef SIM
@@ -489,7 +469,6 @@ ysyx_26040135_EXU exu (
 
     ._mstatus(_mstatus), ._mtvec(_mtvec), ._mepc(_mepc), ._mcause(_mcause),
     ._mcycle(_mcycle), ._mcycleh(_mcycleh),
-    ._mvendorid(_mvendorid), ._marchid(_marchid),
     ._instr(_instr), ._new_instr(_new_instr),
 
     .ebreak_end(__ebreak_end)
@@ -768,11 +747,6 @@ endmodule
 
 /* ==================== vsrc/pipeline/_IFU.v ==================== */
 
-/*
--> 设计:
-分支预测算法
-BTFN(Backward Taken, Forward Not-taken)  认为分支指令更倾向于向上跳, 不倾向于向下跳
-*/
 
 module ysyx_26040135_AXI_IFU (
 
@@ -799,41 +773,15 @@ module ysyx_26040135_AXI_IFU (
 
     input cbi,
 
-    // branch prediction
-    input bt_valid,
-    input [31:0] b_pc,
-    input [31:0] b_target,
-
-    output reg taken,
 
     // exception pass
     output reg exception_0,
     output reg exception_1
 );
 
-    // BTB +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
-
-    reg [31:0] btb_pc [1:0];
-    reg [31:0] btb_target [1:0];
-    reg [1:0] valid;
-
-    always @(posedge clock or posedge reset) begin
-        if(reset) begin
-            valid <= 2'b00;
-        end else begin
-            if(bt_valid) begin
-                btb_pc[b_pc[2]] <= b_pc;
-                btb_target[b_pc[2]] <= b_target;
-                valid[b_pc[2]] <= 1'b1;
-            end
-        end
-    end
-
-    // BTB +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
 
     // 外部控制信号与返回外部的信号:
 `ifdef SIM
-    reg _btb_hit;
 
     wire _flush;
     reg  _fetch_done;    // 代表IFU 完成了一次fetch
@@ -912,14 +860,7 @@ module ysyx_26040135_AXI_IFU (
                     pc <= pc_flush;
                 end 
                 else begin 
-                    // 更新pc   如果这条没有触发意外, 则正常更新pc, 分为default(+4) 和 触发b-type的分支预测
-                    if(pc == btb_pc[pc[2]] && valid[pc[2]] && pc > btb_target[pc[2]]) begin   // BT
-                        pc <= btb_target[pc[2]];   
-                        taken <= 1'b1;
-                    end else begin
-                        pc <= pc + 32'd4;  // FN & default
-                        taken <= 1'b0;
-                    end
+                    pc <= pc + 32'd4;  // FN & default
 
                     out_instr <= instr;  
                     out_valid <= 1'b1;    // 现在除了flush, 固定都会给out_valid
@@ -957,7 +898,6 @@ module ysyx_26040135_AXI_IFU (
         _fetch_done = 1'b0;
         _flush_ifu_blk = 1'b0;
         _flush_ifu_blk_flg = 1'b0;
-        _btb_hit = 1'b0;
 `endif      
         case(state)
             IDLE: begin  // IFU 的 IDLE的作用就是等ready握手
@@ -988,9 +928,6 @@ module ysyx_26040135_AXI_IFU (
         if(flush_save) begin
             _flush_ifu_blk_flg = 1'b1;    
         end
-         if(instr_valid && !flush && !flush_save && pc == btb_pc[pc[2]] && valid[pc[2]]) begin
-            _btb_hit = 1'b1;
-         end
 `endif
     end
 endmodule
@@ -1015,9 +952,6 @@ module ysyx_26040135_IDU(
     output out_valid,
     input out_ready,
     output reg [31:0] out_pc,   // 这个pc可以赋值mepc
-
-    input taken,
-    output taken_out,
     
     input ifu_exception_0,
     input ifu_exception_1,
@@ -1108,7 +1042,6 @@ module ysyx_26040135_IDU(
 `ifdef SIM
     assign out_instr = in_instr;
 `endif
-    assign taken_out = taken;
 
 
     wire [6:0] opcode = in_instr[6:0];
@@ -1396,14 +1329,6 @@ endmodule
 
 
 /* ==================== vsrc/pipeline/_EXU.v ==================== */
-/*
-    新pc的判断要加在这里, 如果有跳转则要推翻分支预测, 洗刷流水线
-*/
-/*
-如果EX阶段未检测到RAW冒险, 则无需阻塞流水线, 这与上文的简单流水线一致
-如果EX阶段检测到了RAW冒险, 并且存在某个阶段满足转发条件, 则无需阻塞流水线, 同时将转发的数据作为ID阶段的输出    可以来源于LSU或者EXU或者WBU
-如果EX阶段检测到了RAW冒险, 但不存在满足转发条件的阶段, 则需要阻塞流水线
-*/
 
 module ysyx_26040135_EXU (
 
@@ -1442,8 +1367,7 @@ module ysyx_26040135_EXU (
 
 
 `ifdef SIM
-    output reg [31:0] _mstatus, _mtvec, _mepc, _mcause,
-    output reg [31:0] _mcycle, _mcycleh, _mvendorid, _marchid,
+    output reg [31:0] _mstatus, _mtvec, _mepc, _mcause, _mcycle, _mcycleh,
     output reg [31:0] _pc,
     output reg [31:0] _instr,
     output reg _new_instr,
@@ -1477,12 +1401,6 @@ module ysyx_26040135_EXU (
     // 
     output reg ren,   // 使能读
 
-    // btb (BTFN)
-    output reg bt_valid,
-    output reg [31:0] b_pc,
-    output reg [31:0] b_target,
-    input taken,
-
     // fence_i
     output reg icache_flush
 );
@@ -1502,7 +1420,7 @@ module ysyx_26040135_EXU (
     reg [4:0] rd_wb_save;
 
     // input存储
-    reg [31:0] mstatus, mepc, mcause, mtvec, mcycle, mcycleh, mvendorid, marchid;   // csr 都放到这里
+    reg [31:0] mstatus, mepc, mcause, mtvec, mcycle, mcycleh;
 
     reg [31:0] pc_save;
     reg [31:0] imm_save;
@@ -1528,9 +1446,7 @@ module ysyx_26040135_EXU (
     reg [31:0] csr_rst_save;
 
     reg [31:0] csrw_rst;
-
-    reg taken_save;
-
+    
 
     // ------------------------ 控制RAW阻塞的相关信号  
     wire read = lw_save | lh_save | lb_save | lbu_save | lhu_save;
@@ -1545,7 +1461,7 @@ module ysyx_26040135_EXU (
     wire s_type = sb_save | sh_save | sw_save;
     wire b_type = beq_save | bne_save | blt_save | bge_save | bltu_save | bgeu_save;
     wire rsb_type = r_type | s_type | b_type;   // 要读rs1 和 rs2 的
-    wire single_rs = ~rsb_type & ~nrs;    // ⭐: 注意, 这个是会有变化的, 如果其他类型支持的instr增加, 就不一定对了
+    wire single_rs = ~rsb_type & ~nrs;    
 
     // gpr_read_valid = 没有 RAW 冒险 (注意: 不读 GPR 的指令也必须为 1, 否则会卡死)
     wire gpr_read_valid = !((rsb_type && (rd_list[rs1_save] || rd_list[rs2_save])) || (single_rs && rd_list[rs1_save]));   // 会读gpr且gpr存在io前后依赖问题
@@ -1554,7 +1470,7 @@ module ysyx_26040135_EXU (
     wire [4:0] shamt_i = imm_save[4:0];
     wire [31:0] add1 = (auipc_save | jal_save | blt_save | bltu_save | bge_save | bgeu_save | bne_save | beq_save) ? pc_save : rdata1;
     wire [31:0] add2 = add_save ? rdata2 : imm_save;  
-    wire [31:0] add_rst_w = add1 + add2;      // ⭐
+    wire [31:0] add_rst_w = add1 + add2;      
     wire [31:0] sub_rst  = rdata1 - rdata2;
     wire [31:0] xor_rst  = rdata1 ^ rdata2;
     wire [31:0] xori_rst = rdata1 ^ imm_save;
@@ -1572,13 +1488,17 @@ module ysyx_26040135_EXU (
     wire [31:0] slti_rst  = {31'b0, ($signed(rdata1) < $signed(imm_save))};
     wire [31:0] sltiu_rst = {31'b0, (rdata1 < imm_save)};
 
-
-    wire [31:0] sll_rst   = rdata1 << shamt_r;
-    wire [31:0] slli_rst  = rdata1 << shamt_i;
-    wire [31:0] srl_rst   = rdata1 >> shamt_r;
-    wire [31:0] srli_rst  = rdata1 >> shamt_i;
-    wire [31:0] sra_rst   = $signed(rdata1) >>> shamt_r;
-    wire [31:0] srai_rst  = $signed(rdata1) >>> shamt_i;
+/*
+  32 位数据做可变移位，通常用 5 级选择网络，分别处理移 1、2、4、8、16 位
+  所以开销还是很大的, 这里尽量复用
+*/
+    wire [4:0] shamt = (sll_save | srl_save | sra_save) ? shamt_r : shamt_i;
+    wire [31:0] sra_shared = $signed(rdata1) >>> shamt;
+    wire [31:0] shift_rst =
+        (sll_save | slli_save)  ? (rdata1 << shamt) :
+        (srl_save | srli_save)  ? (rdata1 >> shamt) :
+        (sra_save | srai_save)  ? sra_shared :
+        32'b0;
 
     reg [31:0] csrr_wb;
     reg [2:0] csrr_wb_en;
@@ -1602,8 +1522,8 @@ module ysyx_26040135_EXU (
             12'h342: csrw_rst = mcause;
             12'hb00: csrw_rst = mcycle;
             12'hb80: csrw_rst = mcycleh;
-            12'hf11: csrw_rst = mvendorid;
-            12'hf12: csrw_rst = marchid;
+            12'hf11: csrw_rst = 32'h79737978;
+            12'hf12: csrw_rst = 32'h18d6687;
             default: csrw_rst = 32'b0;
         endcase
     end
@@ -1624,8 +1544,6 @@ module ysyx_26040135_EXU (
             mstatus <= 32'h00001800;   
             mcycle <= 0;
             mcycleh <= 0;
-            mvendorid <= 32'h79737978;
-            marchid <= 32'h18d6687;   // id: ysyx_26040135
 
             state <= IDLE;
 
@@ -1698,7 +1616,6 @@ module ysyx_26040135_EXU (
 
                 csr_rst_save  <= csrw_rst;
 
-                taken_save <= taken;
             end
 
         // ------------------------------------------
@@ -1788,10 +1705,6 @@ module ysyx_26040135_EXU (
         flush = 1'b0;
         ren = 1'b0;
 
-        bt_valid = 1'b0;
-        b_pc = 32'b0;
-        b_target = 32'b0;
-
         icache_flush = 1'b0;
 
 `ifdef SIM
@@ -1829,12 +1742,7 @@ module ysyx_26040135_EXU (
             end
 
             BRANCH: begin
-                if(b_type) begin
-                    bt_valid = 1'b1;
-                    b_pc = pc_save;
-                    b_target = add_rst_w_save;
-                end
-                flush = jalr_save | jal_save | (b_type & (br_taken != taken_save)) | fence_i_save | ebreak_save | ecall_save | mret_save |
+                flush = jalr_save | jal_save | (b_type & br_taken) | fence_i_save | ebreak_save | ecall_save | mret_save |
                             exception_0_save | exception_1_save | exception_2_save;
 
                 icache_flush = fence_i_save;
@@ -1901,8 +1809,6 @@ module ysyx_26040135_EXU (
         _mcause = mcause;
         _mcycle = mcycle;
         _mcycleh = mcycleh;
-        _mvendorid = mvendorid;
-        _marchid = marchid;
         _pc = pc_save;
         _instr = instr_save;
 `endif
@@ -1930,12 +1836,7 @@ module ysyx_26040135_EXU (
                 ({32{ori_save}} & ori_rst) |
                 ({32{and_inst_save}} & and_rst) |
                 ({32{andi_save}} & andi_rst) |
-                ({32{sll_save}} & sll_rst) |
-                ({32{slli_save}} & slli_rst) |
-                ({32{srl_save}} & srl_rst) |
-                ({32{srli_save}} & srli_rst) |
-                ({32{sra_save}} & sra_rst) |
-                ({32{srai_save}} & srai_rst) |
+                ({32{sll_save | slli_save | srl_save | srli_save | sra_save | srai_save}} & shift_rst) |
                 ({32{slt_save}} & slt_rst) |
                 ({32{slti_save}} & slti_rst) |
                 ({32{sltu_save}} & sltu_rst) |
@@ -1961,8 +1862,8 @@ module ysyx_26040135_EXU (
         pc_flush = ({32{jalr_save }} & {add_rst_w_save[31:1], 1'b0}) |
                  ({32{jal_save | br_taken}} & add_rst_w_save) |
                  ({32{ecall_save | ebreak_save | exception_0_save | exception_1_save | exception_2_save}} & mtvec) |
-                 ({32{mret_save }} & mepc) |
-                 ({32{(b_type & ~br_taken) | fence_i_save}} & pc_next_dft);
+                 ({32{mret_save}} & mepc) |
+                 ({32{fence_i_save}} & pc_next_dft);
     end
 
 endmodule
@@ -2419,8 +2320,8 @@ module ysyx_26040135_AXI_ICACHE (
     input  icache_flush
 );
 
-    `define ysyx_26040135_ICACHE_LINE_BYTES 16      // 对应 OFFSET
-    `define ysyx_26040135_ICACHE_LINE_AMT   8       // 对应 INDEX
+    `define ysyx_26040135_ICACHE_LINE_BYTES 4      // 对应 OFFSET
+    `define ysyx_26040135_ICACHE_LINE_AMT   4       // 对应 INDEX
 
     parameter ICACHE_LINE_BYTES = `ysyx_26040135_ICACHE_LINE_BYTES;
     parameter ICACHE_LINE_AMT   = `ysyx_26040135_ICACHE_LINE_AMT;

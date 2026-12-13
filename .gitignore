@@ -3,3 +3,14 @@ oss-cad-suite/
 /*.log
 /*.swp
 /out
+/tools 
+# CI-test only
+/ci-yosys-sta
+/out
+/pretrain
+/rt-thread-am
+/am-kernels
+/notes
+/nvboard
+/tools
+/ysyxSoC

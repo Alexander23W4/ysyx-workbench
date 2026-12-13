@@ -27,8 +27,8 @@ module ysyx_26040135_AXI_ICACHE (
     input  icache_flush
 );
 
-    `define ysyx_26040135_ICACHE_LINE_BYTES 16      // 对应 OFFSET
-    `define ysyx_26040135_ICACHE_LINE_AMT   8       // 对应 INDEX
+    `define ysyx_26040135_ICACHE_LINE_BYTES 4      // 对应 OFFSET
+    `define ysyx_26040135_ICACHE_LINE_AMT   4       // 对应 INDEX
 
     parameter ICACHE_LINE_BYTES = `ysyx_26040135_ICACHE_LINE_BYTES;
     parameter ICACHE_LINE_AMT   = `ysyx_26040135_ICACHE_LINE_AMT;

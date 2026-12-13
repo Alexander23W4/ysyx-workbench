@@ -1,9 +1,4 @@
 
-/*
--> 设计:
-分支预测算法
-BTFN(Backward Taken, Forward Not-taken)  认为分支指令更倾向于向上跳, 不倾向于向下跳
-*/
 
 module ysyx_26040135_AXI_IFU (
 
@@ -30,41 +25,15 @@ module ysyx_26040135_AXI_IFU (
 
     input cbi,
 
-    // branch prediction
-    input bt_valid,
-    input [31:0] b_pc,
-    input [31:0] b_target,
-
-    output reg taken,
 
     // exception pass
     output reg exception_0,
     output reg exception_1
 );
 
-    // BTB +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
-
-    reg [31:0] btb_pc [1:0];
-    reg [31:0] btb_target [1:0];
-    reg [1:0] valid;
-
-    always @(posedge clock or posedge reset) begin
-        if(reset) begin
-            valid <= 2'b00;
-        end else begin
-            if(bt_valid) begin
-                btb_pc[b_pc[2]] <= b_pc;
-                btb_target[b_pc[2]] <= b_target;
-                valid[b_pc[2]] <= 1'b1;
-            end
-        end
-    end
-
-    // BTB +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
 
     // 外部控制信号与返回外部的信号:
 `ifdef SIM
-    reg _btb_hit;
 
     wire _flush;
     reg  _fetch_done;    // 代表IFU 完成了一次fetch
@@ -143,14 +112,7 @@ module ysyx_26040135_AXI_IFU (
                     pc <= pc_flush;
                 end 
                 else begin 
-                    // 更新pc   如果这条没有触发意外, 则正常更新pc, 分为default(+4) 和 触发b-type的分支预测
-                    if(pc == btb_pc[pc[2]] && valid[pc[2]] && pc > btb_target[pc[2]]) begin   // BT
-                        pc <= btb_target[pc[2]];   
-                        taken <= 1'b1;
-                    end else begin
-                        pc <= pc + 32'd4;  // FN & default
-                        taken <= 1'b0;
-                    end
+                    pc <= pc + 32'd4;  // FN & default
 
                     out_instr <= instr;  
                     out_valid <= 1'b1;    // 现在除了flush, 固定都会给out_valid
@@ -188,7 +150,6 @@ module ysyx_26040135_AXI_IFU (
         _fetch_done = 1'b0;
         _flush_ifu_blk = 1'b0;
         _flush_ifu_blk_flg = 1'b0;
-        _btb_hit = 1'b0;
 `endif      
         case(state)
             IDLE: begin  // IFU 的 IDLE的作用就是等ready握手
@@ -219,9 +180,6 @@ module ysyx_26040135_AXI_IFU (
         if(flush_save) begin
             _flush_ifu_blk_flg = 1'b1;    
         end
-         if(instr_valid && !flush && !flush_save && pc == btb_pc[pc[2]] && valid[pc[2]]) begin
-            _btb_hit = 1'b1;
-         end
 `endif
     end
 endmodule
