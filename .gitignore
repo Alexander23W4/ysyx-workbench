@@ -5,6 +5,7 @@ oss-cad-suite/
 /out
 /tools  
 # CI-test only
+/scripts
 /ci-yosys-sta
 /out
 /pretrain
