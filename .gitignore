@@ -3,7 +3,7 @@ oss-cad-suite/
 /*.log
 /*.swp
 /out
-/tools 
+/tools  
 # CI-test only
 /ci-yosys-sta
 /out
@@ -14,4 +14,3 @@ oss-cad-suite/
 /nvboard
 /tools
 /ysyxSoC
-/scripts
