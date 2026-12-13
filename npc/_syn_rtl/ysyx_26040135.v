@@ -1489,10 +1489,11 @@ module ysyx_26040135_EXU (
 
 
     wire [4:0] shamt = (sll_save | srl_save | sra_save) ? shamt_r : shamt_i;
+    wire [31:0] sra_shared = $signed(rdata1) >>> shamt;
     wire [31:0] shift_rst =
         (sll_save | slli_save)  ? (rdata1 << shamt) :
         (srl_save | srli_save)  ? (rdata1 >> shamt) :
-        (sra_save | srai_save)  ? ($signed(rdata1) >>> shamt) :
+        (sra_save | srai_save)  ? sra_shared :
         32'b0;
 
     reg [31:0] csrr_wb;
