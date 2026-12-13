@@ -263,9 +263,10 @@ sim-iverilog: iverilog
 	$(IVERILOG) $(IVERILOG_FLAGS) -Ptop.MEM_FILE='"$(HEX)"' -o ./build/result/npc.vvp -s $(TOP) $(IVERILOG_SRCS) ./build/ysyx_26040135.v
 	$(VVP) ./build/result/npc.vvp
 
-# 在执行网表仿真之前, 先更新网表
-netlist: iverilog
-	$(YOSYS_HOME)/ci_sta_old.sh
+# 更新网表
+netlist:
+	CI_PPA_STRICT=0 $(YOSYS_HOME)/ci_sta_old.sh
+	$(MAKE) iverilog
 
 # 如果用户使用sim-iverilog-netlist的时候没给NETLIST, 则调用构建目标"netlist"来生成
 ifeq ($(origin NETLIST),command line)

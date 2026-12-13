@@ -151,12 +151,46 @@ module top;
     end
 
     // 网表里层次被拍平, 用 splitnets 之后的线网名(转义标识符)读内部信号
-    wire [31:0] tb_pc_save = {dut.\exu.pc_save_31_ , dut.\exu.pc_save_30_ , dut.\exu.pc_save_29_ , dut.\exu.pc_save_28_ , dut.\exu.pc_save_27_ , dut.\exu.pc_save_26_ , dut.\exu.pc_save_25_ , dut.\exu.pc_save_24_ , dut.\exu.pc_save_23_ , dut.\exu.pc_save_22_ , dut.\exu.pc_save_21_ , dut.\exu.pc_save_20_ , dut.\exu.pc_save_19_ , dut.\exu.pc_save_18_ , dut.\exu.pc_save_17_ , dut.\exu.pc_save_16_ , dut.\exu.pc_save_15_ , dut.\exu.pc_save_14_ , dut.\exu.pc_save_13_ , dut.\exu.pc_save_12_ , dut.\exu.pc_save_11_ , dut.\exu.pc_save_10_ , dut.\exu.pc_save_9_ , dut.\exu.pc_save_8_ , dut.\exu.pc_save_7_ , dut.\exu.pc_save_6_ , dut.\exu.pc_save_5_ , dut.\exu.pc_save_4_ , dut.\exu.pc_save_3_ , dut.\exu.pc_save_2_ , dut.\exu.pc_save_1_ , dut.\exu.pc_save_0_ };
-    wire [31:0] tb_x10     = {dut.\GPR.gpr[10]_31_ , dut.\GPR.gpr[10]_30_ , dut.\GPR.gpr[10]_29_ , dut.\GPR.gpr[10]_28_ , dut.\GPR.gpr[10]_27_ , dut.\GPR.gpr[10]_26_ , dut.\GPR.gpr[10]_25_ , dut.\GPR.gpr[10]_24_ , dut.\GPR.gpr[10]_23_ , dut.\GPR.gpr[10]_22_ , dut.\GPR.gpr[10]_21_ , dut.\GPR.gpr[10]_20_ , dut.\GPR.gpr[10]_19_ , dut.\GPR.gpr[10]_18_ , dut.\GPR.gpr[10]_17_ , dut.\GPR.gpr[10]_16_ , dut.\GPR.gpr[10]_15_ , dut.\GPR.gpr[10]_14_ , dut.\GPR.gpr[10]_13_ , dut.\GPR.gpr[10]_12_ , dut.\GPR.gpr[10]_11_ , dut.\GPR.gpr[10]_10_ , dut.\GPR.gpr[10]_9_ , dut.\GPR.gpr[10]_8_ , dut.\GPR.gpr[10]_7_ , dut.\GPR.gpr[10]_6_ , dut.\GPR.gpr[10]_5_ , dut.\GPR.gpr[10]_4_ , dut.\GPR.gpr[10]_3_ , dut.\GPR.gpr[10]_2_ , dut.\GPR.gpr[10]_1_ , dut.\GPR.gpr[10]_0_ };
-    wire        tb_ebreak_save = dut.\exu.ebreak_save ;
-    wire        tb_state_2 = dut.\exu.state_2_ ;
-    wire        tb_state_1 = dut.\exu.state_1_ ;
-    wire        tb_state_0 = dut.\exu.state_0_ ;
+    // 当前旧版 flatten 网表的内部名（转义标识符，带 /，GPR 是 gpr[10][bit]）
+    wire [31:0] tb_pc_save = dut.\exu/pc_save ;
+    wire [31:0] tb_x10 = {
+        dut.\GPR/gpr[10][31],
+        dut.\GPR/gpr[10][30],
+        dut.\GPR/gpr[10][29],
+        dut.\GPR/gpr[10][28],
+        dut.\GPR/gpr[10][27],
+        dut.\GPR/gpr[10][26],
+        dut.\GPR/gpr[10][25],
+        dut.\GPR/gpr[10][24],
+        dut.\GPR/gpr[10][23],
+        dut.\GPR/gpr[10][22],
+        dut.\GPR/gpr[10][21],
+        dut.\GPR/gpr[10][20],
+        dut.\GPR/gpr[10][19],
+        dut.\GPR/gpr[10][18],
+        dut.\GPR/gpr[10][17],
+        dut.\GPR/gpr[10][16],
+        dut.\GPR/gpr[10][15],
+        dut.\GPR/gpr[10][14],
+        dut.\GPR/gpr[10][13],
+        dut.\GPR/gpr[10][12],
+        dut.\GPR/gpr[10][11],
+        dut.\GPR/gpr[10][10],
+        dut.\GPR/gpr[10][9],
+        dut.\GPR/gpr[10][8],
+        dut.\GPR/gpr[10][7],
+        dut.\GPR/gpr[10][6],
+        dut.\GPR/gpr[10][5],
+        dut.\GPR/gpr[10][4],
+        dut.\GPR/gpr[10][3],
+        dut.\GPR/gpr[10][2],
+        dut.\GPR/gpr[10][1],
+        dut.\GPR/gpr[10][0]
+    };
+    wire tb_ebreak_save = dut.\exu/ebreak_save ;
+    wire tb_state_2 = dut.\exu/state [2];
+    wire tb_state_1 = dut.\exu/state [1];
+    wire tb_state_0 = dut.\exu/state [0];
 
     always @(posedge clock) begin
         if (!reset && (tb_state_2 === 1'b0) && (tb_state_1 === 1'b1) && (tb_state_0 === 1'b0)
