@@ -247,9 +247,9 @@ HEX             ?= ./build/ram_init.hex
 IVERILOG_SRCS   ?= ./build/top.v ./build/ram.v
 IVERILOG_NETLIST_SRCS= ./build/top_netlist.v ./build/ram.v
 
-YOSYS_HOME=../yosys-sta1
+YOSYS_HOME=../ci-yosys-sta
 
-NETLIST ?= $(YOSYS_HOME)/result/ysyx_26040135-500MHz/ysyx_26040135.netlist.v
+NETLIST ?= $(YOSYS_HOME)/result/ysyx_26040135-500MHz/ysyx_26040135.netlist.fixed.v
 CELLS ?= $(YOSYS_HOME)/pdk/nangate45/sim/cells.v
 
 iverilog: verilog
@@ -265,8 +265,7 @@ sim-iverilog: iverilog
 
 # 在执行网表仿真之前, 先更新网表
 netlist: iverilog
-	@cp -f build/ysyx_26040135.v $(YOSYS_HOME)/example3/ysyx_26040135.v
-	@$(MAKE) -C $(YOSYS_HOME) syn IVERILOG_SYN=3
+	$(YOSYS_HOME)/ci_sta_old.sh
 
 # 如果用户使用sim-iverilog-netlist的时候没给NETLIST, 则调用构建目标"netlist"来生成
 ifeq ($(origin NETLIST),command line)
