@@ -31,7 +31,6 @@ NVBOARD_ENABLE ?= 1
 
 # 把 ysyxSoC 接进 NVBoard 的那个仿真工程(顶层 ysyxSoCFull)
 NVBOARD_SIM_HOME ?= $(NPC_HOME)/nvbtest_soc
-NVBOARD_EXE = $(NVBOARD_SIM_HOME)/build/ysyxSoCFull
 
 -include $(NPC_HOME)/Makefile
 -include $(NVBOARD_HOME)/Makefile
@@ -62,9 +61,11 @@ image: image-dep
 
 # 更新对应的仿真器 + 传递make命令 + 传递IMAGE
 ifeq ($(NVBOARD_ENABLE),1)
-run: insert-arg update-nvboard
-	@echo "================================= RUN NVBOARD SIMULATION ====================================="
-	$(NVBOARD_EXE) $(IMAGE).bin
+run: insert-arg
+	+@set -e; \
+	exec 9>"$(NVBOARD_SIM_HOME)/.sim.lock"; \
+	flock 9; \
+	$(MAKE) -C "$(NVBOARD_SIM_HOME)" run IMAGE="$(abspath $(IMAGE).bin)"
 else
 run: insert-arg update-npc
 	@echo "================================= RUN NPC SIMULATION ====================================="
