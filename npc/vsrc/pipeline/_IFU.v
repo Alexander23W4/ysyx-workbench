@@ -1,9 +1,4 @@
 
-/*
--> 设计:
-分支预测算法
-BTFN(Backward Taken, Forward Not-taken)  认为分支指令更倾向于向上跳, 不倾向于向下跳
-*/
 
 module ysyx_26040135_AXI_IFU (
 
@@ -39,7 +34,6 @@ module ysyx_26040135_AXI_IFU (
 
     // 外部控制信号与返回外部的信号:
 `ifdef SIM
-    reg _btb_hit;
 
     wire _flush;
     reg  _fetch_done;    // 代表IFU 完成了一次fetch
@@ -156,7 +150,6 @@ module ysyx_26040135_AXI_IFU (
         _fetch_done = 1'b0;
         _flush_ifu_blk = 1'b0;
         _flush_ifu_blk_flg = 1'b0;
-        _btb_hit = 1'b0;
 `endif      
         case(state)
             IDLE: begin  // IFU 的 IDLE的作用就是等ready握手

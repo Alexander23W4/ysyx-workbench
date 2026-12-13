@@ -220,7 +220,7 @@ module ysyx_26040135(
 // 引出到verilator顶层的信号写在这里
 `ifdef SIM
     wire [32*16-1:0] dbg_reg;   
-    wire [31:0] _mstatus, _mepc, _mcause, _mtvec, _mcycle, _mcycleh, _mvendorid, _marchid; 
+    wire [31:0] _mstatus, _mepc, _mcause, _mtvec, _mcycle, _mcycleh;
     wire [31:0] _pc;
     wire [31:0] _instr;
     
@@ -468,7 +468,6 @@ ysyx_26040135_EXU exu (
 
     ._mstatus(_mstatus), ._mtvec(_mtvec), ._mepc(_mepc), ._mcause(_mcause),
     ._mcycle(_mcycle), ._mcycleh(_mcycleh),
-    ._mvendorid(_mvendorid), ._marchid(_marchid),
     ._instr(_instr), ._new_instr(_new_instr),
 
     .ebreak_end(__ebreak_end)

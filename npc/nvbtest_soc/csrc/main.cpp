@@ -63,7 +63,7 @@ int main(int argc, char **argv) {
       dut.difftest_read_gpr(gprs, &pc);
 
       if (gprs[10] == 0) printf("HIT GOOD TRAP\n");
-      else               printf("HIT BAD TRAP\n");
+      else               printf("HIT BAD TRAP pc=%08x a0=%08x\n", pc, gprs[10]);
       break;
     }
   }

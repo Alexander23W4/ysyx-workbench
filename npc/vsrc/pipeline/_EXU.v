@@ -1,11 +1,3 @@
-/*
-    新pc的判断要加在这里, 如果有跳转则要推翻分支预测, 洗刷流水线
-*/
-/*
-如果EX阶段未检测到RAW冒险, 则无需阻塞流水线, 这与上文的简单流水线一致
-如果EX阶段检测到了RAW冒险, 并且存在某个阶段满足转发条件, 则无需阻塞流水线, 同时将转发的数据作为ID阶段的输出    可以来源于LSU或者EXU或者WBU
-如果EX阶段检测到了RAW冒险, 但不存在满足转发条件的阶段, 则需要阻塞流水线
-*/
 
 module ysyx_26040135_EXU (
 
@@ -44,8 +36,7 @@ module ysyx_26040135_EXU (
 
 
 `ifdef SIM
-    output reg [31:0] _mstatus, _mtvec, _mepc, _mcause,
-    output reg [31:0] _mcycle, _mcycleh, _mvendorid, _marchid,
+    output reg [31:0] _mstatus, _mtvec, _mepc, _mcause, _mcycle, _mcycleh,
     output reg [31:0] _pc,
     output reg [31:0] _instr,
     output reg _new_instr,
@@ -98,7 +89,7 @@ module ysyx_26040135_EXU (
     reg [4:0] rd_wb_save;
 
     // input存储
-    reg [31:0] mstatus, mepc, mcause, mtvec, mcycle, mcycleh, mvendorid, marchid;   // csr 都放到这里
+    reg [31:0] mstatus, mepc, mcause, mtvec, mcycle, mcycleh;
 
     reg [31:0] pc_save;
     reg [31:0] imm_save;
@@ -166,12 +157,12 @@ module ysyx_26040135_EXU (
     wire [31:0] sltiu_rst = {31'b0, (rdata1 < imm_save)};
 
 
-    wire [31:0] sll_rst   = rdata1 << shamt_r;
-    wire [31:0] slli_rst  = rdata1 << shamt_i;
-    wire [31:0] srl_rst   = rdata1 >> shamt_r;
-    wire [31:0] srli_rst  = rdata1 >> shamt_i;
-    wire [31:0] sra_rst   = $signed(rdata1) >>> shamt_r;
-    wire [31:0] srai_rst  = $signed(rdata1) >>> shamt_i;
+    wire [4:0] shamt = (sll_save | srl_save | sra_save) ? shamt_r : shamt_i;
+    wire [31:0] shift_rst =
+        (sll_save | slli_save)  ? (rdata1 << shamt) :
+        (srl_save | srli_save)  ? (rdata1 >> shamt) :
+        (sra_save | srai_save)  ? ($signed(rdata1) >>> shamt) :
+        32'b0;
 
     reg [31:0] csrr_wb;
     reg [2:0] csrr_wb_en;
@@ -195,8 +186,8 @@ module ysyx_26040135_EXU (
             12'h342: csrw_rst = mcause;
             12'hb00: csrw_rst = mcycle;
             12'hb80: csrw_rst = mcycleh;
-            12'hf11: csrw_rst = mvendorid;
-            12'hf12: csrw_rst = marchid;
+            12'hf11: csrw_rst = 32'h79737978;
+            12'hf12: csrw_rst = 32'h18d6687;
             default: csrw_rst = 32'b0;
         endcase
     end
@@ -217,8 +208,6 @@ module ysyx_26040135_EXU (
             mstatus <= 32'h00001800;   
             mcycle <= 0;
             mcycleh <= 0;
-            mvendorid <= 32'h79737978;
-            marchid <= 32'h18d6687;   // id: ysyx_26040135
 
             state <= IDLE;
 
@@ -484,8 +473,6 @@ module ysyx_26040135_EXU (
         _mcause = mcause;
         _mcycle = mcycle;
         _mcycleh = mcycleh;
-        _mvendorid = mvendorid;
-        _marchid = marchid;
         _pc = pc_save;
         _instr = instr_save;
 `endif
@@ -513,12 +500,7 @@ module ysyx_26040135_EXU (
                 ({32{ori_save}} & ori_rst) |
                 ({32{and_inst_save}} & and_rst) |
                 ({32{andi_save}} & andi_rst) |
-                ({32{sll_save}} & sll_rst) |
-                ({32{slli_save}} & slli_rst) |
-                ({32{srl_save}} & srl_rst) |
-                ({32{srli_save}} & srli_rst) |
-                ({32{sra_save}} & sra_rst) |
-                ({32{srai_save}} & srai_rst) |
+                ({32{sll_save | slli_save | srl_save | srli_save | sra_save | srai_save}} & shift_rst) |
                 ({32{slt_save}} & slt_rst) |
                 ({32{slti_save}} & slti_rst) |
                 ({32{sltu_save}} & sltu_rst) |
