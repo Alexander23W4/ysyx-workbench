@@ -4,14 +4,14 @@
 set -euo pipefail
 
 ROOT="${HOME}/ysyx-workbench"
-YST="${ROOT}/yosys-sta"
+YST="${ROOT}/ci-yosys-sta"
 DESIGN="ysyx_26040135"
 FREQ="500"
 VFILE="${ROOT}/npc/build/${DESIGN}.v"
 RESULT="${YST}/result/${DESIGN}-${FREQ}MHz"
 OLD_BUDGET=25000
 
-export PATH="/home/wang/oss-cad-suite/bin:${PATH}"
+export PATH="/home/wang/ysyx-workbench/tools/oss-cad-suite-20251124/bin:${PATH}"
 
 parse_area() {
     local log="$1"
