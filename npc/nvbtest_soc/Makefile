@@ -47,8 +47,10 @@ SOC_TOP=$(YSYXSOC)/build/ysyxSoCFull.v
 $(SOC_TOP):
 	$(MAKE) -C $(YSYXSOC) verilog
 
+CPU_RTL := $(NPC_HOME)/build/ysyx_26040135.v
+
 VSRCS  = $(SOC_TOP)
-VSRCS += $(NPC_HOME)/build/ysyx_26040135.v
+VSRCS += $(CPU_RTL)
 VSRCS += $(shell find $(YSYXSOC)/perip -type f \( -name "*.v" -o -name "*.sv" \))
 
 
@@ -70,10 +72,14 @@ INCFLAGS = $(addprefix -I, $(INC_PATH)) \
 CXXFLAGS += $(INCFLAGS) -DTOP_NAME="\"V$(TOPNAME)\""
 
 # 因为要用npc/build的整合版本cpu, 所以要重新跑 npc 的 make verilog 构建
-syn_npc:
-	$(MAKE) -C $(NPC_HOME) verilog
+.PHONY: force_cpu_rtl
+force_cpu_rtl:
 
-$(BIN): syn_npc $(VSRCS) $(CSRCS) $(NVBOARD_ARCHIVE) $(SOC_TOP)
+$(CPU_RTL): force_cpu_rtl
+	$(MAKE) -C $(NPC_HOME) verilog
+	@test -s "$@"
+
+$(BIN): $(VSRCS) $(CSRCS) $(NVBOARD_ARCHIVE)
 	@rm -rf $(OBJ_DIR)
 	$(VERILATOR) $(VERILATOR_CFLAGS) \
 		--top-module $(TOPNAME) \
