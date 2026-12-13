@@ -39,7 +39,7 @@ module top;
         .io_master_awburst (m_awburst),
 
         .io_master_wvalid  (m_wvalid),
-        .io_master_wready  (m_wready),
+        .io_master_wready  (m_wready), 
         .io_master_wdata   (m_wdata),
         .io_master_wstrb   (m_wstrb),
         .io_master_wlast   (m_wlast),
