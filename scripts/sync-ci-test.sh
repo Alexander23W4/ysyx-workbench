@@ -19,6 +19,7 @@ git rev-parse --verify "refs/heads/$MASTER" >/dev/null
 git rev-parse --verify "refs/heads/$CI" >/dev/null
 
 IGNORED=(
+    scripts
     ci-yosys-sta
     out
     pretrain
