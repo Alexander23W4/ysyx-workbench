@@ -1446,6 +1446,7 @@ module ysyx_26040135_EXU (
     reg [31:0] csr_rst_save;
 
     reg [31:0] csrw_rst;
+    
 
     // ------------------------ 控制RAW阻塞的相关信号  
     wire read = lw_save | lh_save | lb_save | lbu_save | lhu_save;
@@ -1460,7 +1461,7 @@ module ysyx_26040135_EXU (
     wire s_type = sb_save | sh_save | sw_save;
     wire b_type = beq_save | bne_save | blt_save | bge_save | bltu_save | bgeu_save;
     wire rsb_type = r_type | s_type | b_type;   // 要读rs1 和 rs2 的
-    wire single_rs = ~rsb_type & ~nrs;    // ⭐: 注意, 这个是会有变化的, 如果其他类型支持的instr增加, 就不一定对了
+    wire single_rs = ~rsb_type & ~nrs;    
 
     // gpr_read_valid = 没有 RAW 冒险 (注意: 不读 GPR 的指令也必须为 1, 否则会卡死)
     wire gpr_read_valid = !((rsb_type && (rd_list[rs1_save] || rd_list[rs2_save])) || (single_rs && rd_list[rs1_save]));   // 会读gpr且gpr存在io前后依赖问题
@@ -1469,7 +1470,7 @@ module ysyx_26040135_EXU (
     wire [4:0] shamt_i = imm_save[4:0];
     wire [31:0] add1 = (auipc_save | jal_save | blt_save | bltu_save | bge_save | bgeu_save | bne_save | beq_save) ? pc_save : rdata1;
     wire [31:0] add2 = add_save ? rdata2 : imm_save;  
-    wire [31:0] add_rst_w = add1 + add2;      // ⭐
+    wire [31:0] add_rst_w = add1 + add2;      
     wire [31:0] sub_rst  = rdata1 - rdata2;
     wire [31:0] xor_rst  = rdata1 ^ rdata2;
     wire [31:0] xori_rst = rdata1 ^ imm_save;
@@ -1487,7 +1488,10 @@ module ysyx_26040135_EXU (
     wire [31:0] slti_rst  = {31'b0, ($signed(rdata1) < $signed(imm_save))};
     wire [31:0] sltiu_rst = {31'b0, (rdata1 < imm_save)};
 
-
+/*
+  32 位数据做可变移位，通常用 5 级选择网络，分别处理移 1、2、4、8、16 位
+  所以开销还是很大的, 这里尽量复用
+*/
     wire [4:0] shamt = (sll_save | srl_save | sra_save) ? shamt_r : shamt_i;
     wire [31:0] sra_shared = $signed(rdata1) >>> shamt;
     wire [31:0] shift_rst =
