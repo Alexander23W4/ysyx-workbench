@@ -79,12 +79,6 @@ module ysyx_26040135_EXU (
     // 
     output reg ren,   // 使能读
 
-    // btb (BTFN)
-    output reg bt_valid,
-    output reg [31:0] b_pc,
-    output reg [31:0] b_target,
-    input taken,
-
     // fence_i
     output reg icache_flush
 );
@@ -130,9 +124,6 @@ module ysyx_26040135_EXU (
     reg [31:0] csr_rst_save;
 
     reg [31:0] csrw_rst;
-
-    reg taken_save;
-
 
     // ------------------------ 控制RAW阻塞的相关信号  
     wire read = lw_save | lh_save | lb_save | lbu_save | lhu_save;
@@ -300,7 +291,6 @@ module ysyx_26040135_EXU (
 
                 csr_rst_save  <= csrw_rst;
 
-                taken_save <= taken;
             end
 
         // ------------------------------------------
@@ -390,10 +380,6 @@ module ysyx_26040135_EXU (
         flush = 1'b0;
         ren = 1'b0;
 
-        bt_valid = 1'b0;
-        b_pc = 32'b0;
-        b_target = 32'b0;
-
         icache_flush = 1'b0;
 
 `ifdef SIM
@@ -431,12 +417,7 @@ module ysyx_26040135_EXU (
             end
 
             BRANCH: begin
-                if(b_type) begin
-                    bt_valid = 1'b1;
-                    b_pc = pc_save;
-                    b_target = add_rst_w_save;
-                end
-                flush = jalr_save | jal_save | (b_type & (br_taken != taken_save)) | fence_i_save | ebreak_save | ecall_save | mret_save |
+                flush = jalr_save | jal_save | (b_type & br_taken) | fence_i_save | ebreak_save | ecall_save | mret_save |
                             exception_0_save | exception_1_save | exception_2_save;
 
                 icache_flush = fence_i_save;
@@ -563,8 +544,8 @@ module ysyx_26040135_EXU (
         pc_flush = ({32{jalr_save }} & {add_rst_w_save[31:1], 1'b0}) |
                  ({32{jal_save | br_taken}} & add_rst_w_save) |
                  ({32{ecall_save | ebreak_save | exception_0_save | exception_1_save | exception_2_save}} & mtvec) |
-                 ({32{mret_save }} & mepc) |
-                 ({32{(b_type & ~br_taken) | fence_i_save}} & pc_next_dft);
+                 ({32{mret_save}} & mepc) |
+                 ({32{fence_i_save}} & pc_next_dft);
     end
 
 endmodule

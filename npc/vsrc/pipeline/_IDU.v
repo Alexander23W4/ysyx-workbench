@@ -15,9 +15,6 @@ module ysyx_26040135_IDU(
     output out_valid,
     input out_ready,
     output reg [31:0] out_pc,   // 这个pc可以赋值mepc
-
-    input taken,
-    output taken_out,
     
     input ifu_exception_0,
     input ifu_exception_1,
@@ -108,7 +105,6 @@ module ysyx_26040135_IDU(
 `ifdef SIM
     assign out_instr = in_instr;
 `endif
-    assign taken_out = taken;
 
 
     wire [6:0] opcode = in_instr[6:0];

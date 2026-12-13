@@ -257,11 +257,6 @@ module ysyx_26040135(
     wire [31:0] fetch_addr;
     wire icache_flush;
 
-    wire bt_valid;
-    wire [31:0] b_pc;
-    wire [31:0] b_target;
-    wire taken;
-
     wire ifu_exception_0, ifu_exception_1;
 
     wire flush;  
@@ -284,7 +279,6 @@ module ysyx_26040135(
 
     wire [4:0] rd, rs1, rs2;
     wire [31:0] imm;
-    wire taken_de;
 
 `ifdef SIM
     wire [31:0] instr_de;
@@ -398,12 +392,6 @@ module ysyx_26040135(
 
         .cbi(compulsory_branch_instrs),
 
-        .bt_valid(bt_valid),
-        .b_pc(b_pc),
-        .b_target(b_target),
-
-        .taken(taken),
-
         .exception_0(ifu_exception_0),
         .exception_1(ifu_exception_1)
     ); 
@@ -423,9 +411,6 @@ module ysyx_26040135(
         .fence_i(fence_i),
 
         .rd(rd), .rs1(rs1), .rs2(rs2), .imm(imm),
-
-        .taken(taken),
-        .taken_out(taken_de),
 
         .ifu_exception_0(ifu_exception_0),
         .ifu_exception_1(ifu_exception_1),
@@ -474,11 +459,6 @@ ysyx_26040135_EXU exu (
     .flush(flush), .pc_flush(pc_flush),
 
     .ren(ren),
-
-    .taken(taken_de),
-    .bt_valid(bt_valid),
-    .b_pc(b_pc),
-    .b_target(b_target),
 
     .icache_flush(icache_flush)
 
