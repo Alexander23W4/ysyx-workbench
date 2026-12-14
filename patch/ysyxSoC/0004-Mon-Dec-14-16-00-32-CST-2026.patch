@@ -1,0 +1,25 @@
+From 491caa426c1ad06c672ee9614b6d155c1c937710 Mon Sep 17 00:00:00 2001
+From: "UB22.04Wang" <2842wang6843w@gmail.com>
+Date: Mon, 14 Dec 2026 16:00:32 +0800
+Subject: [PATCH 4/4] Mon Dec 14 16:00:32 CST 2026
+
+---
+ perip/flash/flash.v | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/perip/flash/flash.v b/perip/flash/flash.v
+index 35f4c03f..43a3c05b 100644
+--- a/perip/flash/flash.v
++++ b/perip/flash/flash.v
+@@ -47,6 +47,8 @@ module flash (
+         CMD: begin
+           if(counter != 7'd8) begin
+             cmd <= {cmd[6:0], mosi};
++          end else begin
++            addr <= {23'b0, mosi};  // 这一拍收到地址最高位 A23
+           end
+           counter <= counter + 7'd1;
+         end
+-- 
+2.34.1
+
