@@ -64,7 +64,9 @@ ifeq ($(NVBOARD_ENABLE),1)
 run: insert-arg
 	+@set -e; \
 	exec 9>"$(NVBOARD_SIM_HOME)/.sim.lock"; \
+	printf '[SIM WAIT] %s\n' "$(notdir $(IMAGE)).bin"; \
 	flock 9; \
+	printf '[SIM START] %s\n' "$(notdir $(IMAGE)).bin"; \
 	$(MAKE) -C "$(NVBOARD_SIM_HOME)" run IMAGE="$(abspath $(IMAGE).bin)"
 else
 run: insert-arg update-npc
