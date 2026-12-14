@@ -62,23 +62,23 @@ int main(int argc, char **argv) {
     single_cycle();
 
     ++sim_cycles;
-    // if (sim_cycles % 1000000ULL == 0) {
-    //   const auto now = HostClock::now();
-    //   if (now >= next_progress) {
-    //     int gprs[16] = {};
-    //     int pc = 0;
-    //     dut.difftest_read_gpr(gprs, &pc);
+    if (sim_cycles % 1000000ULL == 0) {
+      const auto now = HostClock::now();
+      if (now >= next_progress) {
+        int gprs[16] = {};
+        int pc = 0;
+        dut.difftest_read_gpr(gprs, &pc);
 
-    //     std::printf("[DIAG] cycle=%llu pc=%08x a0=%08x a1=%08x a2=%u\n",
-    //                 sim_cycles, static_cast<unsigned>(pc),
-    //                 static_cast<unsigned>(gprs[10]),
-    //                 static_cast<unsigned>(gprs[11]),
-    //                 static_cast<unsigned>(gprs[12]));
-    //     std::fflush(stdout);
+        std::printf("[DIAG] cycle=%llu pc=%08x a0=%08x a1=%08x a2=%u\n",
+                    sim_cycles, static_cast<unsigned>(pc),
+                    static_cast<unsigned>(gprs[10]),
+                    static_cast<unsigned>(gprs[11]),
+                    static_cast<unsigned>(gprs[12]));
+        std::fflush(stdout);
 
-    //     next_progress = now + std::chrono::seconds(60);
-    //   }
-    // }
+        next_progress = now + std::chrono::seconds(60);
+      }
+    }
 
     int endprog = 0;
     dut.check_halt(&endprog);
