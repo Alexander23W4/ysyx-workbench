@@ -72,15 +72,14 @@ INCFLAGS = $(addprefix -I, $(INC_PATH)) \
 CXXFLAGS += $(INCFLAGS) -DTOP_NAME="\"V$(TOPNAME)\""
 
 # 因为要用npc/build的整合版本cpu, 所以要重新跑 npc 的 make verilog 构建
-.PHONY: force_cpu_rtl
-force_cpu_rtl:
+CPU_RTL_INPUTS := $(shell find "$(NPC_HOME)/vsrc" -type f \
+    \( -name '*.v' -o -name '*.sv' -o -name '*.vh' -o -name '*.svh' \))
 
-$(CPU_RTL): force_cpu_rtl
-	$(MAKE) -C $(NPC_HOME) verilog
+$(CPU_RTL): $(NPC_HOME)/Makefile $(CPU_RTL_INPUTS)
+	$(MAKE) -C "$(NPC_HOME)" verilog
 	@test -s "$@"
 
-$(BIN): $(VSRCS) $(CSRCS) $(NVBOARD_ARCHIVE)
-	@rm -rf $(OBJ_DIR)
+$(BIN): $(VSRCS) $(CSRCS) $(NVBOARD_ARCHIVE) Makefile
 	$(VERILATOR) $(VERILATOR_CFLAGS) \
 		--top-module $(TOPNAME) \
 		$(INCFLAGS) \
