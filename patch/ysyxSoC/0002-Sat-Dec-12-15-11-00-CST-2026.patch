@@ -1,7 +1,7 @@
 From 9a0700b832fc4e80c94a46fcd96b55152559df13 Mon Sep 17 00:00:00 2001
 From: "UB22.04Wang" <2842wang6843w@gmail.com>
 Date: Sat, 12 Dec 2026 15:11:00 +0800
-Subject: [PATCH 2/2] Sat Dec 12 15:11:00 CST 2026
+Subject: [PATCH 2/3] Sat Dec 12 15:11:00 CST 2026
 
 ---
  perip/uart16550/rtl/uart_tfifo.v | 4 ++++
