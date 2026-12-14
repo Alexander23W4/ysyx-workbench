@@ -47,6 +47,8 @@ module flash (
         CMD: begin
           if(counter != 7'd8) begin
             cmd <= {cmd[6:0], mosi};
+          end else begin
+            addr <= {23'b0, mosi};  // 这一拍收到地址最高位 A23
           end
           counter <= counter + 7'd1;
         end
