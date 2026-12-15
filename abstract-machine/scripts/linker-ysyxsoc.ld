@@ -27,7 +27,7 @@ MEMORY {
   flash : ORIGIN = 0x30000000, LENGTH = 16M
   sram  : ORIGIN = 0x0f000000, LENGTH = 8K
   psram : ORIGIN = 0x80000000, LENGTH = 4M
-  sdram : ORIGIN = 0xa0000000, LENGTH = 128M
+  sdram : ORIGIN = 0xa0000000, LENGTH = 32M
 }
 
 # Sections, .ld文件的职责之一就是把这些sections组织起来
