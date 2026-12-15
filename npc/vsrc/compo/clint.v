@@ -20,7 +20,9 @@ module ysyx_26040135_AXI_CLINT (
 );
 
     parameter [31:0] MTIME_ADDR  = 32'h0200_0000;  
-    parameter [31:0] MTIMEH_ADDR = 32'h0200_0004;   
+    parameter [31:0] MTIMEH_ADDR = 32'h0200_0004;  
+    parameter [31:0] MTIME_ADDR_A = 32'h0200_BFF8;
+    parameter [31:0] MTIMEH_ADDR_A = 32'h0200_BFFC;
 
 
     reg [63:0] mtime;
@@ -79,10 +81,10 @@ module ysyx_26040135_AXI_CLINT (
                 bus_rvalid = 1'b1;
                 bus_rlast  = 1'b1;   
 
-                if(araddr_save == MTIME_ADDR) begin
+                if(araddr_save == MTIME_ADDR || araddr_save == MTIME_ADDR_A) begin
                     bus_rdata = mtime[31:0];
                 end
-                else if(araddr_save == MTIMEH_ADDR) begin
+                else if(araddr_save == MTIMEH_ADDR || araddr_save == MTIMEH_ADDR_A) begin
                     bus_rdata = mtime[63:32];
                 end
                 else begin
